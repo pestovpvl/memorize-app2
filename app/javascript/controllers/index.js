@@ -7,5 +7,8 @@ import { application } from "./application"
 import GptController from "./gpt_controller"
 application.register("gpt", GptController)
 
+import GptPhoneticTranscriptionController from "./gpt_phonetic_transcription_controller"
+application.register("gpt-phonetic-transcription", GptPhoneticTranscriptionController)
+
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
