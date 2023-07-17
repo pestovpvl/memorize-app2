@@ -7,7 +7,7 @@ export default class extends Controller {
     this.spinnerTarget.style.display = 'block';
     this.buttonTarget.setAttribute('disabled', true);
     const word = this.buttonTarget.dataset.word;
-    fetch(`/api/gpt/${word}`)
+    fetch(`/api/gpt_sentence/${word}`)
       .then(response => {
         if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
