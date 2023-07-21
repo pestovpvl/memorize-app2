@@ -30,7 +30,7 @@ class CardsController < ApplicationController
     @card.leitner_card_box = LeitnerCardBox.where(repeat_period: LeitnerCardBox.minimum(:repeat_period)).first
     respond_to do |format|
       if @card.save
-        format.html { redirect_to card_url(@card), notice: "Card was successfully created." }
+        format.html { redirect_to :new_card, notice: "#{@card.word}. Card was successfully created." }
         format.json { render :show, status: :created, location: @card }
       else
         format.html { render :new, status: :unprocessable_entity }
