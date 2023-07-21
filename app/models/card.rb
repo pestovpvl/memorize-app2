@@ -2,6 +2,8 @@ class Card < ApplicationRecord
   belongs_to :user
   belongs_to :leitner_card_box
 
+  validates :word, presence: true, uniqueness: { scope: :user_id, case_sensitive: false }
+
   def remember
     next_box = leitner_card_box.next_box
     
