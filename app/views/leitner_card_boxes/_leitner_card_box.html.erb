@@ -2,16 +2,7 @@
   <div class="card-body">
     <h5 class="leitner-card-box__repeat_period">Repeat period:<%= leitner_card_box.repeat_period %></h5>
     <h6> Card boxes: <%= leitner_card_box.cards.count %></h6>
-    <a class="btn btn-primary" data-bs-toggle="collapse" href="#card_box_collapse_<%= leitner_card_box.id %>" role="button" aria-expanded="false" aria-controls="card_box_collapse_<%= leitner_card_box.id %>">
-      Show cards
-    </a>
-    <div class="collapse" id="card_box_collapse_<%= leitner_card_box.id %>">
-      <ul>
-        <% leitner_card_box.cards.each do |card| %>
-          <li><%= card.word %></li>
-        <% end %>
-      </ul>
-    </div>
+    <%= link_to 'Show', leitner_card_box, class: 'btn btn-primary' %>
 
 
     <%= link_to 'Edit', edit_leitner_card_box_path(leitner_card_box) %>
