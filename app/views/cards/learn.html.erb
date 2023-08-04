@@ -1,14 +1,14 @@
 <% if @card %>
   <div class="card w-100">
     <div class="card-body">
-      <div class="d-flex ms-auto">
-        <%= render 'card_buttons', card: @card %>
-      </div>
       <h6 class="card-subtitle mb-2 text-body-secondary"><%= @card.word %> 
         <span data-controller="gpt-phonetic-transcription" data-gpt-phonetic-transcription-target="output">
           <input type="hidden" data-gpt-phonetic-transcription-target="word" value='<%= @card.word %>'>
         </span>
       </h6>
+      <div class="d-flex ms-auto">
+        <%= render 'card_buttons', card: @card %>
+      </div>
       <div data-controller="gpt">
         <button class="btn btn-outline-dark" data-gpt-target="button" data-word='<%= @card.word %>' data-action="click->gpt#generate">Generate sentence</button>
         <div data-gpt-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
