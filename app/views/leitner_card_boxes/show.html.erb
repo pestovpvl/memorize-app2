@@ -1,3 +1,7 @@
-<%= render @leitner_card_box %>
+<div class="row">
+  <% @cards.each do |card| %>
+    <%= render card %>
+  <% end %>
+</div>
 
-<%= link_to "Back to leitner card boxes", leitner_card_boxes_path %>
+<%= link_to "Back to leitner card boxes", leitner_card_boxes_path, class: 'btn mt-3' %>
