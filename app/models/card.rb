@@ -4,6 +4,7 @@ class Card < ApplicationRecord
 
   validates :word, presence: true, uniqueness: { scope: :user_id, case_sensitive: false }
 
+  has_many :card_reviews, dependent: :destroy
   def remember
     next_box = leitner_card_box.next_box
     
