@@ -36,6 +36,8 @@
           <% media = MediaService.fetch_media(@card.word, 'gif') %>
           <%= render 'media', media: media %>
         </details>
+
+        <%= render 'statistics', statistics: @statistics %>
       </div>
     </div>
   </div>
