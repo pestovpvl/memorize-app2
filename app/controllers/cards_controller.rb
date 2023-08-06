@@ -67,18 +67,20 @@ class CardsController < ApplicationController
     @cards = current_user.cards.joins(:leitner_card_box)
                  .where("cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period", current_date)
     @card = @cards.sample
+    @statistics = CardStatisticsService.new(current_user).todays_statistics
   end
-  
   
   def remember
     @card = current_user.cards.find(params[:id])
     @card.remember
+    @card.card_reviews.create(success: true)
     redirect_to learn_cards_path
   end
   
   def forget
     @card = current_user.cards.find(params[:id])
     @card.forget
+    @card.card_reviews.create(success: false)
     # flash[:alert] = "#{@card.word}: #{ @card.definition }"
     redirect_to learn_cards_path
   end

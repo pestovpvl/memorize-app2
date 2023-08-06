@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_08_04_024309) do
+ActiveRecord::Schema[7.0].define(version: 2023_08_06_012431) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "card_reviews", force: :cascade do |t|
+    t.bigint "card_id", null: false
+    t.boolean "success", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["card_id"], name: "index_card_reviews_on_card_id"
+  end
 
   create_table "cards", force: :cascade do |t|
     t.string "word"
@@ -54,6 +62,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_04_024309) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "card_reviews", "cards"
   add_foreign_key "cards", "leitner_card_boxes"
   add_foreign_key "cards", "users"
   add_foreign_key "leitner_card_boxes", "users"
