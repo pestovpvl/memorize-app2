@@ -1,11 +1,10 @@
-<div id="<%= dom_id leitner_card_box %>" class="card col-lg-3 mt-3">
-  <div class="card-body">
-    <h5 class="leitner-card-box__repeat_period">Repeat period:<%= leitner_card_box.repeat_period %></h5>
-    <h6> Card boxes: <%= leitner_card_box.cards.count %></h6>
-    <%= link_to 'Show', leitner_card_box, class: 'btn btn-primary' %>
-
-
-    <%= link_to 'Edit', edit_leitner_card_box_path(leitner_card_box) %>
-    <%= link_to 'Destroy', leitner_card_box, data: { confirm: 'Are you sure?' }, method: :delete %>
+<div class="card-body col-md-4 p-2 mt-3">
+  <div class="card p-3">
+    <a id="<%= dom_id(leitner_card_box) %>" href="<%= leitner_card_box_path(leitner_card_box) %>">
+        <p class="leitner-card-box__repeat_period">Период повторения: <%= leitner_card_box.repeat_period %></p>
+        <p>Количество карточек: <%= leitner_card_box.cards.count %></p>
+        <a href="<%= edit_leitner_card_box_path(leitner_card_box) %>">Редактировать</a>
+        <a href="<%= leitner_card_box_path(leitner_card_box) %>" data-turbo-method="delete" data-turbo-confirm="Вы уверены?">Удалить</a>
+    </a>
   </div>
 </div>

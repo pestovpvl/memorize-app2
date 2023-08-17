@@ -10,29 +10,29 @@
         <%= render 'card_buttons', card: @card %>
       </div>
       <div data-controller="gpt">
-        <button class="btn btn-outline-dark" data-gpt-target="button" data-word='<%= @card.word %>' data-action="click->gpt#generate">Generate sentence</button>
+        <button class="btn btn-outline-dark" data-gpt-target="button" data-word='<%= @card.word %>' data-action="click->gpt#generate">Сгенерировать предложение</button>
         <div data-gpt-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
-          <span class="visually-hidden">Loading...</span>
+          <span class="visually-hidden">Загрузка...</span>
         </div>
         <span data-gpt-target="output" class="d-block pb-2"></span>
       </div>
       <div class="d-flex">
         <%= form_with(url: remember_card_path(@card), local: true) do %>
-          <%= submit_tag "I remember", class: 'btn btn-success' %>
+          <%= submit_tag "Помню", class: 'btn btn-success' %>
         <% end %>
       
         <%= form_with(url: forget_card_path(@card), local: true) do %>
-          <%= submit_tag "I forgot", class: 'btn btn-danger mx-3' %>
+          <%= submit_tag "Не помню", class: 'btn btn-danger mx-3' %>
         <% end %>
       </div>
       <div>
         <details>
-          <summary>Definition</summary>
+          <summary>Ответ:</summary>
           <%= @card.definition %>
         </details>
       
         <details>
-          <summary>Media</summary>
+          <summary>Медиа файлы</summary>
           <% media = MediaService.fetch_media(@card.word, 'gif') %>
           <%= render 'media', media: media %>
         </details>
@@ -43,5 +43,5 @@
   </div>
 
 <% else %>
-  <h1>No more cards to learn today</h1>
+  <h1>На сегодня нет новых карточек. Отличная работа 👍</h1>
 <% end %>
