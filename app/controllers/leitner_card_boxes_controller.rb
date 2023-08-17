@@ -29,7 +29,7 @@ class LeitnerCardBoxesController < ApplicationController
 
     respond_to do |format|
       if @leitner_card_box.save
-        format.html { redirect_to leitner_card_boxes_path, notice: "Leitner card box was successfully created." }
+        format.html { redirect_to leitner_card_boxes_path, notice: "Коробка Лейтнера была успешно создана" }
         format.json { render :show, status: :created, location: @leitner_card_box }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -42,7 +42,7 @@ class LeitnerCardBoxesController < ApplicationController
   def update
     respond_to do |format|
       if @leitner_card_box.update(leitner_card_box_params)
-        format.html { redirect_to leitner_card_box_url(@leitner_card_box), notice: "Leitner card box was successfully updated." }
+        format.html { redirect_to leitner_card_box_url(@leitner_card_box), notice: "Коробка Лейтнера была успешно обновлена" }
         format.json { render :show, status: :ok, location: @leitner_card_box }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -56,7 +56,7 @@ class LeitnerCardBoxesController < ApplicationController
     @leitner_card_box.destroy
 
     respond_to do |format|
-      format.html { redirect_to leitner_card_boxes_url, notice: "Leitner card box was successfully destroyed." }
+      format.html { redirect_to leitner_card_boxes_url, notice: "Карточка системы Лейтнера была успешно удалена" }
       format.json { head :no_content }
     end
   end
@@ -74,7 +74,7 @@ class LeitnerCardBoxesController < ApplicationController
 
     def require_owner
       unless current_user == @leitner_card_box.user
-        redirect_to leitner_card_boxes_url, notice: "You are not authorized to do that."
+        redirect_to leitner_card_boxes_url, notice: "Вы не авторизованы для выполнения этого действия."
       end
     end
 
