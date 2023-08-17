@@ -30,7 +30,7 @@ class CardsController < ApplicationController
     @card.leitner_card_box = LeitnerCardBox.where(repeat_period: LeitnerCardBox.minimum(:repeat_period)).first
     respond_to do |format|
       if @card.save
-        format.html { redirect_to :new_card, notice: "#{@card.word}. Card was successfully created." }
+        format.html { redirect_to :new_card, notice: "#{@card.word}. Карточка была успешно создана" }
         format.json { render :show, status: :created, location: @card }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -43,7 +43,7 @@ class CardsController < ApplicationController
   def update
     respond_to do |format|
       if @card.update(card_params)
-        format.html { redirect_to card_url(@card), notice: "Card was successfully updated." }
+        format.html { redirect_to card_url(@card), notice: "Карточка была успешно обновлена" }
         format.json { render :show, status: :ok, location: @card }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -88,7 +88,7 @@ class CardsController < ApplicationController
   def import
     file = params[:file]
     if file.nil?
-      flash[:error] = "You must select a file first"
+      flash[:error] = "Вы должны выбрать файл для импорта."
     else
       new_cards_count = 0
       updated_cards_count = 0
@@ -110,14 +110,14 @@ class CardsController < ApplicationController
             end
           rescue => e
             error_count += 1 # increment error count
-            Rails.logger.error "Failed to import card: #{e.message}"
+            Rails.logger.error "Ошибка при импорте карточки. #{e.message}"
             next
           end
         end
   
-        flash[:notice] = "Successfully imported #{new_cards_count} new cards and updated #{updated_cards_count} existing cards. Failed to import #{error_count} cards."
+        flash[:notice] = "Вы успешно импортировали #{new_cards_count} новых #{new_cards_count == 1 ? 'карточку' : 'карточек'} и обновили #{new_cards_count == 1 ? 'карточку' : 'карточек'}. #{error_count == 1 ? 'карточка' : 'карточек'}#{error_count} не была импортирована."
       rescue StandardError => e
-        flash[:error] = "Error importing cards: #{e.message}"
+        flash[:error] = "Ошибки при импортировании карточек #{e.message}"
       end
     end
     redirect_back(fallback_location: cards_path)
@@ -136,7 +136,7 @@ class CardsController < ApplicationController
 
     def require_owner
       unless current_user == @card.user
-        redirect_to cards_url, notice: "You are not authorized to perform this action."
+        redirect_to cards_url, notice: "Вы не авторизованы для просмотра этой карточки"
       end
     end
 end

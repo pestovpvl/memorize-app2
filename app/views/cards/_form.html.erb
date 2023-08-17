@@ -1,7 +1,7 @@
 <%= form_with(model: card) do |form| %>
   <% if card.errors.any? %>
     <div style="color: red">
-      <h2><%= pluralize(card.errors.count, "error") %> prohibited this card from being saved:</h2>
+      <h2><%= pluralize(card.errors.count, "ошибка") %> запретила сохранение этой карточки:</h2>
 
       <ul>
         <% card.errors.each do |error| %>
@@ -12,16 +12,16 @@
   <% end %>
 
   <div>
-    <%= form.label :word, style: "display: block" %>
+    <%= form.label :word, "Текст", style: "display: block" %>
     <%= form.text_field :word %>
   </div>
 
   <div>
-    <%= form.label :definition, style: "display: block" %>
+    <%= form.label :definition, "Ответ", style: "display: block" %>
     <%= form.text_area :definition %>
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit "Отправить" %>
   </div>
 <% end %>

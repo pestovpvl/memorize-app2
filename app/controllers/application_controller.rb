@@ -7,7 +7,7 @@ class ApplicationController < ActionController::Base
 
   def memory_systems
     memory_systems = {
-      "Leitner System" => 'The Leitner system is a widely used method of efficiently using flashcards that was proposed by the German science journalist Sebastian Leitner in the 1970s. It is a simple implementation of the principle of spaced repetition, where cards are reviewed at increasing intervals.'
+      "Leitner System" => 'Система Лейтнера — это широко используемый метод эффективного использования карточек для запоминания, который был предложен немецким научным журналистом Себастьяном Лейтнером в 1970-х годах. Это простая реализация принципа интервального повторения, где карточки просматриваются с возрастающими интервалами.'
     }
     @memory_systems = memory_systems
   end
