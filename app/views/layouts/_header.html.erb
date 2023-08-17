@@ -9,13 +9,13 @@
     <div class="navbar-collapse collapse" id="navbarTogglerDemo02" style="">
       <ul class="d-flex w-100 navbar-nav me-auto py-2 mb-lg-0">
         <% if current_user %>
-          <%= link_to "Learn", learn_cards_path, class: 'nav-link' %>
-          <%= link_to "Cards", cards_path, class: 'nav-link' %>
-          <%= link_to "Card boxes", leitner_card_boxes_path, class: 'nav-link' %>
-          <%= link_to "Sign out", destroy_user_session_path, method: :delete, class: "btn bg-gradient-primary mb-0 ms-auto" %>
+          <%= link_to "Учить", learn_cards_path, class: 'nav-link' %>
+          <%= link_to "Карточки", cards_path, class: 'nav-link' %>
+          <%= link_to "Коробки", leitner_card_boxes_path, class: 'nav-link' %>
+          <%= link_to "Выйти", destroy_user_session_path, method: :delete, class: "nav-link ms-auto" %>
         <% else %>
-          <%= link_to "Log in", new_user_session_path, class: "btn bg-gradient-primary m-1" %>
-          <%= link_to "Sign up", new_user_registration_path, class: "btn bg-gradient-primary m-1" %>
+          <%= link_to "Войти", new_user_session_path, class: "btn bg-gradient-primary m-1" %>
+          <%= link_to "Зарегистрироваться", new_user_registration_path, class: "btn bg-gradient-primary m-1" %>
         <% end %>
       </ul>
     </div>
