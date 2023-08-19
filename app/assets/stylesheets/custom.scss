@@ -18,6 +18,10 @@
   }
 }
 
+.form-label {
+  display: none !important;
+}
+
 .accordion-button {
   &:not(.collapsed) {
     &::after {
