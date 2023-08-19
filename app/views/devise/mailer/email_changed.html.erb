@@ -1,7 +1,9 @@
-<p>Hello <%= @email %>!</p>
+<p>Здравствуйте <%= @email %>!</p>
 
 <% if @resource.try(:unconfirmed_email?) %>
-  <p>We're contacting you to notify you that your email is being changed to <%= @resource.unconfirmed_email %>.</p>
+  <!-- Insert the unconfirmed email text here -->
+  <p>Мы связываемся с вами, чтобы сообщить, что ваш адрес электронной почты изменяется на <%= @resource.unconfirmed_email %>.</p>
 <% else %>
-  <p>We're contacting you to notify you that your email has been changed to <%= @resource.email %>.</p>
+  <!-- Insert the confirmed email text here -->
+  <p>Мы связываемся с вами, чтобы сообщить, что ваш адрес электронной почты был изменен на <%= @resource.email %>.</p>
 <% end %>
