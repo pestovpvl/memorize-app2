@@ -3,17 +3,13 @@
     <h2>
       <%= I18n.t("errors.messages.not_saved",
                  count: resource.errors.count,
-                 resource: resource.class.model_name.human.downcase,
-                 locale: :ru)
+                 resource: resource.class.model_name.human.downcase)
        %>
     </h2>
     <ul>
       <% resource.errors.full_messages.each do |message| %>
-        <!-- Example: translate error message keys in your ru.yml file -->
-        <li><%= I18n.t(message, locale: :ru) %></li>
+        <li><%= message %></li>
       <% end %>
-      <!-- Adding a placeholder text -->
-      <li><%= I18n.t("errors.messages.placeholder_text", locale: :ru) %></li>
     </ul>
   </div>
 <% end %>
