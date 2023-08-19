@@ -1,6 +1,23 @@
 # Дополнительные переводы на https://github.com/heartcombo/devise/wiki/I18n
 
 ru:
+  activerecord:
+      errors:
+        models:
+          user:
+            attributes:
+              email:
+                taken: "Этот адрес электронной почты уже занят."
+                blank: "Адрес электронной почты не может быть пустым."
+              password:
+                blank: "Пароль не может быть пустым."
+                too_short: "Пароль слишком короткий (минимум %{count} символов)."
+              password_confirmation:
+                confirmation: "Подтверждение пароля не совпадает."
+  errors:
+    messages:
+      taken: "уже занят."
+      blank: "не может быть пустым."
   devise:
     confirmations:
       confirmed: "Ваш адрес электронной почты успешно подтвержден."
