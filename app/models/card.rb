@@ -2,6 +2,11 @@ class Card < ApplicationRecord
   belongs_to :user
   belongs_to :leitner_card_box
 
+  def word=(value)
+    value = value.strip unless value.nil?
+    super(value)
+  end  
+
   validates :word, presence: true, uniqueness: { scope: :user_id, case_sensitive: false }
 
   has_many :card_reviews, dependent: :destroy

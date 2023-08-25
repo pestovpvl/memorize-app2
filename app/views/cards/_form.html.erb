@@ -1,4 +1,4 @@
-<%= form_with(model: card) do |form| %>
+<%= form_with(model: card) do |form| %> 
   <% if card.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(card.errors.count, "ошибка") %> запретила сохранение этой карточки:</h2>
@@ -12,16 +12,16 @@
   <% end %>
 
   <div>
-    <%= form.label :word, "Текст", style: "display: block" %>
-    <%= form.text_field :word %>
+    <%= form.label :word, "Текст", style: "display: block", class: "form-label border" %>
+    <%= form.text_field :word, class: "form-control border mt-3 p-2", placeholder: "Слово или текст, значение которого нужно запомнить." %>
   </div>
 
   <div>
-    <%= form.label :definition, "Ответ", style: "display: block" %>
-    <%= form.text_area :definition %>
+    <%= form.label :definition, "Ответ", style: "display: block", class: "form-label" %>
+    <%= form.text_area :definition, class: "form-control border mt-3 p-2", placeholder: "Значение слова или текста будет скрыто при показе карточки." %>
   </div>
 
   <div>
-    <%= form.submit "Отправить" %>
+    <%= form.submit "Отправить", class: "btn btn-primary mt-3" %>
   </div>
 <% end %>
