@@ -25,6 +25,11 @@
           <%= submit_tag "Не помню", class: 'btn btn-danger mx-3' %>
         <% end %>
       </div>
+      <div class='wrap__progress'>
+        <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: <%= @card_progress %>%"></div>
+        </div>
+      </div>
       <div>
         <details>
           <summary>Ответ:</summary>
