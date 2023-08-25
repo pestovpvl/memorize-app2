@@ -31,7 +31,8 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create card" do
     assert_difference("Card.count") do
-      post cards_url, params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: @card.word } }
+      binding.pry
+      post cards_url, params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: (@card.word + "aa") } }
     end
 
     assert_redirected_to card_url(Card.last)

@@ -1,0 +1,8 @@
+ru:
+  activerecord:
+    errors:
+      models:
+        card:
+          attributes:
+            word:
+              taken: "Слово уже существует"
