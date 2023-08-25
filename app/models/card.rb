@@ -8,6 +8,7 @@ class Card < ApplicationRecord
   end  
 
   validates :word, presence: true, uniqueness: { scope: :user_id, case_sensitive: false }
+  validates :definition, presence: true
 
   has_many :card_reviews, dependent: :destroy
   def remember
