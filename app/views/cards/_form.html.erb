@@ -1,7 +1,9 @@
 <%= form_with(model: card) do |form| %> 
   <% if card.errors.any? %>
     <div style="color: red">
-      <h2><%= pluralize(card.errors.count, "ошибка") %> запретила сохранение этой карточки:</h2>
+      <h2>
+        <%= card.errors.count == 1 ? "#{card.errors.count} ошибка" : card.errors.count > 4 ? "#{card.errors.count} ошибок" : "#{card.errors.count} ошибки" %> запретила сохранение этой карточки:
+      </h2>
 
       <ul>
         <% card.errors.each do |error| %>
