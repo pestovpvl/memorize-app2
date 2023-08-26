@@ -5,6 +5,8 @@ ru:
         word: "Слово"
         definition: "Определение"
     errors:
+      messages:
+        record_invalid: "Произошла ошибка в записи"
       models:
         card:
           attributes:
