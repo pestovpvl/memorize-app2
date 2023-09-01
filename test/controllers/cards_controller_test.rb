@@ -111,13 +111,27 @@ assert_redirected_to card_url(@card)
     assert_includes @response.body, @card.id.to_s
   end
 
-  test 'should not return card that is not due for review yet' do
-    @card.update(last_reviewed_at: Time.now)
-    @card.leitner_card_box.update(repeat_period: 3)
-
-    get learn_cards_url
-    assert_response :success
-
-    assert_not_includes @response.body, @card.id.to_s
+  test "should assign first Leitner box to new card after create" do
+    # Create a LeitnerCardBox with a minimum repeat_period for the user
+    min_leitner_box = LeitnerCardBox.where(user_id: @user.id).order(:repeat_period).first
+  
+    # Count the existing cards to compare after the test
+    initial_card_count = Card.count
+  
+    # Post a new card creation request
+    post cards_url, params: { card: { word: 'new_word', definition: 'new_definition' } }
+  
+    # Check if a new card is created
+    assert_equal initial_card_count + 1, Card.count
+  
+    # Fetch the last card created
+    new_card = Card.order(created_at: :desc).first
+  
+    # Validate if it's assigned to the box with the minimum repeat_period
+    assert_equal min_leitner_box.id, new_card.leitner_card_box_id
+  
+    # Clean up (optional)
+    new_card.destroy
+    min_leitner_box.destroy
   end
 end

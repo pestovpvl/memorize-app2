@@ -29,9 +29,6 @@ class CardsController < ApplicationController
     # Find or initialize the first Leitner card box for the current user
     first_box = LeitnerCardBox.find_or_initialize_by(user: current_user, repeat_period: 1)
 
-    # Save the first box if it's new
-    first_box.save if first_box.new_record?
-
     # Initialize the new card
     @card = Card.new(card_params)
     
