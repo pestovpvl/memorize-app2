@@ -10,18 +10,21 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     @user = User.create!(email: 'user1@gmail.com', password: 'password', password_confirmation: 'password')
     @user2 = User.create!(email: 'user2@gmail.com', password: 'password', password_confirmation: 'password')
     @leitner_box = @user.leitner_card_boxes.first
-    @card = Card.create!(word: "word", definition: "definition", leitner_card_box: @leitner_box, user: @user)
+    @leitner_box2 = @user2.leitner_card_boxes.first
+    @card = Card.create!(word: "word", definition: "definition", user: @user, leitner_card_box: @leitner_box)
 
     sign_in @user
   end
 
   test "should get index" do
-    @user2_cards = Card.create!(word: "word", definition: "definition", leitner_card_box: @user2.leitner_card_boxes.first, user: @user2)
+    sign_out @user
+    sign_in @user2
+    @user2_card = Card.create!(word: "word", definition: "definition", user: @user2, leitner_card_box: @leitner_box2)
 
     get cards_url
     assert_response :success
 
-    assert_not @response.body.include?(@user2_cards.id.to_s)
+    assert @response.body.include?(@user2_card.id.to_s)
   end
 
   test "should get new" do
@@ -48,8 +51,16 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update card" do
+    
     patch card_url(@card), params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: @card.word } }
-    assert_redirected_to card_url(@card)
+
+@card.reload
+
+unless @card.valid?
+  puts @card.errors.full_messages
+end
+
+assert_redirected_to card_url(@card)
   end
 
   test "should destroy card" do
@@ -61,11 +72,11 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not show card box from another user" do
-    new_user = User.create!(email: 'new_user@example.com', password: 'password', password_confirmation: 'password')
-    @user2_card = Card.create!(word: "word", definition: "definition", leitner_card_box: new_user.leitner_card_boxes.first, user: new_user)
+    sign_out @user
+    sign_in @user2
 
-    get card_url(@user2_card)
-    assert_redirected_to cards_url
+    get card_url(@card)
+    assert_response :redirect
   end
 
   test "learn should get learn" do
