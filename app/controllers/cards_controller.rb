@@ -4,6 +4,7 @@ class CardsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_card, only: %i[ show edit update destroy ]
   before_action :require_owner, only: %i[ show edit update destroy ]
+  after_action :assign_first_box, only: %i[ create ]
 
   # GET /cards or /cards.json
   def index
@@ -25,9 +26,18 @@ class CardsController < ApplicationController
 
   # POST /cards or /cards.json
   def create
+    # Find or initialize the first Leitner card box for the current user
+    first_box = LeitnerCardBox.find_or_initialize_by(user: current_user, repeat_period: 1)
+
+    # Initialize the new card
     @card = Card.new(card_params)
+    
+    # Assign the first box to the card
+    @card.leitner_card_box = first_box
+    
+    # Assign the current user to the card
     @card.user = current_user
-    @card.leitner_card_box = LeitnerCardBox.where(repeat_period: LeitnerCardBox.minimum(:repeat_period)).first
+
     respond_to do |format|
       if @card.save
         format.html { redirect_to :new_card, notice: "#{@card.word}. Карточка была успешно создана" }
@@ -68,6 +78,7 @@ class CardsController < ApplicationController
                  .where("cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period", current_date)
     @card = @cards.sample
     @statistics = CardStatisticsService.new(current_user).todays_statistics
+    @card_progress = CardProgressBarService.new(@card, current_user).progress
   end
   
   def remember
@@ -98,8 +109,8 @@ class CardsController < ApplicationController
         ActiveRecord::Base.transaction do
           CSV.foreach(file.path, headers: true) do |row|
             card = Card.find_or_initialize_by(
-              word: row[2].strip, 
-              user: current_user, 
+              word: row[2].strip,
+              user: current_user,
               leitner_card_box: current_user.leitner_card_boxes.find_by(repeat_period: 1)
             )
             card.definition = row[3]
@@ -108,30 +119,33 @@ class CardsController < ApplicationController
             else
               updated_cards_count += 1 if card.save
             end
-          rescue => e
-            error_count += 1 # increment error count
-            Rails.logger.error "Ошибка при импорте карточки. #{e.message}"
-            next
-          end
-        end
-  
-        flash[:notice] = "Вы успешно импортировали #{new_cards_count} новых #{new_cards_count == 1 ? 'карточку' : 'карточек'} и обновили #{new_cards_count == 1 ? 'карточку' : 'карточек'}. #{error_count == 1 ? 'карточка' : 'карточек'}#{error_count} не была импортирована."
+          end # This 'end' closes the CSV.foreach block
+        end # This 'end' closes the ActiveRecord::Base.transaction block
       rescue StandardError => e
-        flash[:error] = "Ошибки при импортировании карточек #{e.message}"
+        error_count += 1 # Increment the error_count if there's a StandardError
+        Rails.logger.error "Ошибка при импорте карточки. #{e.message}"
       end
+  
+      flash[:notice] = "Вы успешно импортировали #{new_cards_count} новых #{'карточку'.pluralize(new_cards_count)} и обновили #{updated_cards_count} #{'карточку'.pluralize(updated_cards_count)}. #{error_count} #{'карточка'.pluralize(error_count)} не была импортирована."
     end
     redirect_back(fallback_location: cards_path)
   end
   
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_card
       @card = Card.find(params[:id])
     end
 
+    # Assign the first box to the card
+    def assign_first_box
+      @card.leitner_card_box = LeitnerCardBox.where(repeat_period: LeitnerCardBox.minimum(:repeat_period)).first
+    end
+
     # Only allow a list of trusted parameters through.
     def card_params
-      params.require(:card).permit(:word, :definition, :leitner_card_box_id)
+      params.require(:card).permit(:word, :definition)
     end
 
     def require_owner
