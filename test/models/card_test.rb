@@ -7,7 +7,6 @@ class CardTest < ActiveSupport::TestCase
     @box1 = @user.leitner_card_boxes.find_by(repeat_period: 1)
     @box2 = @user.leitner_card_boxes.find_by(repeat_period: 3)
     @last_box = @user.leitner_card_boxes.find_by(repeat_period: 7)
-
     @card = Card.create!(word: 'test', definition: 'test', user: @user, leitner_card_box: @box1)
   end
 
@@ -31,5 +30,13 @@ class CardTest < ActiveSupport::TestCase
     @card.remember
   
     assert_raises(ActiveRecord::RecordNotFound) { @card.reload }
-  end  
+  end
+
+  test "should add card to first available Leitner card box or create a new one" do
+    assert_difference("LeitnerCardBox.count") do
+      @card = Card.create!(word: 'test', definition: 'test', user: @user)
+    end
+
+    assert_equal @box1, @card.leitner_card_box
+  end
 end
