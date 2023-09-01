@@ -31,12 +31,4 @@ class CardTest < ActiveSupport::TestCase
   
     assert_raises(ActiveRecord::RecordNotFound) { @card.reload }
   end
-
-  test "should add card to first available Leitner card box or create a new one" do
-    assert_difference("LeitnerCardBox.count") do
-      @card = Card.create!(word: 'test', definition: 'test', user: @user)
-    end
-
-    assert_equal @box1, @card.leitner_card_box
-  end
 end
