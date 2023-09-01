@@ -1,8 +1,17 @@
 ru:
   activerecord:
+    attributes:
+      card:
+        word: "Слово"
+        definition: "Определение"
     errors:
+      messages:
+        record_invalid: "Произошла ошибка в записи"
       models:
         card:
           attributes:
             word:
-              taken: "Слово уже существует"
+              taken: " уже существует"
+              blank: " не может быть пустым"
+            definition:
+              blank: " не может быть пустым"

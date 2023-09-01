@@ -7,7 +7,6 @@ class CardTest < ActiveSupport::TestCase
     @box1 = @user.leitner_card_boxes.find_by(repeat_period: 1)
     @box2 = @user.leitner_card_boxes.find_by(repeat_period: 3)
     @last_box = @user.leitner_card_boxes.find_by(repeat_period: 7)
-
     @card = Card.create!(word: 'test', definition: 'test', user: @user, leitner_card_box: @box1)
   end
 
@@ -31,5 +30,5 @@ class CardTest < ActiveSupport::TestCase
     @card.remember
   
     assert_raises(ActiveRecord::RecordNotFound) { @card.reload }
-  end  
+  end
 end
