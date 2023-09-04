@@ -2,12 +2,13 @@ require 'test_helper'
 
 class CardTest < ActiveSupport::TestCase
   def setup
-    @user = User.create!(email: 'art@gmail.com', password: 'password', password_confirmation: 'password')
+    @user = users(:one)
 
-    @box1 = @user.leitner_card_boxes.find_by(repeat_period: 1)
-    @box2 = @user.leitner_card_boxes.find_by(repeat_period: 3)
-    @last_box = @user.leitner_card_boxes.find_by(repeat_period: 7)
-    @card = Card.create!(word: 'test', definition: 'test', user: @user, leitner_card_box: @box1)
+    @box1 = leitner_card_boxes(:box1)
+    @box2 = leitner_card_boxes(:box2)
+    @last_box = leitner_card_boxes(:box3)
+    
+    @card = cards(:one)
   end
 
   test 'should remember card' do
