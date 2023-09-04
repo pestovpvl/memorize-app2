@@ -15,3 +15,8 @@ ru:
               blank: " не может быть пустым"
             definition:
               blank: " не может быть пустым"
+            user:
+              required: "Требуется пользователь"
+            leitner_card_box:
+              required: "Требуется коробка Лейтнера"
+
