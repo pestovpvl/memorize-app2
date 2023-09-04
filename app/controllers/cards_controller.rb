@@ -65,9 +65,8 @@ class CardsController < ApplicationController
   # DELETE /cards/1 or /cards/1.json
   def destroy
     @card.destroy
-
     respond_to do |format|
-      format.html { redirect_to cards_url, notice: "Card was successfully destroyed." }
+      format.html { redirect_to cards_url, notice: "Карточка была успешно удалена" }
       format.json { head :no_content }
     end
   end
