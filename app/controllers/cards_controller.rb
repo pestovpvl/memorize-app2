@@ -144,7 +144,7 @@ class CardsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def card_params
-      params.require(:card).permit(:word, :definition)
+      params.require(:card).permit(:word, :definition, :learned)
     end
 
     def require_owner
