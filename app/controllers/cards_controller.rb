@@ -129,6 +129,10 @@ class CardsController < ApplicationController
     end
     redirect_back(fallback_location: cards_path)
   end
+
+  def learned_cards
+    @cards = current_user.cards.where(learned: true)
+  end
   
 
   private
