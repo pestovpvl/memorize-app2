@@ -138,12 +138,11 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity # Or whatever your application should respond with
   end
 
-  test "should update card" do
-    patch card_url(@card), params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: @card.word } }
-  
+  test "should update card to learned true" do
+    patch card_url(@card), params: { card: { learned: true } }
     @card.reload
   
     assert_redirected_to card_url(@card)
+    assert_equal true, @card.learned
   end
-  
 end
