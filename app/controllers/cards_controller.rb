@@ -8,7 +8,7 @@ class CardsController < ApplicationController
 
   # GET /cards or /cards.json
   def index
-    @cards = current_user.cards
+    @cards = current_user.cards.where.not(learned: true)
   end
 
   # GET /cards/1 or /cards/1.json
@@ -73,7 +73,7 @@ class CardsController < ApplicationController
 
   def learn
     current_date = Time.current
-    @cards = current_user.cards.joins(:leitner_card_box)
+    @cards = current_user.cards.where.not(learned: true).joins(:leitner_card_box)
                  .where("cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period", current_date)
     @card = @cards.sample
     @statistics = CardStatisticsService.new(current_user).todays_statistics
