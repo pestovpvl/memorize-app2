@@ -3,5 +3,11 @@
     <%= render card %>
   <% end %>
 </div>
+<h3>Learned Cards</h3>
+<div class="row">
+  <% @learned_cards.each do |card| %>
+    <%= render card %>
+  <% end %>
+</div>
 
 <%= link_to "Back to leitner card boxes", leitner_card_boxes_path, class: 'btn mt-3' %>
