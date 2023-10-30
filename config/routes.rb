@@ -13,6 +13,8 @@ Rails.application.routes.draw do
       post :forget
     end
   end
+
+  resources :settings, only: [:edit, :update]
   
   devise_for :users
   get 'memory_systems', to: 'memory_systems#index'
