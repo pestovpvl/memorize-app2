@@ -13,6 +13,7 @@ class Card < ApplicationRecord
   has_many :card_reviews, dependent: :destroy
   def remember
     next_box = leitner_card_box.next_box
+    puts "Next box in remember: #{next_box.inspect}"
     
     if next_box
       # Move to the next box
@@ -21,8 +22,12 @@ class Card < ApplicationRecord
         last_reviewed_at: Time.current
       )
     else
-      # No next box, remove the card
-      self.destroy
+      unless self.update(
+        learned: true
+      )
+        puts self.errors.full_messages
+      end
+      
     end
   end
 

@@ -10,7 +10,8 @@ class LeitnerCardBoxesController < ApplicationController
 
   # GET /leitner_card_boxes/1 or /leitner_card_boxes/1.json
   def show
-    @cards = @leitner_card_box.cards
+    @cards = @leitner_card_box.cards.where(learned: false)
+    @learned_cards = @leitner_card_box.cards.where(learned: true)
   end
 
   # GET /leitner_card_boxes/new
