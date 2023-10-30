@@ -7,6 +7,7 @@ class User < ApplicationRecord
   has_many :cards, dependent: :destroy
   has_many :card_reviews, through: :cards
   has_one :user_preference, dependent: :destroy
+  has_one :setting
 
   after_create :create_leitner_card_boxes,
                 :create_user_preference
