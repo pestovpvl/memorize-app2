@@ -1,13 +1,16 @@
+# in test/models/card_test.rb
+
 require 'test_helper'
 
 class CardTest < ActiveSupport::TestCase
   def setup
-    @user = User.create!(email: 'art@gmail.com', password: 'password', password_confirmation: 'password')
+    @user = users(:one)
 
-    @box1 = @user.leitner_card_boxes.find_by(repeat_period: 1)
-    @box2 = @user.leitner_card_boxes.find_by(repeat_period: 3)
-    @last_box = @user.leitner_card_boxes.find_by(repeat_period: 7)
-    @card = Card.create!(word: 'test', definition: 'test', user: @user, leitner_card_box: @box1)
+    @box1 = leitner_card_boxes(:box1)
+    @box2 = leitner_card_boxes(:box2)
+    @last_box = leitner_card_boxes(:box3)
+    
+    @card = cards(:one)
   end
 
   test 'should remember card' do
@@ -24,11 +27,14 @@ class CardTest < ActiveSupport::TestCase
     assert_equal @box1, @card.reload.leitner_card_box
   end
 
-  test 'should remove card in last box' do
+  test 'should mark card as reminded if in last box and learned' do
+    puts "Before: #{@card.leitner_card_box.inspect}"
     @card.leitner_card_box = @last_box
-    @card.save
+    @card.save!
+    puts "After setting last box: #{@card.reload.leitner_card_box.inspect}"
     @card.remember
-  
-    assert_raises(ActiveRecord::RecordNotFound) { @card.reload }
-  end
+    puts "After remember: #{@card.reload.leitner_card_box.inspect}"
+    assert @card.reload.leitner_card_box
+    assert_equal true, @card.learned
+  end  
 end

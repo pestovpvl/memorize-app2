@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   resources :cards do
     collection do
       get :learn
+      get :learned_cards
       post :import
     end
     member do

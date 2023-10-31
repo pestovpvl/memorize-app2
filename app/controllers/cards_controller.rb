@@ -8,7 +8,7 @@ class CardsController < ApplicationController
 
   # GET /cards or /cards.json
   def index
-    @cards = current_user.cards
+    @cards = current_user.cards.where.not(learned: true)
   end
 
   # GET /cards/1 or /cards/1.json
@@ -73,9 +73,10 @@ class CardsController < ApplicationController
 
   def learn
     current_date = Time.current
-    @cards = current_user.cards.joins(:leitner_card_box)
+    @cards = current_user.cards.where.not(learned: true).joins(:leitner_card_box)
                  .where("cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period", current_date)
     @card = @cards.sample
+    @current_memory_box_period = @card.leitner_card_box.repeat_period
     @statistics = CardStatisticsService.new(current_user).todays_statistics
     @card_progress = CardProgressBarService.new(@card, current_user).progress
   end
@@ -129,6 +130,10 @@ class CardsController < ApplicationController
     end
     redirect_back(fallback_location: cards_path)
   end
+
+  def learned_cards
+    @cards = current_user.cards.where(learned: true)
+  end
   
 
   private
@@ -144,7 +149,7 @@ class CardsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def card_params
-      params.require(:card).permit(:word, :definition)
+      params.require(:card).permit(:word, :definition, :learned)
     end
 
     def require_owner
