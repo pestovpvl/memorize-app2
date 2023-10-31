@@ -5,13 +5,11 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   # Include Devise test helpers
   include Devise::Test::IntegrationHelpers
   setup do
-    
-
-    @user = User.create!(email: 'user1@gmail.com', password: 'password', password_confirmation: 'password')
-    @user2 = User.create!(email: 'user2@gmail.com', password: 'password', password_confirmation: 'password')
-    @leitner_box = @user.leitner_card_boxes.first
-    @leitner_box2 = @user2.leitner_card_boxes.first
-    @card = Card.create!(word: "word", definition: "definition", user: @user, leitner_card_box: @leitner_box)
+    @user = users(:one)
+    @user2 = users(:two)
+    @leitner_box = leitner_card_boxes(:box1)
+    @leitner_box2 = leitner_card_boxes(:box2)
+    @card = cards(:one)
 
     sign_in @user
   end
@@ -48,19 +46,6 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   test "should get edit" do
     get edit_card_url(@card)
     assert_response :success
-  end
-
-  test "should update card" do
-    
-    patch card_url(@card), params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: @card.word } }
-
-@card.reload
-
-unless @card.valid?
-  puts @card.errors.full_messages
-end
-
-assert_redirected_to card_url(@card)
   end
 
   test "should destroy card" do
@@ -133,5 +118,31 @@ assert_redirected_to card_url(@card)
     # Clean up (optional)
     new_card.destroy
     min_leitner_box.destroy
+  end
+
+  test "should update card successfully" do
+    patch card_url(@card), params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: @card.word } }
+    @card.reload
+  
+    unless @card.valid?
+      puts @card.errors.full_messages
+    end
+  
+    assert_redirected_to card_url(@card)
+  end
+
+  test "should not update invalid card" do
+    patch card_url(@card), params: { card: { definition: nil, leitner_card_box_id: nil, word: nil } }
+    @card.reload
+  
+    assert_response :unprocessable_entity # Or whatever your application should respond with
+  end
+
+  test "should update card to learned true" do
+    patch card_url(@card), params: { card: { learned: true } }
+    @card.reload
+  
+    assert_redirected_to card_url(@card)
+    assert_equal true, @card.learned
   end
 end

@@ -2,7 +2,7 @@
   <div class="card p-3">
     <a id="<%= dom_id(leitner_card_box) %>" href="<%= leitner_card_box_path(leitner_card_box) %>">
         <p class="leitner-card-box__repeat_period">Период повторения: <%= leitner_card_box.repeat_period %></p>
-        <p>Количество карточек: <%= leitner_card_box.cards.count %></p>
+        <p>Количество карточек: <%= leitner_card_box.cards.where.not(learned: true).count %></p>
         <a href="<%= edit_leitner_card_box_path(leitner_card_box) %>">Редактировать</a>
         <a href="<%= leitner_card_box_path(leitner_card_box) %>" data-turbo-method="delete" data-turbo-confirm="Вы уверены?">Удалить</a>
     </a>

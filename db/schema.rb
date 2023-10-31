@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_08_06_012431) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_04_175942) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -30,8 +30,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_06_012431) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "last_reviewed_at"
+    t.boolean "learned", default: false
     t.index ["leitner_card_box_id"], name: "index_cards_on_leitner_card_box_id"
     t.index ["user_id"], name: "index_cards_on_user_id"
+  end
+
+  create_table "learned_cards", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "card_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["card_id"], name: "index_learned_cards_on_card_id"
+    t.index ["user_id"], name: "index_learned_cards_on_user_id"
   end
 
   create_table "leitner_card_boxes", force: :cascade do |t|
@@ -47,6 +57,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_06_012431) do
     t.integer "daily_goal", default: 10
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "locale"
     t.index ["user_id"], name: "index_user_preferences_on_user_id"
   end
 

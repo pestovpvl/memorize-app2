@@ -1,0 +1,11 @@
+<h3>Learned Cards</h3>
+<% @cards.each do |card| %>
+  <div class="card">
+    <div class="card-header">
+      <%= card.word %>
+    </div>
+    <div class="card-body">
+      <%= card.definition %>
+    </div>
+  </div>
+<% end %>
