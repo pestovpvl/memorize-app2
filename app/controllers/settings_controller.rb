@@ -1,13 +1,19 @@
 class SettingsController < ApplicationController
   def edit
-    # Load the current user's settings, assuming you have a current_user method
-    @user = current_user
+    unless current_user.setting
+      if Setting.create!(user: current_user)
+        
+      else
+        redirect_to edit_setting_path, notice: 'Error'
+      end
+    end
+    @setting = current_user.setting
   end
 
   def update
     # Update settings logic here
-    @user = current_user
-    if @user.update(user_params)
+    @setting = current_user.setting
+    if @setting.update(setting_params)
       redirect_to edit_setting_path, notice: 'Settings updated successfully'
     else
       render :edit
@@ -16,7 +22,7 @@ class SettingsController < ApplicationController
 
   private
 
-  def user_params
-    params.require(:user).permit(:name, :email, :etc)
+  def setting_params
+    params.require(:setting).permit(:auto_play_word_sound)
   end
 end
