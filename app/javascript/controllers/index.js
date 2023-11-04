@@ -12,3 +12,6 @@ application.register("gpt-phonetic-transcription", GptPhoneticTranscriptionContr
 
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
+
+import WordVoiceController from "./word_voice_controller"
+application.register("word_voice", WordVoiceController)
