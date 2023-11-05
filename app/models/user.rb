@@ -10,14 +10,14 @@ class User < ApplicationRecord
   has_one :setting, dependent: :destroy
 
   after_create :create_leitner_card_boxes,
-                :create_user_preference,
-                :assign_setting
+               :create_user_preference,
+               :assign_setting
 
   private
 
   def create_leitner_card_boxes
     LeitnerCardBox::DEFAULT_REPEAT_PERIODS.each do |repeat_period|
-      leitner_card_boxes.create!(repeat_period: repeat_period)
+      leitner_card_boxes.create!(repeat_period:)
     end
   end
 

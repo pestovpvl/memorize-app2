@@ -9,7 +9,7 @@ class CardTest < ActiveSupport::TestCase
     @box1 = leitner_card_boxes(:box1)
     @box2 = leitner_card_boxes(:box2)
     @last_box = leitner_card_boxes(:box3)
-    
+
     @card = cards(:one)
   end
 
@@ -36,5 +36,5 @@ class CardTest < ActiveSupport::TestCase
     puts "After remember: #{@card.reload.leitner_card_box.inspect}"
     assert @card.reload.leitner_card_box
     assert_equal true, @card.learned
-  end  
+  end
 end
