@@ -21,10 +21,8 @@ class MediaService
       return []
     end
     json = JSON.parse(response.body)
-    if json['results'].nil?
-      return []
-    else
-      json['results'].map { |result| result['media'].first[format]['url'] }
-    end
+    return [] if json['results'].nil?
+
+    json['results'].map { |result| result['media'].first[format]['url'] }
   end
 end
