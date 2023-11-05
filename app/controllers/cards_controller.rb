@@ -2,9 +2,9 @@ require 'csv'
 
 class CardsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_card, only: %i[ show edit update destroy ]
-  before_action :require_owner, only: %i[ show edit update destroy ]
-  after_action :assign_first_box, only: %i[ create ]
+  before_action :set_card, only: %i[show edit update destroy]
+  before_action :require_owner, only: %i[show edit update destroy]
+  after_action :assign_first_box, only: %i[create]
 
   # GET /cards or /cards.json
   def index
@@ -12,8 +12,7 @@ class CardsController < ApplicationController
   end
 
   # GET /cards/1 or /cards/1.json
-  def show
-  end
+  def show; end
 
   # GET /cards/new
   def new
@@ -21,8 +20,7 @@ class CardsController < ApplicationController
   end
 
   # GET /cards/1/edit
-  def edit
-  end
+  def edit; end
 
   # POST /cards or /cards.json
   def create
@@ -31,10 +29,10 @@ class CardsController < ApplicationController
 
     # Initialize the new card
     @card = Card.new(card_params)
-    
+
     # Assign the first box to the card
     @card.leitner_card_box = first_box
-    
+
     # Assign the current user to the card
     @card.user = current_user
 
@@ -53,7 +51,7 @@ class CardsController < ApplicationController
   def update
     respond_to do |format|
       if @card.update(card_params)
-        format.html { redirect_to card_url(@card), notice: "Карточка была успешно обновлена" }
+        format.html { redirect_to card_url(@card), notice: 'Карточка была успешно обновлена' }
         format.json { render :show, status: :ok, location: @card }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -66,7 +64,7 @@ class CardsController < ApplicationController
   def destroy
     @card.destroy
     respond_to do |format|
-      format.html { redirect_to cards_url, notice: "Карточка была успешно удалена" }
+      format.html { redirect_to cards_url, notice: 'Карточка была успешно удалена' }
       format.json { head :no_content }
     end
   end
@@ -74,22 +72,22 @@ class CardsController < ApplicationController
   def learn
     current_date = Time.current
     @cards = current_user.cards.where.not(learned: true).joins(:leitner_card_box)
-                 .where("cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period", current_date)
+                         .where('cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period', current_date)
     @card = @cards.sample
-    if @card
-      @current_memory_box_period = @card.leitner_card_box.repeat_period
-      @statistics = CardStatisticsService.new(current_user).todays_statistics
-      @card_progress = CardProgressBarService.new(@card, current_user).progress
-    end
+    return unless @card
+
+    @current_memory_box_period = @card.leitner_card_box.repeat_period
+    @statistics = CardStatisticsService.new(current_user).todays_statistics
+    @card_progress = CardProgressBarService.new(@card, current_user).progress
   end
-  
+
   def remember
     @card = current_user.cards.find(params[:id])
     @card.remember
     @card.card_reviews.create(success: true)
     redirect_to learn_cards_path
   end
-  
+
   def forget
     @card = current_user.cards.find(params[:id])
     @card.forget
@@ -101,12 +99,12 @@ class CardsController < ApplicationController
   def import
     file = params[:file]
     if file.nil?
-      flash[:error] = "Вы должны выбрать файл для импорта."
+      flash[:error] = 'Вы должны выбрать файл для импорта.'
     else
       new_cards_count = 0
       updated_cards_count = 0
       error_count = 0
-  
+
       begin
         ActiveRecord::Base.transaction do
           CSV.foreach(file.path, headers: true) do |row|
@@ -118,8 +116,8 @@ class CardsController < ApplicationController
             card.definition = row[3]
             if card.new_record?
               new_cards_count += 1 if card.save
-            else
-              updated_cards_count += 1 if card.save
+            elsif card.save
+              updated_cards_count += 1
             end
           end # This 'end' closes the CSV.foreach block
         end # This 'end' closes the ActiveRecord::Base.transaction block
@@ -127,8 +125,9 @@ class CardsController < ApplicationController
         error_count += 1 # Increment the error_count if there's a StandardError
         Rails.logger.error "Ошибка при импорте карточки. #{e.message}"
       end
-  
-      flash[:notice] = "Вы успешно импортировали #{new_cards_count} новых #{'карточку'.pluralize(new_cards_count)} и обновили #{updated_cards_count} #{'карточку'.pluralize(updated_cards_count)}. #{error_count} #{'карточка'.pluralize(error_count)} не была импортирована."
+
+      flash[:notice] =
+        "Вы успешно импортировали #{new_cards_count} новых #{'карточку'.pluralize(new_cards_count)} и обновили #{updated_cards_count} #{'карточку'.pluralize(updated_cards_count)}. #{error_count} #{'карточка'.pluralize(error_count)} не была импортирована."
     end
     redirect_back(fallback_location: cards_path)
   end
@@ -136,27 +135,27 @@ class CardsController < ApplicationController
   def learned_cards
     @cards = current_user.cards.where(learned: true)
   end
-  
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_card
-      @card = Card.find(params[:id])
-    end
 
-    # Assign the first box to the card
-    def assign_first_box
-      @card.leitner_card_box = LeitnerCardBox.where(repeat_period: LeitnerCardBox.minimum(:repeat_period)).first
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_card
+    @card = Card.find(params[:id])
+  end
 
-    # Only allow a list of trusted parameters through.
-    def card_params
-      params.require(:card).permit(:word, :definition, :learned)
-    end
+  # Assign the first box to the card
+  def assign_first_box
+    @card.leitner_card_box = LeitnerCardBox.where(repeat_period: LeitnerCardBox.minimum(:repeat_period)).first
+  end
 
-    def require_owner
-      unless current_user == @card.user
-        redirect_to cards_url, notice: "Вы не авторизованы для просмотра этой карточки"
-      end
-    end
+  # Only allow a list of trusted parameters through.
+  def card_params
+    params.require(:card).permit(:word, :definition, :learned)
+  end
+
+  def require_owner
+    return if current_user == @card.user
+
+    redirect_to cards_url, notice: 'Вы не авторизованы для просмотра этой карточки'
+  end
 end
