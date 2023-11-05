@@ -13,7 +13,13 @@
         <%= render 'card_buttons', card: @card %>
       </div>
       <div data-controller="gpt">
-        <button class="btn btn-outline-dark" data-gpt-target="button" data-word='<%= @card.word %>' data-action="click->gpt#generate">Сгенерировать предложение</button>
+        <button 
+          class="btn btn-outline-dark" 
+          data-gpt-target="button" 
+          data-word='<%= @card.word %>' 
+          data-action="click->gpt#generate">
+            Сгенерировать предложение
+          </button>
         <div data-gpt-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
           <span class="visually-hidden">Загрузка...</span>
         </div>
