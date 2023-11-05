@@ -7,10 +7,11 @@ class User < ApplicationRecord
   has_many :cards, dependent: :destroy
   has_many :card_reviews, through: :cards
   has_one :user_preference, dependent: :destroy
-  has_one :setting
+  has_one :setting, dependent: :destroy
 
   after_create :create_leitner_card_boxes,
-                :create_user_preference
+                :create_user_preference,
+                :assign_setting
 
   private
 
@@ -22,5 +23,9 @@ class User < ApplicationRecord
 
   def create_user_preference
     UserPreference.create!(user: self)
+  end
+
+  def assign_setting
+    Setting.create!(user: self)
   end
 end
