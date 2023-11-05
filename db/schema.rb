@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_04_175942) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_04_222236) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -52,6 +52,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_04_175942) do
     t.index ["user_id"], name: "index_leitner_card_boxes_on_user_id"
   end
 
+  create_table "settings", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "auto_play_word_sound"
+    t.index ["user_id"], name: "index_settings_on_user_id"
+  end
+
   create_table "user_preferences", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.integer "daily_goal", default: 10
@@ -77,5 +85,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_04_175942) do
   add_foreign_key "cards", "leitner_card_boxes"
   add_foreign_key "cards", "users"
   add_foreign_key "leitner_card_boxes", "users"
+  add_foreign_key "settings", "users"
   add_foreign_key "user_preferences", "users"
 end

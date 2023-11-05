@@ -14,7 +14,9 @@ Rails.application.routes.draw do
       post :forget
     end
   end
-  
+
+  resource :setting, only: [:edit, :update]
+
   devise_for :users
   get 'memory_systems', to: 'memory_systems#index'
   get '/api/gpt_sentence/:message', to: 'api#gpt_sentence'

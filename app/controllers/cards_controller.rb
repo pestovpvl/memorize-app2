@@ -76,9 +76,11 @@ class CardsController < ApplicationController
     @cards = current_user.cards.where.not(learned: true).joins(:leitner_card_box)
                  .where("cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period", current_date)
     @card = @cards.sample
-    @current_memory_box_period = @card.leitner_card_box.repeat_period
-    @statistics = CardStatisticsService.new(current_user).todays_statistics
-    @card_progress = CardProgressBarService.new(@card, current_user).progress
+    if @card
+      @current_memory_box_period = @card.leitner_card_box.repeat_period
+      @statistics = CardStatisticsService.new(current_user).todays_statistics
+      @card_progress = CardProgressBarService.new(@card, current_user).progress
+    end
   end
   
   def remember
