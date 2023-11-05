@@ -1,45 +1,45 @@
-require "application_system_test_case"
+require 'application_system_test_case'
 
 class CardsTest < ApplicationSystemTestCase
   setup do
     @card = cards(:one)
   end
 
-  test "visiting the index" do
+  test 'visiting the index' do
     visit cards_url
-    assert_selector "h1", text: "Cards"
+    assert_selector 'h1', text: 'Cards'
   end
 
-  test "should create card" do
+  test 'should create card' do
     visit cards_url
-    click_on "New card"
+    click_on 'New card'
 
-    fill_in "Definition", with: @card.definition
-    fill_in "Leitner card box", with: @card.leitner_card_box_id
-    fill_in "Word", with: @card.word
-    click_on "Create Card"
+    fill_in 'Definition', with: @card.definition
+    fill_in 'Leitner card box', with: @card.leitner_card_box_id
+    fill_in 'Word', with: @card.word
+    click_on 'Create Card'
 
-    assert_text "Card was successfully created"
-    click_on "Back"
+    assert_text 'Card was successfully created'
+    click_on 'Back'
   end
 
-  test "should update Card" do
+  test 'should update Card' do
     visit card_url(@card)
-    click_on "Edit this card", match: :first
+    click_on 'Edit this card', match: :first
 
-    fill_in "Definition", with: @card.definition
-    fill_in "Leitner card box", with: @card.leitner_card_box_id
-    fill_in "Word", with: @card.word
-    click_on "Update Card"
+    fill_in 'Definition', with: @card.definition
+    fill_in 'Leitner card box', with: @card.leitner_card_box_id
+    fill_in 'Word', with: @card.word
+    click_on 'Update Card'
 
-    assert_text "Card was successfully updated"
-    click_on "Back"
+    assert_text 'Card was successfully updated'
+    click_on 'Back'
   end
 
-  test "should destroy Card" do
+  test 'should destroy Card' do
     visit card_url(@card)
-    click_on "Destroy this card", match: :first
+    click_on 'Destroy this card', match: :first
 
-    assert_text "Card was successfully destroyed"
+    assert_text 'Card was successfully destroyed'
   end
 end

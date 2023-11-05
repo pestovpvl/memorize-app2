@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
+  root 'cards#learn'
 
-  root "cards#learn"
-  
   resources :leitner_card_boxes
   resources :cards do
     collection do
@@ -15,7 +14,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resource :setting, only: [:edit, :update]
+  resource :setting, only: %i[edit update]
 
   devise_for :users
   get 'memory_systems', to: 'memory_systems#index'

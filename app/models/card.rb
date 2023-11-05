@@ -5,7 +5,7 @@ class Card < ApplicationRecord
   def word=(value)
     value = value.strip unless value.nil?
     super(value)
-  end  
+  end
 
   validates :word, presence: true, uniqueness: { scope: :user_id, case_sensitive: false }
   validates :definition, presence: true
@@ -14,26 +14,26 @@ class Card < ApplicationRecord
   def remember
     next_box = leitner_card_box.next_box
     puts "Next box in remember: #{next_box.inspect}"
-    
+
     if next_box
       # Move to the next box
-      self.update(
+      update(
         leitner_card_box: next_box,
         last_reviewed_at: Time.current
       )
     else
-      unless self.update(
+      unless update(
         learned: true
       )
-        puts self.errors.full_messages
+        puts errors.full_messages
       end
-      
+
     end
   end
 
   def forget
     # Move back to the first box
-    self.update(
+    update(
       leitner_card_box: LeitnerCardBox.first_box(user),
       last_reviewed_at: Time.current
     )
