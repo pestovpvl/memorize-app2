@@ -1,4 +1,4 @@
-require "test_helper"
+require 'test_helper'
 require 'pry'
 
 class CardsControllerTest < ActionDispatch::IntegrationTest
@@ -14,10 +14,10 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
-  test "should get index" do
+  test 'should get index' do
     sign_out @user
     sign_in @user2
-    @user2_card = Card.create!(word: "word", definition: "definition", user: @user2, leitner_card_box: @leitner_box2)
+    @user2_card = Card.create!(word: 'word', definition: 'definition', user: @user2, leitner_card_box: @leitner_box2)
 
     get cards_url
     assert_response :success
@@ -25,38 +25,40 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert @response.body.include?(@user2_card.id.to_s)
   end
 
-  test "should get new" do
+  test 'should get new' do
     get new_card_url
     assert_response :success
   end
 
-  test "should create card" do
-    assert_difference("Card.count") do
-      post cards_url, params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: (@card.word + "aa") } }
+  test 'should create card' do
+    assert_difference('Card.count') do
+      post cards_url,
+           params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id,
+                             word: (@card.word + 'aa') } }
     end
 
     assert_redirected_to new_card_path
   end
 
-  test "should show card" do
+  test 'should show card' do
     get card_url(@user.cards.first)
     assert_response :success
   end
 
-  test "should get edit" do
+  test 'should get edit' do
     get edit_card_url(@card)
     assert_response :success
   end
 
-  test "should destroy card" do
-    assert_difference("Card.count", -1) do
+  test 'should destroy card' do
+    assert_difference('Card.count', -1) do
       delete card_url(@card)
     end
 
     assert_redirected_to cards_url
   end
 
-  test "should not show card box from another user" do
+  test 'should not show card box from another user' do
     sign_out @user
     sign_in @user2
 
@@ -64,7 +66,7 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
-  test "learn should get learn" do
+  test 'learn should get learn' do
     get learn_cards_url
     assert_response :success
   end
@@ -96,52 +98,52 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_includes @response.body, @card.id.to_s
   end
 
-  test "should assign first Leitner box to new card after create" do
+  test 'should assign first Leitner box to new card after create' do
     # Create a LeitnerCardBox with a minimum repeat_period for the user
     min_leitner_box = LeitnerCardBox.where(user_id: @user.id).order(:repeat_period).first
-  
+
     # Count the existing cards to compare after the test
     initial_card_count = Card.count
-  
+
     # Post a new card creation request
     post cards_url, params: { card: { word: 'new_word', definition: 'new_definition' } }
-  
+
     # Check if a new card is created
     assert_equal initial_card_count + 1, Card.count
-  
+
     # Fetch the last card created
     new_card = Card.order(created_at: :desc).first
-  
+
     # Validate if it's assigned to the box with the minimum repeat_period
     assert_equal min_leitner_box.id, new_card.leitner_card_box_id
-  
+
     # Clean up (optional)
     new_card.destroy
     min_leitner_box.destroy
   end
 
-  test "should update card successfully" do
-    patch card_url(@card), params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id, word: @card.word } }
+  test 'should update card successfully' do
+    patch card_url(@card),
+          params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id,
+                            word: @card.word } }
     @card.reload
-  
-    unless @card.valid?
-      puts @card.errors.full_messages
-    end
-  
+
+    puts @card.errors.full_messages unless @card.valid?
+
     assert_redirected_to card_url(@card)
   end
 
-  test "should not update invalid card" do
+  test 'should not update invalid card' do
     patch card_url(@card), params: { card: { definition: nil, leitner_card_box_id: nil, word: nil } }
     @card.reload
-  
+
     assert_response :unprocessable_entity # Or whatever your application should respond with
   end
 
-  test "should update card to learned true" do
+  test 'should update card to learned true' do
     patch card_url(@card), params: { card: { learned: true } }
     @card.reload
-  
+
     assert_redirected_to card_url(@card)
     assert_equal true, @card.learned
   end
