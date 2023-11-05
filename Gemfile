@@ -57,7 +57,7 @@ group :development, :test do
   gem "debug", platforms: %i[ mri mingw x64_mingw ]
   gem 'pry'
   gem 'dotenv-rails', groups: [:development, :test]
-
+  gem "brakeman"
 end
 
 group :development do
