@@ -6,11 +6,9 @@ class User < ApplicationRecord
   has_many :leitner_card_boxes, dependent: :destroy
   has_many :cards, dependent: :destroy
   has_many :card_reviews, through: :cards
-  has_one :user_preference, dependent: :destroy
   has_one :setting, dependent: :destroy
 
   after_create :create_leitner_card_boxes,
-               :create_user_preference,
                :assign_setting
 
   private
