@@ -7,18 +7,18 @@ class CardStatisticsService
     today_beginning = Time.now.beginning_of_day
     today_reviews = @user.card_reviews.where('card_reviews.created_at >= ?', today_beginning)
 
-    right_answers = today_reviews.where(success: true).count
-    wrong_answers = today_reviews.where(success: false).count
-    total_reviews = right_answers + wrong_answers
+    today_right_answers = today_reviews.where(success: true).count
+    today_wrong_answers = today_reviews.where(success: false).count
+    today_total_reviews = today_right_answers + today_wrong_answers
     unless @user.setting
       Setting.create(user: @user)
     end
 
     {
-      right: right_answers,
-      wrong: wrong_answers,
-      total: total_reviews,
-      daily_goal: @user.setting.words_per_day_goal
+      today_right: today_right_answers,
+      today_wrong: today_wrong_answers,
+      today_total: today_total_reviews,
+      today_daily_goal: @user.setting.words_per_day_goal
     }
   end
 end
