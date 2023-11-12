@@ -1,5 +1,5 @@
 require 'csv'
-
+include RussianPluralization
 class CardsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_card, only: %i[show edit update destroy]
@@ -125,8 +125,12 @@ class CardsController < ApplicationController
         Rails.logger.error "Ошибка при импорте карточки. #{e.message}"
       end
 
-      flash[:notice] =
-        "Вы успешно импортировали #{new_cards_count} новых #{'карточку'.pluralize(new_cards_count)} и обновили #{updated_cards_count} #{'карточку'.pluralize(updated_cards_count)}. #{error_count} #{'карточка'.pluralize(error_count)} не была импортирована."
+      flash[:notice] = 
+        "Вы успешно " +
+        (new_cards_count != 0 ? "импортировали #{new_cards_count} новых #{pluralize_russian(new_cards_count, 'карточку', 'карточки', 'карточек')} и " : "") +
+        (updated_cards_count != 0 ? "обновили #{updated_cards_count} #{pluralize_russian(updated_cards_count, 'карточку', 'карточки', 'карточек')}. " : "") +
+        (error_count != 0 ? "#{error_count} #{pluralize_russian(error_count, 'карточка', 'карточки', 'карточек')} не #{pluralize_russian(error_count, 'была', 'были', 'было')} #{pluralize_russian(error_count, 'импортирована', 'импортированы', 'импортированы')}." : "")
+
     end
     redirect_back(fallback_location: cards_path)
   end
