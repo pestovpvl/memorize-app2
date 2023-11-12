@@ -21,10 +21,6 @@ class User < ApplicationRecord
     end
   end
 
-  def create_user_preference
-    UserPreference.create!(user: self)
-  end
-
   def assign_setting
     Setting.create!(user: self)
   end

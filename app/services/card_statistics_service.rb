@@ -10,6 +10,9 @@ class CardStatisticsService
     right_answers = today_reviews.where(success: true).count
     wrong_answers = today_reviews.where(success: false).count
     total_reviews = right_answers + wrong_answers
+    unless @user.user_preference
+      Setting.create(user: @user)
+    end
 
     {
       right: right_answers,
