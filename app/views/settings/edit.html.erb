@@ -12,16 +12,20 @@
       </ul>
     </div>
   <% end %>
+  <div class="form-check form-switch">
+    <%= form.check_box :auto_play_word_sound, class: 'form-check-input' %>
+    <%= form.label :auto_play_word_sound, class: 'form-check-label' %>
+  </div>
 
-  <div class="field">
-    <%= form.check_box :auto_play_word_sound %>
-    <%= form.label :auto_play_word_sound, "Auto-play word sound" %>
+  <div class="input-group input-group-outline my-3">
+    <%= form.label :words_per_day_goal, class: 'form-label' %>
+    <%= form.number_field :words_per_day_goal, class: 'form-control' %>
   </div>
 
   <!-- Add other fields here -->
 
   <div class="actions">
-    <%= form.submit %>
+    <%= form.submit class: "btn bg-gradient-secondary" %>
   </div>
 
 <% end %>
