@@ -18,7 +18,7 @@ class CardStatisticsService
       right: right_answers,
       wrong: wrong_answers,
       total: total_reviews,
-      daily_goal: @user.user_preference.daily_goal
+      daily_goal: @user.setting.words_per_day_goal
     }
   end
 end

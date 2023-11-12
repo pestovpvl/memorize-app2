@@ -14,7 +14,7 @@ class SettingsController < ApplicationController
   private
 
   def setting_params
-    params.require(:setting).permit(:auto_play_word_sound, :daily_goal)
+    params.require(:setting).permit(:auto_play_word_sound, :words_per_day_goal)
   end
 
   # Use or create the associated setting in a before_action
