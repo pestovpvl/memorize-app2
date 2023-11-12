@@ -77,8 +77,7 @@ class CardsController < ApplicationController
     return unless @card
 
     @current_memory_box_period = @card.leitner_card_box.repeat_period
-    @statistics = CardStatisticsService.new(current_user).todays_statistics
-    @card_progress = CardProgressBarService.new(@card, current_user).progress
+    @today_statistics = CardStatisticsService.new(current_user).todays_statistics
   end
 
   def remember
