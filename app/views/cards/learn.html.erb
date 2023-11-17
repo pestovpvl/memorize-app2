@@ -7,7 +7,6 @@
             <input type="hidden" data-gpt-phonetic-transcription-target="word" value='<%= @card.word %>'>
           </span>
         </h6>
-        <p>Current repeat period: <%=@current_memory_box_period%></p>
       </div>
       <div class="d-flex ms-auto">
         <%= render 'card_buttons', card: @card %>
@@ -35,18 +34,27 @@
         <% end %>
       </div>
       <div>
+        <%= render 'statistics', today_statistics: @today_statistics %>
         <details>
-          <summary>Ответ:</summary>
+          <summary class="btn btn-primary btn-sm">
+            Ответ 
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right-short" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"></path>
+            </svg>
+          </summary>
           <%= @card.definition %>
         </details>
-      
+        <p>Периуд следующего повторения: <%=@current_memory_box_period%></p>
         <details>
-          <summary>Медиа файлы</summary>
+          <summary class="btn btn-primary btn-sm">
+            Показать анимацию
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-btn-fill" viewBox="0 0 16 16">
+              <path d="M0 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm6.79-6.907A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814l-3.5-2.5z"/>
+            </svg>
+          </summary>
           <% media = MediaService.fetch_media(@card.word, 'gif') %>
           <%= render 'media', media: media %>
         </details>
-
-        <%= render 'statistics', today_statistics: @today_statistics %>
       </div>
     </div>
   </div>
