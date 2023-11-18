@@ -1,15 +1,25 @@
 <% if @card %>
   <div class="card w-100">
+    <div class="card-body border-0 p-0">
+      <div class='wrap__progress border-0 my-2'>
+        <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: <%= @today_statistics[:total_reviews].to_f / @today_statistics[:daily_goal] * 100 %>%"></div>
+        </div>
+      </div>
+    </div>
     <div class="card-body">
-      <div class="d-flex justify-content-between">
-        <h6 class="card-subtitle mb-2 text-body-secondary"><%= @card.word %> 
+      <div class="d-flex align-items-baseline justify-content-between pb-3">
+        <h6 class="card-subtitle text-body-secondary"><%= @card.word %> 
           <span data-controller="gpt-phonetic-transcription" data-gpt-phonetic-transcription-target="output">
             <input type="hidden" data-gpt-phonetic-transcription-target="word" value='<%= @card.word %>'>
           </span>
         </h6>
-      </div>
-      <div class="d-flex ms-auto">
-        <%= render 'card_buttons', card: @card %>
+        <%= link_to edit_card_path(@card) do %>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+            <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+            <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5v11z"/>
+          </svg>
+        <% end %>
       </div>
       <div data-controller="gpt">
         <button 
@@ -24,27 +34,16 @@
         </div>
         <span data-gpt-target="output" class="d-block pb-2"></span>
       </div>
-      <div class="d-flex">
-        <%= form_with(url: remember_card_path(@card), local: true) do %>
-          <%= submit_tag "Помню", class: 'btn btn-success' %>
-        <% end %>
-      
-        <%= form_with(url: forget_card_path(@card), local: true) do %>
-          <%= submit_tag "Не помню", class: 'btn btn-danger mx-3' %>
-        <% end %>
-      </div>
+
       <div>
-        <%= render 'statistics', today_statistics: @today_statistics %>
         <details>
           <summary class="btn btn-primary btn-sm">
-            Ответ 
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-              <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"></path>
-            </svg>
+            Показать ответ 
           </summary>
-          <%= @card.definition %>
+          <div class="d-block pb-3">
+            <%= @card.definition %>
+          </div>
         </details>
-        <p><%=@current_memory_box_period%></p>
         <details>
           <summary class="btn btn-primary btn-sm">
             Показать анимацию
@@ -59,6 +58,30 @@
     </div>
   </div>
 
+  <!-- Modal -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Информация</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-bg-light my-3 p-3">
+            Дневная цель: <%= @today_statistics[:daily_goal] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> </br>
+            <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
+            <%= pluralize_russian(@today_statistics[:right_answers], 'Правельный', 'Правильных', 'Правильных') %> <%= @today_statistics[:right_answers] %> <%= pluralize_russian(@today_statistics[:right_answers], 'ответ', 'ответа', 'ответов') %></br>
+            <%= pluralize_russian(@today_statistics[:wrong_answers], 'Неправельный', 'Неправильных', 'Неправильных') %> <%= @today_statistics[:wrong_answers] %> <%= pluralize_russian(@today_statistics[:wrong_answers], 'ответ', 'ответа', 'ответов') %></br>
+            <%= "Период повторения этого слова составляет #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, 'день', 'дня', 'дней')}." %>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть окно </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%= render "fixed-bottom" %>
 <% elsif %>
   <h3> Для начала работы добавьте карточки </h3>
   <%= link_to "Добавить карточки", new_card_path, class: 'btn btn-primary' %>
