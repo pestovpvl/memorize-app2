@@ -75,6 +75,7 @@ class CardsController < ApplicationController
                          .where('cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period', current_date)
     @card = @cards.sample
     return unless @card
+
     @current_memory_box_period = @card.leitner_card_box.repeat_period
     @today_statistics = CardStatisticsService.new(current_user).todays_statistics
   end
@@ -124,11 +125,29 @@ class CardsController < ApplicationController
         Rails.logger.error "Ошибка при импорте карточки. #{e.message}"
       end
 
-      flash[:notice] = 
-        "Вы успешно " +
-        (new_cards_count != 0 ? "импортировали #{new_cards_count} новых #{pluralize_russian(new_cards_count, 'карточку', 'карточки', 'карточек')} и " : "") +
-        (updated_cards_count != 0 ? "обновили #{updated_cards_count} #{pluralize_russian(updated_cards_count, 'карточку', 'карточки', 'карточек')}. " : "") +
-        (error_count != 0 ? "#{error_count} #{pluralize_russian(error_count, 'карточка', 'карточки', 'карточек')} не #{pluralize_russian(error_count, 'была', 'были', 'было')} #{pluralize_russian(error_count, 'импортирована', 'импортированы', 'импортированы')}." : "")
+      flash[:notice] =
+        'Вы успешно ' +
+        (if new_cards_count != 0
+           "импортировали #{new_cards_count} новых #{pluralize_russian(new_cards_count,
+                                                                       'карточку', 'карточки', 'карточек')} и "
+         else
+           ''
+         end) +
+        (if updated_cards_count != 0
+           "обновили #{updated_cards_count} #{pluralize_russian(updated_cards_count,
+                                                                'карточку', 'карточки', 'карточек')}. "
+         else
+           ''
+         end) +
+        (if error_count != 0
+           "#{error_count} #{pluralize_russian(error_count, 'карточка', 'карточки',
+                                               'карточек')} не #{pluralize_russian(error_count, 'была', 'были',
+                                                                                   'было')} #{pluralize_russian(
+                                                                                     error_count, 'импортирована', 'импортированы', 'импортированы'
+                                                                                   )}."
+         else
+           ''
+         end)
 
     end
     redirect_back(fallback_location: cards_path)
