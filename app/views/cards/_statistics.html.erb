@@ -1,8 +1,8 @@
 <div class="text-bg-light my-3 p-3">
-  <%= today_statistics[:today_total] %> из <%= today_statistics[:today_daily_goal] %> карточек просмотрено сегодня
+  <%= today_statistics[:total_reviews] %> из <%= today_statistics[:daily_goal] %> карточек просмотрено сегодня
   <div class='wrap__progress border my-2'>
     <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
-      <div class="progress-bar" style="width: <%= today_statistics[:today_total].to_f / today_statistics[:today_daily_goal] * 100 %>%"></div>
+      <div class="progress-bar" style="width: <%= today_statistics[:total_reviews].to_f / today_statistics[:daily_goal] * 100 %>%"></div>
     </div>
   </div>
   <%= today_statistics[:today_right] %> правильных ответов
