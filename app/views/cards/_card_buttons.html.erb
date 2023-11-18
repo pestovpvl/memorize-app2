@@ -1,4 +1,4 @@
-<%= button_to "Edit Card", edit_card_path(card), method: :get, class: "btn btn-outline-dark ms-auto" %>
+<%= button_to "Редактировать", edit_card_path(card), method: :get, class: "btn btn-outline-dark ms-auto" %>
 <button <% if current_user.setting.auto_play_word_sound %> data-controller="word_voice" <% end %> data-card_word="<%= card.word %>" onclick="speakText('<%= card.word %>')" id='listen-word-btn' type="button" class="btn btn-outline-dark ms-2">
   <%= image_tag('icons/volume-up-fill.svg', alt: 'Play', width: 16, height: 16 ) %>
 </button>
