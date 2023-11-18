@@ -75,8 +75,7 @@ class CardsController < ApplicationController
                          .where('cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period', current_date)
     @card = @cards.sample
     return unless @card
-
-    @current_memory_box_period = "Период повторения этого слова составляет #{@card.leitner_card_box.repeat_period} #{pluralize_russian(@card.leitner_card_box.repeat_period, 'день', 'дня', 'дней')}."
+    @current_memory_box_period = @card.leitner_card_box.repeat_period
     @today_statistics = CardStatisticsService.new(current_user).todays_statistics
   end
 
