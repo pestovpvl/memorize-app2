@@ -76,7 +76,7 @@ class CardsController < ApplicationController
     @card = @cards.sample
     return unless @card
 
-    @current_memory_box_period = @card.leitner_card_box.repeat_period
+    @current_memory_box_period = "Период повторения этого слова составляет #{@card.leitner_card_box.repeat_period} #{pluralize_russian(@card.leitner_card_box.repeat_period, 'день', 'дня', 'дней')}."
     @today_statistics = CardStatisticsService.new(current_user).todays_statistics
   end
 
