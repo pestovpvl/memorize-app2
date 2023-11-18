@@ -1,9 +1,25 @@
+html {
+  border-bottom: 0px !important;
+}
 #main-wrap {
   min-height: calc(100vh - 130px);
 }
 
 .alert {
   color: white;
+}
+
+nav {
+  .dropdown {
+    @media screen and (max-width: 767px) {
+      .dropdown-menu {
+        display: none !important;
+        &.show {
+          display: block !important;
+        }
+      }
+    }
+  }
 }
 
 .form-control {
