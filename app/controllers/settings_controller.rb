@@ -1,7 +1,9 @@
 class SettingsController < ApplicationController
   before_action :ensure_setting_has_a_user, only: %i[edit update]
 
-  def edit; end
+  def edit
+    @time_zones = ActiveSupport::TimeZone::MAPPING.keys.sort
+  end
 
   def update
     if @setting.update(setting_params)
@@ -14,10 +16,9 @@ class SettingsController < ApplicationController
   private
 
   def setting_params
-    params.require(:setting).permit(:auto_play_word_sound, :words_per_day_goal)
+    params.require(:setting).permit(:auto_play_word_sound, :words_per_day_goal, :time_zone)
   end
 
-  # Use or create the associated setting in a before_action
   def ensure_setting_has_a_user
     @setting = current_user.setting || current_user.build_setting
     return if @setting.persisted?

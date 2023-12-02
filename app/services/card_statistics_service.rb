@@ -3,8 +3,8 @@ class CardStatisticsService
     @user = user
   end
 
-  def todays_statistics
-    statistics_for_date(Time.zone.now)
+  def todays_statistics(time_zone)
+    statistics_for_date(Time.now.in_time_zone(time_zone))
   end
 
   def statistics_for_date(date)

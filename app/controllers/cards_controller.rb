@@ -77,7 +77,9 @@ class CardsController < ApplicationController
     return unless @card
 
     @current_memory_box_period = @card.leitner_card_box.repeat_period
-    @today_statistics = CardStatisticsService.new(current_user).todays_statistics
+
+    time_zone = current_user.setting.time_zone || Rails.application.config.time_zone
+    @today_statistics = CardStatisticsService.new(current_user).todays_statistics(time_zone)
   end
 
   def remember
