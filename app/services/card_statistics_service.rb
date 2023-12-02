@@ -3,8 +3,8 @@ class CardStatisticsService
     @user = user
   end
 
-  def todays_statistics
-    statistics_for_date(Time.zone.now)
+  def todays_statistics(time_zone)
+    statistics_for_date(Time.now.in_time_zone(time_zone))
   end
 
   def statistics_for_date(date)
@@ -17,9 +17,9 @@ class CardStatisticsService
     total_reviews = right_answers + wrong_answers
 
     {
-      right_answers: right_answers,
-      wrong_answers: wrong_answers,
-      total_reviews: total_reviews,
+      right_answers:,
+      wrong_answers:,
+      total_reviews:,
       daily_goal: @user.setting&.words_per_day_goal || 0
     }
   end
