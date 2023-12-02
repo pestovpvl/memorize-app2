@@ -8,6 +8,7 @@ module RussianPluralization
     number %= 10
     return one if number == 1
     return two if number >= 2 && number <= 4
+
     five
   end
 end
