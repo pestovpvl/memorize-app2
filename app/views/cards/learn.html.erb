@@ -35,10 +35,24 @@
         <span data-gpt-target="output" class="d-block pb-2"></span>
       </div>
 
+      <div data-controller="gpt_card_explanation">
+        <button 
+          class="btn btn-outline-dark" 
+          data-gpt_card_explanation-target="button" 
+          data-word='<%= @card.word %>' 
+          data-action="click->gpt_card_explanation#generate">
+            Объяснение этого слова сгенерированное AI
+          </button>
+        <div data-gpt_card_explanation-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
+          <span class="visually-hidden">Загрузка...</span>
+        </div>
+        <span data-gpt_card_explanation-target="output" class="d-block pb-2"></span>
+      </div>
+
       <div>
         <details>
           <summary class="btn btn-primary btn-sm">
-            Показать ответ 
+            Показать ответ
           </summary>
           <div class="d-block pb-3">
             <%= @card.definition %>
