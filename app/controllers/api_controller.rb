@@ -41,7 +41,8 @@ class ApiController < ApplicationController
   end
 
   def gpt_phonetic_transcription
-    return unless params[:word].present? and params[:word].split.size == 1
+
+    return unless params[:word].present? and params[:word].split.size >= 1
 
     url = 'https://api.openai.com/v1/chat/completions'
     word = params[:word] || 'example'
@@ -80,7 +81,7 @@ class ApiController < ApplicationController
   end
 
   def gpt_card_explanation
-    return unless params[:word].present? and params[:word].split.size == 1
+    return unless params[:word].present? and params[:word].split.size >= 1
 
     url = 'https://api.openai.com/v1/chat/completions'
     word = params[:word] || 'example'
@@ -101,7 +102,7 @@ class ApiController < ApplicationController
         "messages": [
           {
             role: 'user',
-            content: "Перевести на русский и где применяется и тд '#{word}'. Так же можешь добавить примеры на английком языке"
+            content: 'Перевести на русский с объяснением и добавь предложения на английком языке что бы показать как это используется в английском: ' + word
           }
         ],
         "stop": ["\n", ' Human:', ' AI:']
@@ -115,6 +116,9 @@ class ApiController < ApplicationController
       puts "Request failed with status code #{response.status}"
       @result = [] # Set default value or handle the error case appropriately
     end
+    # if @result.include?(':')
+    #   binding.pry
+    # end
     render json: { result: @result }
   end
 end
