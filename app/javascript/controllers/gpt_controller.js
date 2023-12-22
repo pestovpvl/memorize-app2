@@ -16,7 +16,13 @@ export default class extends Controller {
         console.log(data); // Log the data here
         this.spinnerTarget.style.display = 'none';
         this.buttonTarget.removeAttribute('disabled');
-        this.outputTarget.innerText = data.result;
+        var currentText = data.result.replace('1.', '');
+        this.outputTarget.innerText = currentText;
+        speakText(currentText, 0.9);
+        // this.outputTarget.onclick = function() {
+        //   var currentText = this.textContent || this.innerText;
+        //   speakText(currentText);
+        // };
       })
       .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
