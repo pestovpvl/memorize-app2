@@ -5,7 +5,7 @@ export default class extends Controller {
 
   connect() {
     const word = this.wordTarget.value;
-    if (word.split(" ").length == 1) {
+    if (word.split(" ").length >= 1) {
       // Make the request if the word is a single word
       fetch(`/api/gpt_phonetic_transcription/${word}`)
       .then(response => {
