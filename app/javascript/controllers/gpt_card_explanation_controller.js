@@ -16,6 +16,7 @@ export default class extends Controller {
         this.spinnerTarget.style.display = 'none';
         this.buttonTarget.removeAttribute('disabled');
         this.outputTarget.innerText = data.result;
+        speakTextRu(data.result);
       })
       .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
