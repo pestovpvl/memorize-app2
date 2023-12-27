@@ -73,6 +73,7 @@
       <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3">
       <%= "Период повторения этого слова составляет #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, 'день', 'дня', 'дней')}." %></br>
       <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
+      <%= "Это слово было показано #{@card.show_count} #{pluralize_russian(@card.show_count, 'раз', 'раза', 'раз')}" if  @card.show_count %>
       </div>
     </div>
   </div>
