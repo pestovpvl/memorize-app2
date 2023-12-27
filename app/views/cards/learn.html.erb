@@ -69,6 +69,11 @@
           <%= render 'media', media: media %>
         </details>
       </div>
+
+      <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3">
+      <%= "Период повторения этого слова составляет #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, 'день', 'дня', 'дней')}." %></br>
+      <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
+      </div>
     </div>
   </div>
 
@@ -86,7 +91,6 @@
             <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
             <%= pluralize_russian(@today_statistics[:right_answers], 'Правельный', 'Правильных', 'Правильных') %> <%= @today_statistics[:right_answers] %> <%= pluralize_russian(@today_statistics[:right_answers], 'ответ', 'ответа', 'ответов') %></br>
             <%= pluralize_russian(@today_statistics[:wrong_answers], 'Неправельный', 'Неправильных', 'Неправильных') %> <%= @today_statistics[:wrong_answers] %> <%= pluralize_russian(@today_statistics[:wrong_answers], 'ответ', 'ответа', 'ответов') %></br>
-            <%= "Период повторения этого слова составляет #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, 'день', 'дня', 'дней')}." %>
           </div>
         </div>
         <div class="modal-footer">
