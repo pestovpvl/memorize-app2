@@ -80,6 +80,7 @@ class CardsController < ApplicationController
 
     time_zone = current_user.setting.time_zone || Rails.application.config.time_zone
     @today_statistics = CardStatisticsService.new(current_user).todays_statistics(time_zone)
+    @card.increment_show_count
   end
 
   def remember
