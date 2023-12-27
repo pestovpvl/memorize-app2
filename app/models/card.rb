@@ -11,6 +11,15 @@ class Card < ApplicationRecord
   validates :definition, presence: true
 
   has_many :card_reviews, dependent: :destroy
+
+
+  def increment_show_count
+    self.show_count += 1
+    save
+  end
+
+  private
+
   def remember
     next_box = leitner_card_box.next_box
     puts "Next box in remember: #{next_box.inspect}"

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_19_030947) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -31,6 +31,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_030947) do
     t.datetime "updated_at", null: false
     t.datetime "last_reviewed_at"
     t.boolean "learned", default: false
+    t.integer "show_count", default: 0
     t.index ["leitner_card_box_id"], name: "index_cards_on_leitner_card_box_id"
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
