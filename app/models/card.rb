@@ -17,9 +17,7 @@ class Card < ApplicationRecord
     self.show_count += 1
     save
   end
-
-  private
-
+  
   def remember
     next_box = leitner_card_box.next_box
     puts "Next box in remember: #{next_box.inspect}"

@@ -19,6 +19,6 @@ module MemorizeApp2
     # in config/environments, which are processed later.
     #
     config.time_zone = 'Eastern Time (US & Canada)'
-    # config.eager_load_paths << Rails.root.join("extras")
+    config.eager_load_paths << Rails.root.join('lib')
   end
 end
