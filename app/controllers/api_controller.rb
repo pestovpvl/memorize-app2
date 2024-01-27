@@ -116,9 +116,7 @@ class ApiController < ApplicationController
       puts "Request failed with status code #{response.status}"
       @result = [] # Set default value or handle the error case appropriately
     end
-    # if @result.include?(':')
-    #   binding.pry
-    # end
+    
     render json: { result: @result }
   end
 end
