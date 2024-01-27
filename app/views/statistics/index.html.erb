@@ -1,64 +1,78 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<h2>Статистика за последние <%=@days_for_statistics%> дней</h2>
-<p> Здесь вы найдете подробный анализ вашего прогресса в изучении. На этой странице представлены графики и данные, отражающие вашу активность за каждый день, включая количество правильных и неправильных ответов, а также общее количество повторений слов. Используйте эту информацию, чтобы отслеживать ваш прогресс, устанавливать новые цели и мотивировать себя на дальнейшее обучение!</p>
-<div>
-
+<h4>Суммарно</h4>
 <div class="row px-2 py-4">
-<% @statistics_for_range.call(@days_for_statistics.days.ago.beginning_of_day, Time.now.end_of_day).each do |k, v| %>
-  <div class="card col-2 p-3 ms-3 border-1"><%= k.to_s.gsub('_', ' ').capitalize() %></br><%= v %></div>
-<% end %>
+  <div class="card col-2 p-3 ms-3 border-1">
+    Всего слов:</br>
+    <%= @count_total_words %>
+  </div>
+  <div class="card col-2 p-3 ms-3 border-1">
+    Выученных слов:</br>
+    <%= @count_learned_words %>
+  </div>
+  <div class="card col-2 p-3 ms-3 border-1">
+    Продолжительность</br>
+    обучения <%= @days_difference %> <%= pluralize_russian(@days_difference, 'день', 'дня', 'дней') %>
+  </div>
 </div>
 
-<!-- app/views/statistics/index.html.erb -->
-<!-- app/views/statistics/index.html.erb -->
-<canvas id="statsChart" width="400" height="200"></canvas>
+<h4>За последние <%=@days_for_statistics%> дней</h4>
+<div>
+  <div class="row px-2 py-4">
+  <% @statistics_for_range.call(@days_for_statistics.days.ago.beginning_of_day, Time.now.end_of_day).each do |k, v| %>
+    <div class="card col-2 p-3 ms-3 border-1"><%= k.to_s.gsub('_', ' ').capitalize() %></br><%= v %></div>
+  <% end %>
+  </div>
 
-<script>
-  var ctx = document.getElementById('statsChart').getContext('2d');
-  var statsData = <%= @daily_statistics.call(@days_for_statistics.days.ago.beginning_of_day, Time.zone.now).to_json.html_safe %>;
+  <!-- app/views/statistics/index.html.erb -->
+  <!-- app/views/statistics/index.html.erb -->
+  <canvas id="statsChart" width="400" height="200"></canvas>
 
-  var labels = Object.keys(statsData).map(date => new Date(date).toLocaleDateString());
-  var rightAnswers = Object.values(statsData).map(data => data.right_answers);
-  var wrongAnswers = Object.values(statsData).map(data => data.wrong_answers);
-  var totalReviews = Object.values(statsData).map(data => data.total_reviews);
+  <script>
+    var ctx = document.getElementById('statsChart').getContext('2d');
+    var statsData = <%= @daily_statistics.call(@days_for_statistics.days.ago.beginning_of_day, Time.zone.now).to_json.html_safe %>;
 
-  // Rest of the chart setup goes here
-</script>
+    var labels = Object.keys(statsData).map(date => new Date(date).toLocaleDateString());
+    var rightAnswers = Object.values(statsData).map(data => data.right_answers);
+    var wrongAnswers = Object.values(statsData).map(data => data.wrong_answers);
+    var totalReviews = Object.values(statsData).map(data => data.total_reviews);
 
-<script>
-  var myChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: labels,
-      datasets: [{
-        label: 'Правильные ответы',
-        data: rightAnswers,
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
-        borderColor: 'rgba(75, 192, 192, 1)',
-        borderWidth: 1
-      }, {
-        label: 'Неправильные ответы',
-        data: wrongAnswers,
-        backgroundColor: 'rgba(255, 99, 132, 0.2)',
-        borderColor: 'rgba(255, 99, 132, 1)',
-        borderWidth: 1
-      }, {
-        label: 'Всего карточек просмотренно',
-        data: totalReviews,
-        backgroundColor: 'rgba(54, 162, 235, 0.2)',
-        borderColor: 'rgba(54, 162, 235, 1)',
-        borderWidth: 1,
-        fill: false // Optional: Set to true if you want the area under the line filled
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true
+    // Rest of the chart setup goes here
+  </script>
+
+  <script>
+    var myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Правильные ответы',
+          data: rightAnswers,
+          backgroundColor: 'rgba(75, 192, 192, 0.2)',
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 1
+        }, {
+          label: 'Неправильные ответы',
+          data: wrongAnswers,
+          backgroundColor: 'rgba(255, 99, 132, 0.2)',
+          borderColor: 'rgba(255, 99, 132, 1)',
+          borderWidth: 1
+        }, {
+          label: 'Всего карточек просмотренно',
+          data: totalReviews,
+          backgroundColor: 'rgba(54, 162, 235, 0.2)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 1,
+          fill: false // Optional: Set to true if you want the area under the line filled
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
         }
       }
-    }
-  });
-</script>
+    });
+  </script>
 </div>
