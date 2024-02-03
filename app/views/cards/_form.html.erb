@@ -21,11 +21,19 @@
         placeholder: "Слово или текст, значение которого нужно запомнить.",
         data: { "google-translate-target": "word" } %> 
     </div>
+    <hr>
+    <h5> Перевести автоматически </h5>
 
     <button type="button" 
-            class="btn mt-4 border"
-            data-action="click->google-translate#translate">
-      Перевести автоматически <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
+            class="btn mb-4 border d-none"
+            data-action="click->google-translate#translate_via_google">
+       Google translate <%= WhitespaceCharacterService.character("SPACE") %> <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
+    </button>
+
+    <button type="button" 
+            class="btn mb-4 border"
+            data-action="click->google-translate#translate_via_gpt">
+      GPT <%= WhitespaceCharacterService.character("SPACE") %><img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
     </button>
 
     <div>
