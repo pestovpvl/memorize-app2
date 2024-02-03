@@ -25,15 +25,15 @@
     <h5> Перевести автоматически </h5>
 
     <button type="button" 
-            class="btn mb-4 border"
+            class="btn mb-4 border d-none"
             data-action="click->google-translate#translate_via_google">
-       Google translate<img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
+       Google translate <%= WhitespaceCharacterService.character("SPACE") %> <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
     </button>
 
     <button type="button" 
             class="btn mb-4 border"
             data-action="click->google-translate#translate_via_gpt">
-      GPT<img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
+      GPT <%= WhitespaceCharacterService.character("SPACE") %><img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
     </button>
 
     <div>
