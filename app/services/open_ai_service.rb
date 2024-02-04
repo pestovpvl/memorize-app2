@@ -1,4 +1,4 @@
-class OpenAIService
+class OpenAiService
   require 'faraday'
 
   def self.translate(word)
