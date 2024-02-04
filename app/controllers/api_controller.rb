@@ -5,27 +5,27 @@ class ApiController < ApplicationController
 
   def gpt_sentence
     return unless params[:message].present?
-    @result = OpenAIService.generate_sentence(params[:message])
+    @result = OpenAiService.generate_sentence(params[:message])
     render json: { result: @result }
   end
 
   def gpt_phonetic_transcription
     return unless params[:word].present?
 
-    @result = OpenAIService.phonetic_transcription(params[:word])
+    @result = OpenAiService.phonetic_transcription(params[:word])
     render json: { result: @result }
   end
 
   def gpt_card_explanation
     return unless params[:word].present?
 
-    @result = OpenAIService.card_explanation(params[:word])
+    @result = OpenAiService.card_explanation(params[:word])
     render json: { result: @result }
   end
 
   def gpt_card_translate
     return unless params[:word].present?
-    @result = OpenAIService.translate(params[:word])
+    @result = OpenAiService.translate(params[:word])
 
     render json: { result: @result }
   end
