@@ -16,8 +16,8 @@ application.register("hello", HelloController)
 import WordVoiceController from "./word_voice_controller"
 application.register("word_voice", WordVoiceController)
 
-import GoogleTranslateController from "./google-translate-controller"
-application.register("google-translate", GoogleTranslateController)
+import TranslateController from "./translate-controller"
+application.register("translate", TranslateController)
 
 import GptCardExplanationController from "./gpt_card_explanation_controller"
 application.register("gpt_card_explanation", GptCardExplanationController)
