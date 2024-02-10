@@ -58,7 +58,7 @@
         <span data-gpt_card_explanation-target="output" class="d-block pb-2"></span>
       </div>
 
-      <div>
+      <div id="wrap_summary">
         <details>
           <summary class="btn btn-primary btn-sm">
             Показать ответ
@@ -110,6 +110,30 @@
     </div>
   </div>
   <%= render "fixed-bottom" %>
+  <script>
+    onkeyup = (event) => {
+      switch(event.key) {
+        case "ArrowLeft":
+          var form = document.querySelector('form[action^="/cards/"][action$="/remember"]');
+          var submitButton = form.querySelector('input[type="submit"]');
+          submitButton.click();
+          break;
+        case "ArrowDown":
+          window.location.href = "/cards/learn";
+          break;
+        case "ArrowRight":
+          var form = document.querySelector('form[action^="/cards/"][action$="/forget"]');
+          var submitButton = form.querySelector('input[type="submit"]');
+          submitButton.click();
+          break;
+        case "ArrowUp":
+          document.querySelector('#wrap_summary details summary').click();
+          break;
+        default:
+          // code block
+      } 
+    }
+  </script>
 <% elsif %>
   <h3> Для начала работы добавьте карточки </h3>
   <%= link_to "Добавить карточки", new_card_path, class: 'btn btn-primary' %>
