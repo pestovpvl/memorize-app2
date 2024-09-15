@@ -4,8 +4,8 @@ gem 'bootsnap', require: false
 gem 'dotenv-rails'
 gem 'devise'
 gem 'pg'
-<<<<<<< HEAD
 gem 'dotenv-rails'
+gem 'faraday'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -34,9 +34,3 @@ group :test do
 end
 
 gem "jwt", "~> 2.7"
-=======
-gem 'sprockets-rails'
-gem 'sqlite3'
-gem 'pry'
-gem 'faraday'
->>>>>>> f76453f20246bf5c54fe816bce4fde989e7deecd
