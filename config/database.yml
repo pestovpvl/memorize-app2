@@ -1,5 +1,16 @@
+<<<<<<< HEAD
 production:
   adapter: postgresql
+=======
+# SQLite. Versions 3.8.0 and up are supported.
+#   gem install sqlite3
+#
+#   Ensure the SQLite 3 gem is defined in your Gemfile
+#   gem "sqlite3"
+#
+default: &default
+  adapter: sqlite3
+>>>>>>> f76453f20246bf5c54fe816bce4fde989e7deecd
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   host: <%= ENV['DATABASE_HOST'] %>

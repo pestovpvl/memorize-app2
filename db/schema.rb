@@ -10,12 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
-
+ActiveRecord::Schema[7.2].define(version: 2023_12_27_021544) do
   create_table "card_reviews", force: :cascade do |t|
-    t.bigint "card_id", null: false
+    t.integer "card_id", null: false
     t.boolean "success", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -25,8 +22,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
   create_table "cards", force: :cascade do |t|
     t.string "word"
     t.text "definition"
-    t.bigint "leitner_card_box_id"
-    t.bigint "user_id", null: false
+    t.integer "leitner_card_box_id"
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "last_reviewed_at"
@@ -36,29 +33,19 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
 
-  create_table "learned_cards", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "card_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["card_id"], name: "index_learned_cards_on_card_id"
-    t.index ["user_id"], name: "index_learned_cards_on_user_id"
-  end
-
   create_table "leitner_card_boxes", force: :cascade do |t|
     t.integer "repeat_period"
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_leitner_card_boxes_on_user_id"
   end
 
   create_table "settings", force: :cascade do |t|
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "auto_play_word_sound"
-    t.integer "words_per_day_goal", default: 10
     t.string "time_zone"
     t.index ["user_id"], name: "index_settings_on_user_id"
   end

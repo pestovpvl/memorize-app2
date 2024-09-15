@@ -70,9 +70,13 @@ class CardsController < ApplicationController
   end
 
   def learn
+    begin 
     current_date = Time.current
-    @cards = current_user.cards.where.not(learned: true).joins(:leitner_card_box)
-                         .where('cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM (? - cards.last_reviewed_at))/86400)::integer >= leitner_card_boxes.repeat_period', current_date)
+    return if current_user.cards.empty?
+    @cards = current_user.cards.where.not(learned: true)
+                          .joins(:leitner_card_box)
+                          .where('cards.last_reviewed_at IS NULL OR (strftime("%s", ?) - strftime("%s", cards.last_reviewed_at)) / 86400 >= leitner_card_boxes.repeat_period', current_date)
+
     @card = @cards.sample
     return unless @card
 
@@ -81,6 +85,8 @@ class CardsController < ApplicationController
     time_zone = current_user.setting.time_zone || Rails.application.config.time_zone
     @today_statistics = CardStatisticsService.new(current_user).todays_statistics(time_zone)
     @card.increment_show_count
+    rescue => e
+    end
   end
 
   def remember
