@@ -102,7 +102,7 @@
         <div class="modal-body">
           <div class="text-bg-light my-3 p-3">
           <% if @today_statistics %>
-            Дневная цель: <%= @today_statistics[:daily_goal] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> </br>
+            Дневная цель: <%= @settings.words_per_day_goal %> <%= pluralize_russian(@settings.words_per_day_goal, 'карточку', 'карточки', 'карточек') %> </br>
             <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
             <%= pluralize_russian(@today_statistics[:right_answers], 'Правельный', 'Правильных', 'Правильных') %> <%= @today_statistics[:right_answers] %> <%= pluralize_russian(@today_statistics[:right_answers], 'ответ', 'ответа', 'ответов') %></br>
             <%= pluralize_russian(@today_statistics[:wrong_answers], 'Неправельный', 'Неправильных', 'Неправильных') %> <%= @today_statistics[:wrong_answers] %> <%= pluralize_russian(@today_statistics[:wrong_answers], 'ответ', 'ответа', 'ответов') %></br>
