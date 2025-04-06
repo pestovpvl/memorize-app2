@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2023_12_27_021544) do
+ActiveRecord::Schema[7.2].define(version: 2025_03_29_021045) do
   create_table "card_reviews", force: :cascade do |t|
     t.integer "card_id", null: false
     t.boolean "success", null: false
@@ -47,6 +47,7 @@ ActiveRecord::Schema[7.2].define(version: 2023_12_27_021544) do
     t.datetime "updated_at", null: false
     t.boolean "auto_play_word_sound"
     t.string "time_zone"
+    t.integer "words_per_day_goal"
     t.index ["user_id"], name: "index_settings_on_user_id"
   end
 
