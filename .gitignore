@@ -37,7 +37,6 @@ config/master.key
 .env
 .env.production
 
-/config/credentials.yml.enc
 config/credentials.yml.enc
 
 /config/credentials/production.key
