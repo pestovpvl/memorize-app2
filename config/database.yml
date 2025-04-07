@@ -21,7 +21,7 @@ test:
   database: storage/test.sqlite3
 
 
-# SQLite3 write its data on the local filesystem, as such it requires
+# SQLite3 writes its data on the local filesystem, as such it requires
 # persistent disks. If you are deploying to a managed service, you should
 # make sure it provides disk persistence, as many don't.
 #
