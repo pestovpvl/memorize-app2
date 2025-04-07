@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-gem 'rails', '~>7'
+gem 'rails', '~>8'
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem 'sprockets-rails'
