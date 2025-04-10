@@ -84,7 +84,7 @@
       <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3">
         <%= "Период повторения этого слова составляет #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, 'день', 'дня', 'дней')}." %></br>
         <% if @today_statistics %>
-        <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
+        <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal].to_i, 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
         <% end %>
         <%= "Это слово было показано #{@card.show_count} #{pluralize_russian(@card.show_count, 'раз', 'раза', 'раз')}" if  @card.show_count %>
       </div>
@@ -103,7 +103,7 @@
           <div class="text-bg-light my-3 p-3">
           <% if @today_statistics %>
             Дневная цель: <%= @settings.words_per_day_goal %> <%= pluralize_russian(@settings.words_per_day_goal, 'карточку', 'карточки', 'карточек') %> </br>
-            <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal], 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
+            <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal].to_i, 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
             <%= pluralize_russian(@today_statistics[:right_answers], 'Правельный', 'Правильных', 'Правильных') %> <%= @today_statistics[:right_answers] %> <%= pluralize_russian(@today_statistics[:right_answers], 'ответ', 'ответа', 'ответов') %></br>
             <%= pluralize_russian(@today_statistics[:wrong_answers], 'Неправельный', 'Неправильных', 'Неправильных') %> <%= @today_statistics[:wrong_answers] %> <%= pluralize_russian(@today_statistics[:wrong_answers], 'ответ', 'ответа', 'ответов') %></br>
           <% end %>
@@ -140,9 +140,9 @@
       } 
     }
   </script>
-<% elsif %>
-  <h3> Для начала работы добавьте карточки </h3>
-  <%= link_to "Добавить карточки", new_card_path, class: 'btn btn-primary' %>
-<% else %>
-  <h1>На сегодня нет новых карточек. Отличная работа 👍</h1>
+<% elsif current_user.cards.count == 0 %>
+  <h1>У вас нет карточек. Добавьте их в <a href="<%= new_card_path %>">раздел "Добавить карточку"</a></h1>
+<% elsif current_user.cards.count > 0 && @card.nil? %>
+  <h1>Вы просмотрели все карточки. Отличная работа 👍</h1>
+  <h2>Добавьте новые карточки в <a href="<%= new_card_path %>">раздел "Добавить карточку"</a></h2>
 <% end %>
