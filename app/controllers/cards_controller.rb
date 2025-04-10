@@ -43,10 +43,13 @@ class CardsController < ApplicationController
     return if current_user.cards.empty?
 
     @cards = current_user.cards
-              .where.not(learned: true)
-              .joins(:leitner_card_box)
-              .where('cards.last_reviewed_at IS NULL OR (EXTRACT(EPOCH FROM ?::timestamp) - EXTRACT(EPOCH FROM cards.last_reviewed_at)) / 86400 >= leitner_card_boxes.repeat_period', current_date)
-    
+      .where.not(learned: true)
+      .joins(:leitner_card_box)
+      .where(
+        'cards.last_reviewed_at IS NULL OR (? - cards.last_reviewed_at) >= (leitner_card_boxes.repeat_period * interval \'1 day\')',
+        current_date
+      )
+  
     @card = @cards.sample
     return unless @card
 
