@@ -1,6 +1,6 @@
-class OpenAiService
-  require 'faraday'
+require 'openai'
 
+class OpenAiService
   def self.translate(word)
     new(word).translate
   end
@@ -19,75 +19,42 @@ class OpenAiService
 
   def initialize(word)
     @word = word
+    @client = OpenAI::Client.new(access_token: ENV['OPENAI_API_KEY'])
   end
 
   def translate
-    response = connection.post do |req|
-      req.body = request_body('Перевести на русский язык это слово"' + @word + '". Твой ответ должен содержать только перевод')
-    end
-
-    process_response(response)
+    prompt = "Перевести на русский язык это слово \"#{@word}\". Твой ответ должен содержать только перевод"
+    call_openai(prompt)
   end
 
   def generate_sentence
-    response = connection.post do |req|
-      req.body = request_body("Generate meaningful sentences where the word '#{@word}' used. Please do not include any additional information or commentary. Just the sentence.")
-    end
-
-    process_response(response)
+    prompt = "Generate meaningful sentences where the word '#{@word}' is used. Please do not include any additional information or commentary. Just the sentence."
+    call_openai(prompt)
   end
 
   def phonetic_transcription
-    response = connection.post do |req|
-      req.body = request_body("Return me only phonetic transcription for the word '#{@word}' no any message from you or any additional words just phonetic transcription.")
-    end
-
-    process_response(response)
+    prompt = "Return me only phonetic transcription for the word '#{@word}' without any message or extra words."
+    call_openai(prompt)
   end
 
   def card_explanation
-    response = connection.post do |req|
-      req.body = request_body('Перевести на русский с объяснением и добавь предложения на английком языке что бы показать как это используется в английском: ' + @word)
-    end
-
-    process_response(response)
+    prompt = "Переведи на русский с объяснением и добавь предложения на английском языке, чтобы показать, как это используется: #{@word}"
+    call_openai(prompt)
   end
 
   private
 
-  def connection
-    Faraday.new(url: 'https://api.openai.com/v1/chat/completions') do |faraday|
-      faraday.headers['Authorization'] = "Bearer #{ENV['OPENAI_API_KEY']}"
-      faraday.headers['Content-Type'] = 'application/json'
-      faraday.adapter Faraday.default_adapter
-    end
-  end
-
-  def request_body(content)
-    {
-      "max_tokens": 500,
-      "model": 'gpt-3.5-turbo',
-      "temperature": 0.9,
-      "top_p": 1,
-      "frequency_penalty": 0,
-      "presence_penalty": 0,
-      "messages": [
-        {
-          role: 'user',
-          content: content
-        }
-      ],
-      "stop": ["\n", ' Human:', ' AI:']
-    }.to_json
-  end
-
-  def process_response(response)
-    if response.status == 200
-      data = JSON.parse(response.body)
-      data['choices'][0]['message']['content']
-    else
-      puts "Request failed with status code #{response.status}"
-      [] # Set default value or handle the error case appropriately
-    end
+  def call_openai(prompt)
+    response = @client.chat(
+      parameters: {
+        model: "gpt-4o",
+        messages: [{ role: "user", content: prompt }],
+        temperature: 0.9,
+        max_tokens: 500
+      }
+    )
+    response.dig("choices", 0, "message", "content")
+  rescue Faraday::TooManyRequestsError
+    "Too many requests. Please wait a bit and try again."
   end
 end
