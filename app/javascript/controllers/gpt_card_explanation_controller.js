@@ -3,6 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["button", "output", "spinner", "word"];
   generate() {
+    console.log('clicked')
     this.spinnerTarget.style.display = 'block';
     this.buttonTarget.setAttribute('disabled', true);
     const word_for_explain = this.buttonTarget.dataset.word;
@@ -15,8 +16,12 @@ export default class extends Controller {
         console.log(data); // Log the data here
         this.spinnerTarget.style.display = 'none';
         this.buttonTarget.removeAttribute('disabled');
-        this.outputTarget.innerText = data.result;
-        speakTextRu(data.result);
+        if (data.result.length > 1) {
+          this.outputTarget.innerText = data.result;
+          speakTextRu(data.result);
+        } else {
+          this.outputTarget.innerText = "No result";
+        }
       })
       .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
