@@ -28,7 +28,8 @@
           class="btn btn-outline-dark" 
           data-gpt-target="button" 
           data-word='<%= @card.word %>' 
-          data-action="click->gpt#generate">
+          data-action="click->gpt#generate"
+          data-turbo="false">
             Сгенерировать предложение
           </button>
         <div data-gpt-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
@@ -51,7 +52,8 @@
           class="btn btn-outline-dark" 
           data-gpt_card_explanation-target="button" 
           data-word='<%= @card.word %>' 
-          data-action="click->gpt_card_explanation#generate">
+          data-action="click->gpt_card_explanation#generate"
+          data-turbo="false">
             Объяснение этого слова сгенерированное AI
           </button>
         <div data-gpt_card_explanation-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
