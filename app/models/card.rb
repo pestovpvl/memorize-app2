@@ -1,6 +1,8 @@
 class Card < ApplicationRecord
   belongs_to :user
   belongs_to :leitner_card_box
+  has_many :card_views
+  has_many :users, through: :card_views
 
   def word=(value)
     value = value.strip unless value.nil?
