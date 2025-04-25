@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_08_023107) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_25_135514) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,6 +20,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_023107) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["card_id"], name: "index_card_reviews_on_card_id"
+  end
+
+  create_table "card_views", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "card_id", null: false
+    t.datetime "viewed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["card_id"], name: "index_card_views_on_card_id"
+    t.index ["user_id"], name: "index_card_views_on_user_id"
   end
 
   create_table "cards", force: :cascade do |t|
@@ -67,6 +77,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_023107) do
   end
 
   add_foreign_key "card_reviews", "cards"
+  add_foreign_key "card_views", "cards"
+  add_foreign_key "card_views", "users"
   add_foreign_key "cards", "leitner_card_boxes"
   add_foreign_key "cards", "users"
   add_foreign_key "leitner_card_boxes", "users"
