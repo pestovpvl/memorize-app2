@@ -57,6 +57,12 @@ class CardsController < ApplicationController
     @settings = current_user.setting
     @today_statistics = CardStatisticsService.new(current_user).todays_statistics(@settings.time_zone || Rails.application.config.time_zone)
     @card.increment_show_count
+
+    CardView.create!(
+      user: current_user,
+      card: @card,
+      viewed_at: Time.zone.now
+    )
   rescue => e
     Rails.logger.error "Ошибка при изучении карточек: #{e.message}"
     redirect_to cards_path, alert: "Ошибка: #{e.message}"
