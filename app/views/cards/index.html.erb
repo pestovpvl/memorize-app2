@@ -10,10 +10,16 @@
 <br/>
 
 <h3>Карточки</h3>
-<div id="cards" class="row">
-  <% @cards.each do |card| %>
-    <%= render card %>
-  <% end %>
+<div data-controller="search_card">
+  <div class="form-group">
+    <input data-search_card-target="card" 
+            class="form-control"
+            placeholder="Поиск карточек. Начните вводить слово"
+            type="text"
+            data-action="input->search_card#search">
+  </div>
+  <span data-search_card-target="output">
+  </span>
 </div>
 
 <%= link_to "Новая карточка", new_card_path, class: "btn btn-dark mt-4" %>
