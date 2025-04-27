@@ -8,6 +8,8 @@ class CardStatisticsService
   end
 
   def statistics_for_range(start_date, end_date)
+    start_date = start_date.beginning_of_day
+    end_date = end_date.end_of_day
     total_reviews_within_range = @user.card_views.where(created_at: start_date..end_date)
     right_answers = total_reviews_within_range.where(success: true).count
     wrong_answers = total_reviews_within_range.where(success: false).count
