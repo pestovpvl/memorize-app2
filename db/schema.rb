@@ -10,19 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_27_035407) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_27_163113) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
-  create_table "card_views", force: :cascade do |t|
+  create_table "card_statistics", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "card_id", null: false
     t.datetime "viewed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "success", default: false, null: false
-    t.index ["card_id"], name: "index_card_views_on_card_id"
-    t.index ["user_id"], name: "index_card_views_on_user_id"
+    t.index ["card_id"], name: "index_card_statistics_on_card_id"
+    t.index ["user_id"], name: "index_card_statistics_on_user_id"
   end
 
   create_table "cards", force: :cascade do |t|
@@ -69,8 +69,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_27_035407) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "card_views", "cards"
-  add_foreign_key "card_views", "users"
+  add_foreign_key "card_statistics", "cards"
+  add_foreign_key "card_statistics", "users"
   add_foreign_key "cards", "leitner_card_boxes"
   add_foreign_key "cards", "users"
   add_foreign_key "leitner_card_boxes", "users"

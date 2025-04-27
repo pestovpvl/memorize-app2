@@ -10,7 +10,7 @@ class CardStatisticsService
   def statistics_for_range(start_date, end_date)
     start_date = start_date.beginning_of_day
     end_date = end_date.end_of_day
-    total_reviews_within_range = @user.card_views.where(created_at: start_date..end_date)
+    total_reviews_within_range = @user.card_statistics.where(created_at: start_date..end_date)
     right_answers = total_reviews_within_range.where(success: true).count
     wrong_answers = total_reviews_within_range.where(success: false).count
     total_reviews = right_answers + wrong_answers
@@ -24,12 +24,12 @@ class CardStatisticsService
   end
 
   def statistics_for_range_daily(start_date, end_date)
-    card_views = @user.card_views.where(created_at: start_date.beginning_of_day..end_date.end_of_day)
+    card_statistics = @user.card_statistics.where(created_at: start_date.beginning_of_day..end_date.end_of_day)
   
     (start_date.to_date..end_date.to_date).map do |date|
       day_start = date.beginning_of_day
       day_end = date.end_of_day
-      daily_views = card_views.select { |view| view.created_at.between?(day_start, day_end) }
+      daily_views = card_statistics.select { |view| view.created_at.between?(day_start, day_end) }
   
       right_answers = daily_views.count { |view| view.success }
       wrong_answers = daily_views.count { |view| !view.success }
