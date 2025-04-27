@@ -134,7 +134,7 @@ class CardsController < ApplicationController
   def process_review(success:)
     card = current_user.cards.find(params[:id])
     success ? card.remember : card.forget
-    card.card_reviews.create(success: success)
+    card.card_views.create(success: success)
     redirect_to learn_cards_path
   end
 end
