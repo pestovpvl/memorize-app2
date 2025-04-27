@@ -5,7 +5,6 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :leitner_card_boxes, dependent: :destroy
   has_many :cards, dependent: :destroy
-  has_many :card_reviews, through: :cards
   has_one :setting, dependent: :destroy
   has_many :card_views
   has_many :viewed_cards, through: :card_views, source: :card
