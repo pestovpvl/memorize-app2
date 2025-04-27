@@ -5,8 +5,11 @@ class StatisticsController < ApplicationController
     if !current_user_cards.empty?
       @count_total_words = current_user_cards.count
       @count_learned_words = current_user_cards.where(learned: true).count
-      @days_difference = ((Time.now - current_user.cards.first.created_at) / 1.day).floor
-      @days_for_statistics = 60
+      @learned_days = ((Time.now - current_user.cards.first.created_at) / 1.day).floor
+      @days_for_statistics = 30
+
+      start_date = @days_for_statistics.days.ago.to_date
+      end_date = Date.today
       @daily_statistics = ->(start_date, end_date) { service.statistics_for_range_daily(start_date, end_date) }
       @statistics_for_range = ->(start_date, end_date) { service.statistics_for_range(start_date, end_date) }
       
