@@ -69,12 +69,12 @@ Rails.application.configure do
   config.action_mailer.smtp_settings = {
     user_name:      ENV.fetch("SMTP_USERNAME"),
     password:       ENV.fetch("SMTP_PASSWORD"),
-    address:        ENV.fetch("SMTP_ADDRESS", "smtp.mail.ru"),
-    port:           ENV.fetch("SMTP_PORT", 465).to_i,
+    address:        ENV.fetch("SMTP_ADDRESS", "smtp.beget.com"),
+    port:           ENV.fetch("SMTP_PORT", 2525).to_i,
     authentication: ENV.fetch("SMTP_AUTHENTICATION", "login").to_sym,
-    ssl:            ENV.fetch("SMTP_SSL", "true") == "true",
-    domain:         ENV.fetch("SMTP_DOMAIN", "mail.ru"),
-    enable_starttls_auto: ENV.fetch("SMTP_ENABLE_STARTTLS_AUTO", "false") == "true"
+    ssl:            false,
+    domain:         ENV.fetch("SMTP_DOMAIN", "yourdomain.com"),
+    enable_starttls_auto: true
   }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
