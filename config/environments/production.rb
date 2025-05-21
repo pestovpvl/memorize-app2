@@ -59,14 +59,23 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "example.com" }
 
+  # Configure mailer to send emails via SMTP in production.
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.perform_caching = false
+  # Raise errors if email fails to be delivered. Set to false to ignore bad email addresses.
+  config.action_mailer.raise_delivery_errors = true
+
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
-  # config.action_mailer.smtp_settings = {
-  #   user_name: Rails.application.credentials.dig(:smtp, :user_name),
-  #   password: Rails.application.credentials.dig(:smtp, :password),
-  #   address: "smtp.example.com",
-  #   port: 587,
-  #   authentication: :plain
-  # }
+  config.action_mailer.smtp_settings = {
+    user_name:      ENV.fetch("SMTP_USERNAME"),
+    password:       ENV.fetch("SMTP_PASSWORD"),
+    address:        ENV.fetch("SMTP_ADDRESS", "smtp.mail.ru"),
+    port:           ENV.fetch("SMTP_PORT", 465).to_i,
+    authentication: ENV.fetch("SMTP_AUTHENTICATION", "login").to_sym,
+    ssl:            ENV.fetch("SMTP_SSL", "true") == "true",
+    domain:         ENV.fetch("SMTP_DOMAIN", "mail.ru"),
+    enable_starttls_auto: ENV.fetch("SMTP_ENABLE_STARTTLS_AUTO", "false") == "true"
+  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
