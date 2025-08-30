@@ -22,5 +22,6 @@ Rails.application.routes.draw do
   get '/api/gpt_card_explanation/:word', to: 'api#gpt_card_explanation'
   get '/api/gpt_card_translate/:word', to: 'api#gpt_card_translate'
   get '/api/gpt_phonetic_transcription/:word', to: 'api#gpt_phonetic_transcription'
+  post "/api/gpt_read_text", to: "api#gpt_read_text"
   get 'statistics', to: 'statistics#index'
 end
