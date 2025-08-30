@@ -9,6 +9,13 @@ class ApiController < ApplicationController
     render json: { result: @result }
   end
 
+  def gpt_read_text
+    return unless params[:text].present?
+
+    audio_base64 = OpenAiService.speech_text(params[:text])
+    render json: { audio: audio_base64 }
+  end
+
   def gpt_phonetic_transcription
     return unless params[:word].present?
 
