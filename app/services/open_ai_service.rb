@@ -1,6 +1,13 @@
-require 'openai'
+require "openai"
+require "base64"
 
 class OpenAiService
+  def initialize(word)
+    @word = word
+    @client = OpenAI::Client.new(access_token: ENV["OPENAI_API_KEY"])
+  end
+
+  # ==== CLASS METHODS ====
   def self.translate(word)
     new(word).translate
   end
@@ -17,33 +24,48 @@ class OpenAiService
     new(word).card_explanation
   end
 
-  def initialize(word)
-    @word = word
-    @client = OpenAI::Client.new(access_token: ENV['OPENAI_API_KEY'])
+  def self.speech_text(text)
+    new(text).speech_text
   end
 
+  # ==== INSTANCE METHODS (Rails way public) ====
   def translate
-    prompt = "Перевести на русский язык это слово \"#{@word}\". Твой ответ должен содержать только перевод"
+    prompt = "Переведи на русский язык это слово \"#{@word}\". Ответ должен содержать только перевод."
     call_openai(prompt)
   end
 
   def generate_sentence
-    prompt = "Generate meaningful sentences where the word '#{@word}' is used. Please do not include any additional information or commentary. Just the sentence."
+    prompt = "Generate a meaningful sentence where the word '#{@word}' is used. No commentary, only the sentence."
     call_openai(prompt)
   end
 
   def phonetic_transcription
-    prompt = "Return me only phonetic transcription for the word '#{@word}' without any message or extra words."
+    prompt = "Return only the phonetic transcription for the word '#{@word}', no extra words."
     call_openai(prompt)
   end
 
   def card_explanation
-    prompt = "Переведи на русский и добавь обьяснения этого слова и как может использоваться. Примеры не нужны: #{@word}"
+    prompt = "Переведи на русский и добавь объяснение этого слова и как оно может использоваться. Примеры не нужны: #{@word}"
     call_openai(prompt)
   end
 
-  private
+  def speech_text
+    response = @client.audio.speech(
+      parameters: {
+        model: "tts-1",
+        input: @word,
+        voice: "alloy",
+        response_format: "mp3",
+        speed: 1.0
+      }
+    )
 
+    Base64.strict_encode64(response)
+  rescue Faraday::TooManyRequestsError
+    "Too many requests. Please wait a bit and try again."
+  end
+
+  # ==== HELPER ====
   def call_openai(prompt)
     response = @client.chat(
       parameters: {
