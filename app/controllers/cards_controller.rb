@@ -10,7 +10,10 @@ class CardsController < ApplicationController
     @cards = current_user.cards.where.not(learned: true)
   end
 
-  def show; end
+  def show
+    @card = Card.find(params[:id])
+  end
+
   def new; @card = Card.new; end
   def edit; end
 
@@ -19,7 +22,7 @@ class CardsController < ApplicationController
     @card.leitner_card_box = LeitnerCardBox.find_or_initialize_by(user: current_user, repeat_period: 1)
 
     if @card.save
-      redirect_to :new_card, notice: "#{@card.word}. Карточка была успешно создана"
+      redirect_to @card, notice: "#{@card.word}. Карточка была успешно создана"
     else
       render :new, status: :unprocessable_entity
     end
