@@ -7,14 +7,14 @@
   </div>
   <%= form.submit "Импортировать", class: "btn btn-primary mt-2" %>
 <% end %>
-<br/>
 
 <h3>Карточки</h3>
+</br>
 <div data-controller="search_card">
-  <div class="form-group">
+  <div class="form-group border border-black mb-5">
     <input data-search_card-target="card" 
-            class="form-control"
-            placeholder="Поиск карточек. Начните вводить слово"
+            class="form-control p-3 shadow-lg"
+            placeholder="🔎 Поиск карточек. Начните вводить слово"
             type="text"
             data-action="input->search_card#search">
   </div>
