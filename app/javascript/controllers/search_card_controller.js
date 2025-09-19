@@ -24,6 +24,7 @@ export default class extends Controller {
         <div class="card-body">
           <h5 class="card-title">${card.word}</h5>
           <p class="card-text">${card.definition}</p>
+          <a href="${card.url.replace('.json', '')}" class="btn btn-info btn-sm">Show</a>
           <a href="${card.url.replace('.json', '/edit')}" class="btn btn-primary btn-sm">Edit</a>
           <a href="/cards/${card.id}" data-turbo-method="delete" data-turbo-confirm="Вы уверены?" class="btn btn-danger btn-sm ms-2">Удалить</a>
         </div>
