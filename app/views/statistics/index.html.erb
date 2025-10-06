@@ -19,7 +19,7 @@
       </div>
     </div>
 
-    <div class="row">
+    <div class="row mt-4">
       <% @statistics_for_range.call(@days_for_statistics.days.ago.beginning_of_day, Time.now.end_of_day).each do |k, v| %>
         <div class="card col-2 p-3 ms-3 border-1"><%= k.to_s.gsub('_', ' ').capitalize() %></br><%= v %></div>
       <% end %>
@@ -87,10 +87,12 @@
             <div class="card-body">
               <h5 class="card-title"><%= card.word %></h5>
               <p class="card-text text-muted"><%= card.definition %></p>
+
+              <%= link_to "Edit card", edit_card_path(card), class: "btn btn-primary btn-sm mb-0" %>
             </div>
           </div>
         </div>
-      <% end %>
+      <% end %> 
     </div>
   </div>
 <% end %>
