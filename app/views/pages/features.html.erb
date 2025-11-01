@@ -1,0 +1,146 @@
+<% content_for :title, t('pages.features.title') %>
+<% content_for :meta_description, t('pages.features.meta_description') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <h1 class="display-4 mb-4"><%= t('pages.features.heading') %></h1>
+      
+      <div class="lead mb-5">
+        <p><%= t('pages.features.intro') %></p>
+      </div>
+
+      <section class="mb-5">
+        <div class="row">
+          <div class="col-md-12 mb-4">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="display-6 me-3">🎯</div>
+                  <h2 class="h3 mb-0"><%= t('pages.features.leitner.title') %></h2>
+                </div>
+                <p class="mb-3"><%= t('pages.features.leitner.description') %></p>
+                <ul>
+                  <li><strong><%= t('pages.features.leitner.smart_scheduling') %></strong></li>
+                  <li><strong><%= t('pages.features.leitner.auto_progression') %></strong></li>
+                  <li><strong><%= t('pages.features.leitner.intelligent_reset') %></strong></li>
+                  <li><strong><%= t('pages.features.leitner.multiple_boxes') %></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-4">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="display-6 me-3">🤖</div>
+                  <h2 class="h3 mb-0"><%= t('pages.features.ai_assistant.title') %></h2>
+                </div>
+                <p class="mb-3"><%= t('pages.features.ai_assistant.description') %></p>
+                <ul>
+                  <li><strong><%= t('pages.features.ai_assistant.translations') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.examples') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.phonetic') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.explanations') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.tts') %></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-4">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="display-6 me-3">📝</div>
+                  <h2 class="h3 mb-0"><%= t('pages.features.flashcard_mgmt.title') %></h2>
+                </div>
+                <p class="mb-3"><%= t('pages.features.flashcard_mgmt.description') %></p>
+                <ul>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.quick_create') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.bulk_import') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.custom_defs') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.edit_anytime') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.organization') %></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-4">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="display-6 me-3">📊</div>
+                  <h2 class="h3 mb-0"><%= t('pages.features.progress_tracking.title') %></h2>
+                </div>
+                <p class="mb-3"><%= t('pages.features.progress_tracking.description') %></p>
+                <ul>
+                  <li><strong><%= t('pages.features.progress_tracking.daily_stats') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.trends') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.total_vocab') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.study_duration') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.card_history') %></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-4">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="display-6 me-3">⚙️</div>
+                  <h2 class="h3 mb-0"><%= t('pages.features.personalization.title') %></h2>
+                </div>
+                <p class="mb-3"><%= t('pages.features.personalization.description') %></p>
+                <ul>
+                  <li><strong><%= t('pages.features.personalization.timezone') %></strong></li>
+                  <li><strong><%= t('pages.features.personalization.profile') %></strong></li>
+                  <li><strong><%= t('pages.features.personalization.archive') %></strong></li>
+                  <li><strong><%= t('pages.features.personalization.box_mgmt') %></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-4">
+            <div class="card shadow">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="display-6 me-3">🎨</div>
+                  <h2 class="h3 mb-0"><%= t('pages.features.ui.title') %></h2>
+                </div>
+                <p class="mb-3"><%= t('pages.features.ui.description') %></p>
+                <ul>
+                  <li><strong><%= t('pages.features.ui.responsive') %></strong></li>
+                  <li><strong><%= t('pages.features.ui.navigation') %></strong></li>
+                  <li><strong><%= t('pages.features.ui.feedback') %></strong></li>
+                  <li><strong><%= t('pages.features.ui.performance') %></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light p-4 rounded mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.features.coming_soon.title') %></h2>
+        <p><%= t('pages.features.coming_soon.content') %></p>
+        <ul>
+          <li><%= t('pages.features.coming_soon.mobile_apps') %></li>
+          <li><%= t('pages.features.coming_soon.collaboration') %></li>
+          <li><%= t('pages.features.coming_soon.gamification') %></li>
+          <li><%= t('pages.features.coming_soon.filtering') %></li>
+          <li><%= t('pages.features.coming_soon.export') %></li>
+        </ul>
+      </section>
+
+      <div class="text-center mt-5">
+        <%= link_to t('pages.features.cta.start'), new_user_registration_path, class: "btn btn-primary btn-lg" %>
+        <%= link_to t('pages.features.cta.how_it_works'), how_it_works_path, class: "btn btn-outline-primary btn-lg ms-2" %>
+      </div>
+    </div>
+  </div>
+</div>
