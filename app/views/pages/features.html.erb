@@ -1,13 +1,13 @@
-<% content_for :title, "Features - MemorizeApp Smart Learning Platform" %>
-<% content_for :meta_description, "Discover MemorizeApp's powerful features: Leitner spaced repetition, AI-powered translations, progress tracking, flashcard management, and more for effective learning." %>
+<% content_for :title, t('pages.features.title') %>
+<% content_for :meta_description, t('pages.features.meta_description') %>
 
 <div class="container my-5">
   <div class="row">
     <div class="col-lg-10 mx-auto">
-      <h1 class="display-4 mb-4">Powerful Features for Effective Learning</h1>
+      <h1 class="display-4 mb-4"><%= t('pages.features.heading') %></h1>
       
       <div class="lead mb-5">
-        <p>MemorizeApp combines cutting-edge technology with proven learning methods to help you achieve your educational goals faster and more effectively.</p>
+        <p><%= t('pages.features.intro') %></p>
       </div>
 
       <section class="mb-5">
@@ -17,14 +17,14 @@
               <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-6 me-3">🎯</div>
-                  <h2 class="h3 mb-0">Leitner Spaced Repetition System</h2>
+                  <h2 class="h3 mb-0"><%= t('pages.features.leitner.title') %></h2>
                 </div>
-                <p class="mb-3">Our core feature uses the scientifically-proven Leitner system to optimize your learning. Cards are automatically organized into boxes based on your performance, ensuring you review material at the perfect intervals for maximum retention.</p>
+                <p class="mb-3"><%= t('pages.features.leitner.description') %></p>
                 <ul>
-                  <li><strong>Smart Review Scheduling:</strong> Cards you know well appear less frequently</li>
-                  <li><strong>Automatic Progression:</strong> Master cards move to longer review intervals</li>
-                  <li><strong>Intelligent Reset:</strong> Forgotten cards return to daily review</li>
-                  <li><strong>Multiple Box System:</strong> Gradual progression from 1 to 64-day intervals</li>
+                  <li><strong><%= t('pages.features.leitner.smart_scheduling') %></strong></li>
+                  <li><strong><%= t('pages.features.leitner.auto_progression') %></strong></li>
+                  <li><strong><%= t('pages.features.leitner.intelligent_reset') %></strong></li>
+                  <li><strong><%= t('pages.features.leitner.multiple_boxes') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -35,15 +35,15 @@
               <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-6 me-3">🤖</div>
-                  <h2 class="h3 mb-0">AI-Powered Learning Assistant</h2>
+                  <h2 class="h3 mb-0"><%= t('pages.features.ai_assistant.title') %></h2>
                 </div>
-                <p class="mb-3">Integrated GPT technology enhances your learning experience with instant, intelligent assistance:</p>
+                <p class="mb-3"><%= t('pages.features.ai_assistant.description') %></p>
                 <ul>
-                  <li><strong>Instant Translations:</strong> Get accurate translations for any word or phrase</li>
-                  <li><strong>Example Sentences:</strong> See words used in context with AI-generated examples</li>
-                  <li><strong>Phonetic Transcriptions:</strong> Learn correct pronunciation with IPA transcriptions</li>
-                  <li><strong>Detailed Explanations:</strong> Understand nuances and usage patterns</li>
-                  <li><strong>Text-to-Speech:</strong> Hear correct pronunciation of words and phrases</li>
+                  <li><strong><%= t('pages.features.ai_assistant.translations') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.examples') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.phonetic') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.explanations') %></strong></li>
+                  <li><strong><%= t('pages.features.ai_assistant.tts') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -54,15 +54,15 @@
               <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-6 me-3">📝</div>
-                  <h2 class="h3 mb-0">Flexible Flashcard Management</h2>
+                  <h2 class="h3 mb-0"><%= t('pages.features.flashcard_mgmt.title') %></h2>
                 </div>
-                <p class="mb-3">Create, organize, and manage your learning materials with ease:</p>
+                <p class="mb-3"><%= t('pages.features.flashcard_mgmt.description') %></p>
                 <ul>
-                  <li><strong>Quick Card Creation:</strong> Add new cards in seconds</li>
-                  <li><strong>Bulk Import:</strong> Import cards from CSV files for rapid setup</li>
-                  <li><strong>Custom Definitions:</strong> Add personalized notes and explanations</li>
-                  <li><strong>Edit Anytime:</strong> Update cards as your understanding grows</li>
-                  <li><strong>Card Organization:</strong> View cards by learning status and box</li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.quick_create') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.bulk_import') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.custom_defs') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.edit_anytime') %></strong></li>
+                  <li><strong><%= t('pages.features.flashcard_mgmt.organization') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -73,15 +73,15 @@
               <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-6 me-3">📊</div>
-                  <h2 class="h3 mb-0">Comprehensive Progress Tracking</h2>
+                  <h2 class="h3 mb-0"><%= t('pages.features.progress_tracking.title') %></h2>
                 </div>
-                <p class="mb-3">Stay motivated and informed with detailed analytics:</p>
+                <p class="mb-3"><%= t('pages.features.progress_tracking.description') %></p>
                 <ul>
-                  <li><strong>Daily Statistics:</strong> Track cards reviewed, correct answers, and accuracy</li>
-                  <li><strong>Learning Trends:</strong> Visualize your progress over 30 days</li>
-                  <li><strong>Total Vocabulary:</strong> See your complete word count and learned cards</li>
-                  <li><strong>Study Duration:</strong> Monitor your learning journey timeline</li>
-                  <li><strong>Card History:</strong> Review all cards studied today</li>
+                  <li><strong><%= t('pages.features.progress_tracking.daily_stats') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.trends') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.total_vocab') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.study_duration') %></strong></li>
+                  <li><strong><%= t('pages.features.progress_tracking.card_history') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -92,14 +92,14 @@
               <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-6 me-3">⚙️</div>
-                  <h2 class="h3 mb-0">Personalization Options</h2>
+                  <h2 class="h3 mb-0"><%= t('pages.features.personalization.title') %></h2>
                 </div>
-                <p class="mb-3">Customize your learning experience to match your preferences:</p>
+                <p class="mb-3"><%= t('pages.features.personalization.description') %></p>
                 <ul>
-                  <li><strong>Time Zone Settings:</strong> Accurate daily statistics for your location</li>
-                  <li><strong>Personal Profile:</strong> Manage your account and preferences</li>
-                  <li><strong>Learned Cards Archive:</strong> Keep track of mastered vocabulary</li>
-                  <li><strong>Box Management:</strong> View and organize your Leitner boxes</li>
+                  <li><strong><%= t('pages.features.personalization.timezone') %></strong></li>
+                  <li><strong><%= t('pages.features.personalization.profile') %></strong></li>
+                  <li><strong><%= t('pages.features.personalization.archive') %></strong></li>
+                  <li><strong><%= t('pages.features.personalization.box_mgmt') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -110,14 +110,14 @@
               <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-6 me-3">🎨</div>
-                  <h2 class="h3 mb-0">User-Friendly Interface</h2>
+                  <h2 class="h3 mb-0"><%= t('pages.features.ui.title') %></h2>
                 </div>
-                <p class="mb-3">Enjoy a clean, intuitive design that makes learning a pleasure:</p>
+                <p class="mb-3"><%= t('pages.features.ui.description') %></p>
                 <ul>
-                  <li><strong>Responsive Design:</strong> Works perfectly on desktop, tablet, and mobile</li>
-                  <li><strong>Simple Navigation:</strong> Easy access to all features from any page</li>
-                  <li><strong>Clear Visual Feedback:</strong> Know your progress at a glance</li>
-                  <li><strong>Fast Performance:</strong> Smooth, responsive user experience</li>
+                  <li><strong><%= t('pages.features.ui.responsive') %></strong></li>
+                  <li><strong><%= t('pages.features.ui.navigation') %></strong></li>
+                  <li><strong><%= t('pages.features.ui.feedback') %></strong></li>
+                  <li><strong><%= t('pages.features.ui.performance') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -126,20 +126,20 @@
       </section>
 
       <section class="bg-light p-4 rounded mb-5">
-        <h2 class="h3 mb-3">Coming Soon</h2>
-        <p>We're constantly working to improve MemorizeApp. Here's what's on the horizon:</p>
+        <h2 class="h3 mb-3"><%= t('pages.features.coming_soon.title') %></h2>
+        <p><%= t('pages.features.coming_soon.content') %></p>
         <ul>
-          <li>Mobile apps for iOS and Android</li>
-          <li>Collaborative learning and shared decks</li>
-          <li>Gamification and achievement system</li>
-          <li>Advanced filtering and search</li>
-          <li>Export and backup features</li>
+          <li><%= t('pages.features.coming_soon.mobile_apps') %></li>
+          <li><%= t('pages.features.coming_soon.collaboration') %></li>
+          <li><%= t('pages.features.coming_soon.gamification') %></li>
+          <li><%= t('pages.features.coming_soon.filtering') %></li>
+          <li><%= t('pages.features.coming_soon.export') %></li>
         </ul>
       </section>
 
       <div class="text-center mt-5">
-        <%= link_to "Start Learning Today", new_user_registration_path, class: "btn btn-primary btn-lg" %>
-        <%= link_to "Learn How It Works", how_it_works_path, class: "btn btn-outline-primary btn-lg ms-2" %>
+        <%= link_to t('pages.features.cta.start'), new_user_registration_path, class: "btn btn-primary btn-lg" %>
+        <%= link_to t('pages.features.cta.how_it_works'), how_it_works_path, class: "btn btn-outline-primary btn-lg ms-2" %>
       </div>
     </div>
   </div>

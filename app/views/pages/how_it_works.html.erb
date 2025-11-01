@@ -1,30 +1,30 @@
-<% content_for :title, "How It Works - Leitner System & Spaced Repetition | MemorizeApp" %>
-<% content_for :meta_description, "Learn how MemorizeApp uses the Leitner spaced repetition system to help you memorize vocabulary effectively. Understand the science behind our smart learning algorithm." %>
+<% content_for :title, t('pages.how_it_works.title') %>
+<% content_for :meta_description, t('pages.how_it_works.meta_description') %>
 
 <div class="container my-5">
   <div class="row">
     <div class="col-lg-10 mx-auto">
-      <h1 class="display-4 mb-4">How MemorizeApp Works</h1>
+      <h1 class="display-4 mb-4"><%= t('pages.how_it_works.heading') %></h1>
       
       <div class="lead mb-5">
-        <p>MemorizeApp leverages the power of the Leitner system and spaced repetition to help you learn more efficiently and retain information longer.</p>
+        <p><%= t('pages.how_it_works.intro') %></p>
       </div>
 
       <section class="mb-5">
-        <h2 class="h3 mb-3">The Science Behind Spaced Repetition</h2>
-        <p>Research in cognitive psychology has shown that the best way to move information from short-term to long-term memory is through <strong>spaced repetition</strong> - reviewing material at increasing intervals over time.</p>
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.science.title') %></h2>
+        <p><%= t('pages.how_it_works.science.p1') %></p>
         
         <div class="card bg-light my-4">
           <div class="card-body">
-            <h3 class="h5">📚 The Forgetting Curve</h3>
-            <p class="mb-0">Without reinforcement, we forget approximately 75% of newly learned information within 48 hours. Spaced repetition combats this natural forgetting curve by strategically timing reviews just before you're likely to forget.</p>
+            <h3 class="h5">📚 <%= t('pages.how_it_works.science.forgetting_curve.title') %></h3>
+            <p class="mb-0"><%= t('pages.how_it_works.science.forgetting_curve.content') %></p>
           </div>
         </div>
       </section>
 
       <section class="mb-5">
-        <h2 class="h3 mb-3">Understanding the Leitner System</h2>
-        <p>The Leitner system, developed by Sebastian Leitner in the 1970s, is a proven method for efficient flashcard learning. Here's how it works in MemorizeApp:</p>
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.leitner_system.title') %></h2>
+        <p><%= t('pages.how_it_works.leitner_system.intro') %></p>
         
         <div class="my-4">
           <div class="card shadow-sm mb-3">
@@ -32,8 +32,8 @@
               <div class="d-flex align-items-start">
                 <div class="badge bg-primary me-3 mt-1" style="font-size: 1.5rem;">1</div>
                 <div>
-                  <h3 class="h5">Cards Start in Box 1 (Daily Review)</h3>
-                  <p class="mb-0">All new flashcards begin in the first box, which you review every day. This frequent exposure helps establish initial memory.</p>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step1.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step1.content') %></p>
                 </div>
               </div>
             </div>
@@ -44,8 +44,8 @@
               <div class="d-flex align-items-start">
                 <div class="badge bg-success me-3 mt-1" style="font-size: 1.5rem;">2</div>
                 <div>
-                  <h3 class="h5">Correct Answers = Longer Intervals</h3>
-                  <p class="mb-0">When you answer correctly, the card moves to the next box with a longer review interval (2 days, 4 days, 8 days, etc.). This optimizes your study time by reducing reviews of material you know well.</p>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step2.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step2.content') %></p>
                 </div>
               </div>
             </div>
@@ -56,8 +56,8 @@
               <div class="d-flex align-items-start">
                 <div class="badge bg-warning me-3 mt-1" style="font-size: 1.5rem;">3</div>
                 <div>
-                  <h3 class="h5">Incorrect Answers = Back to Daily Review</h3>
-                  <p class="mb-0">If you forget a card, it returns to Box 1 for daily practice. This ensures difficult material gets the attention it needs.</p>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step3.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step3.content') %></p>
                 </div>
               </div>
             </div>
@@ -68,8 +68,8 @@
               <div class="d-flex align-items-start">
                 <div class="badge bg-info me-3 mt-1" style="font-size: 1.5rem;">4</div>
                 <div>
-                  <h3 class="h5">Master Level = Learned Status</h3>
-                  <p class="mb-0">Cards that reach the final box and are answered correctly are marked as "learned" and move to your mastered vocabulary collection.</p>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step4.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step4.content') %></p>
                 </div>
               </div>
             </div>
@@ -78,17 +78,17 @@
       </section>
 
       <section class="mb-5">
-        <h2 class="h3 mb-3">Your Learning Journey in 5 Steps</h2>
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.journey.title') %></h2>
         
         <div class="row mt-4">
           <div class="col-md-6 mb-4">
             <div class="card h-100 border-primary">
               <div class="card-header bg-primary text-white">
-                <h3 class="h5 mb-0">Step 1: Create Your Cards</h3>
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step1.title') %></h3>
               </div>
               <div class="card-body">
-                <p>Add new flashcards manually or import them from a CSV file. Each card has a word/term and its definition/translation.</p>
-                <p class="mb-0"><strong>Pro tip:</strong> Use our AI assistant to generate translations, example sentences, and phonetic transcriptions instantly.</p>
+                <p><%= t('pages.how_it_works.journey.step1.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step1.tip') %></strong></p>
               </div>
             </div>
           </div>
@@ -96,11 +96,11 @@
           <div class="col-md-6 mb-4">
             <div class="card h-100 border-success">
               <div class="card-header bg-success text-white">
-                <h3 class="h5 mb-0">Step 2: Start Learning</h3>
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step2.title') %></h3>
               </div>
               <div class="card-body">
-                <p>Review cards that are due today. The system automatically presents cards from all boxes that need review based on their schedule.</p>
-                <p class="mb-0"><strong>Smart algorithm:</strong> You only see what you need to review - no wasted time!</p>
+                <p><%= t('pages.how_it_works.journey.step2.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step2.tip') %></strong></p>
               </div>
             </div>
           </div>
@@ -108,11 +108,11 @@
           <div class="col-md-6 mb-4">
             <div class="card h-100 border-warning">
               <div class="card-header bg-warning text-dark">
-                <h3 class="h5 mb-0">Step 3: Test Your Knowledge</h3>
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step3.title') %></h3>
               </div>
               <div class="card-body">
-                <p>For each card, try to recall the answer, then flip the card to check. Mark whether you remembered it correctly.</p>
-                <p class="mb-0"><strong>Honest self-assessment:</strong> Accurate feedback helps the system optimize your learning path.</p>
+                <p><%= t('pages.how_it_works.journey.step3.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step3.tip') %></strong></p>
               </div>
             </div>
           </div>
@@ -120,11 +120,11 @@
           <div class="col-md-6 mb-4">
             <div class="card h-100 border-info">
               <div class="card-header bg-info text-white">
-                <h3 class="h5 mb-0">Step 4: Track Your Progress</h3>
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step4.title') %></h3>
               </div>
               <div class="card-body">
-                <p>Monitor your learning with detailed statistics. See daily reviews, accuracy rates, and your growing vocabulary.</p>
-                <p class="mb-0"><strong>Stay motivated:</strong> Visual progress tracking keeps you engaged and committed.</p>
+                <p><%= t('pages.how_it_works.journey.step4.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step4.tip') %></strong></p>
               </div>
             </div>
           </div>
@@ -132,10 +132,10 @@
           <div class="col-md-12 mb-4">
             <div class="card border-dark">
               <div class="card-header bg-dark text-white">
-                <h3 class="h5 mb-0">Step 5: Master Your Material</h3>
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step5.title') %></h3>
               </div>
               <div class="card-body">
-                <p class="mb-0">As cards progress through the boxes, they become part of your long-term memory. Successfully completed cards join your "learned" collection - proof of your growing expertise!</p>
+                <p class="mb-0"><%= t('pages.how_it_works.journey.step5.content') %></p>
               </div>
             </div>
           </div>
@@ -143,14 +143,14 @@
       </section>
 
       <section class="mb-5">
-        <h2 class="h3 mb-3">Why This Method Works</h2>
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.why_works.title') %></h2>
         <div class="row">
           <div class="col-md-4 mb-3">
             <div class="card bg-light h-100">
               <div class="card-body text-center">
                 <div class="display-4 mb-3">🎯</div>
-                <h3 class="h5">Optimized Efficiency</h3>
-                <p class="mb-0">Focus your time on material you're about to forget, not what you already know.</p>
+                <h3 class="h5"><%= t('pages.how_it_works.why_works.efficiency.title') %></h3>
+                <p class="mb-0"><%= t('pages.how_it_works.why_works.efficiency.content') %></p>
               </div>
             </div>
           </div>
@@ -159,8 +159,8 @@
             <div class="card bg-light h-100">
               <div class="card-body text-center">
                 <div class="display-4 mb-3">🧠</div>
-                <h3 class="h5">Brain-Friendly Learning</h3>
-                <p class="mb-0">Works with your brain's natural memory consolidation processes.</p>
+                <h3 class="h5"><%= t('pages.how_it_works.why_works.brain_friendly.title') %></h3>
+                <p class="mb-0"><%= t('pages.how_it_works.why_works.brain_friendly.content') %></p>
               </div>
             </div>
           </div>
@@ -169,8 +169,8 @@
             <div class="card bg-light h-100">
               <div class="card-body text-center">
                 <div class="display-4 mb-3">📈</div>
-                <h3 class="h5">Long-Term Retention</h3>
-                <p class="mb-0">Information moves to permanent memory through strategic repetition.</p>
+                <h3 class="h5"><%= t('pages.how_it_works.why_works.retention.title') %></h3>
+                <p class="mb-0"><%= t('pages.how_it_works.why_works.retention.content') %></p>
               </div>
             </div>
           </div>
@@ -178,14 +178,14 @@
       </section>
 
       <section class="bg-primary text-white p-5 rounded mb-5">
-        <h2 class="h3 mb-3">The Result?</h2>
-        <p class="h5 mb-4">Studies show that spaced repetition can improve retention rates by up to 200% compared to traditional study methods.</p>
-        <p class="mb-0">With MemorizeApp's implementation of the Leitner system, you learn more in less time and remember it longer - guaranteed.</p>
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.result.title') %></h2>
+        <p class="h5 mb-4"><%= t('pages.how_it_works.result.stat') %></p>
+        <p class="mb-0"><%= t('pages.how_it_works.result.conclusion') %></p>
       </section>
 
       <div class="text-center mt-5">
-        <%= link_to "Try It Now - It's Free", new_user_registration_path, class: "btn btn-primary btn-lg" %>
-        <%= link_to "View All Features", features_path, class: "btn btn-outline-primary btn-lg ms-2" %>
+        <%= link_to t('pages.how_it_works.cta.try'), new_user_registration_path, class: "btn btn-primary btn-lg" %>
+        <%= link_to t('pages.how_it_works.cta.features'), features_path, class: "btn btn-outline-primary btn-lg ms-2" %>
       </div>
     </div>
   </div>

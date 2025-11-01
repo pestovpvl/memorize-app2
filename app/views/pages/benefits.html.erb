@@ -1,17 +1,17 @@
-<% content_for :title, "Benefits of MemorizeApp - Effective Learning & Memory Retention" %>
-<% content_for :meta_description, "Discover the benefits of using MemorizeApp for language learning and memorization: faster learning, better retention, time savings, progress tracking, and AI-powered assistance." %>
+<% content_for :title, t('pages.benefits.title') %>
+<% content_for :meta_description, t('pages.benefits.meta_description') %>
 
 <div class="container my-5">
   <div class="row">
     <div class="col-lg-10 mx-auto">
-      <h1 class="display-4 mb-4">Benefits of Using MemorizeApp</h1>
+      <h1 class="display-4 mb-4"><%= t('pages.benefits.heading') %></h1>
       
       <div class="lead mb-5">
-        <p>Experience the advantages of science-based learning with MemorizeApp. Here's how our platform transforms your study experience and accelerates your path to mastery.</p>
+        <p><%= t('pages.benefits.intro') %></p>
       </div>
 
       <section class="mb-5">
-        <h2 class="h3 mb-4">Key Benefits for Learners</h2>
+        <h2 class="h3 mb-4"><%= t('pages.benefits.key_benefits.title') %></h2>
         
         <div class="row">
           <div class="col-lg-6 mb-4">
@@ -19,13 +19,13 @@
               <div class="card-body">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-4 text-primary me-3">⚡</div>
-                  <h3 class="h4 mb-0">Learn Faster</h3>
+                  <h3 class="h4 mb-0"><%= t('pages.benefits.key_benefits.learn_faster.title') %></h3>
                 </div>
-                <p>The Leitner system helps you learn new vocabulary <strong>up to 3x faster</strong> than traditional study methods by optimizing review timing.</p>
+                <p><%= t('pages.benefits.key_benefits.learn_faster.intro') %></p>
                 <ul class="mb-0">
-                  <li>Smart scheduling eliminates unnecessary repetition</li>
-                  <li>Focus on challenging material automatically</li>
-                  <li>Reach fluency milestones quicker</li>
+                  <li><%= t('pages.benefits.key_benefits.learn_faster.smart') %></li>
+                  <li><%= t('pages.benefits.key_benefits.learn_faster.focus') %></li>
+                  <li><%= t('pages.benefits.key_benefits.learn_faster.milestones') %></li>
                 </ul>
               </div>
             </div>
@@ -36,13 +36,13 @@
               <div class="card-body">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-4 text-success me-3">🧠</div>
-                  <h3 class="h4 mb-0">Remember Longer</h3>
+                  <h3 class="h4 mb-0"><%= t('pages.benefits.key_benefits.remember_longer.title') %></h3>
                 </div>
-                <p>Spaced repetition moves information into <strong>long-term memory</strong>, ensuring you retain what you learn for years, not days.</p>
+                <p><%= t('pages.benefits.key_benefits.remember_longer.intro') %></p>
                 <ul class="mb-0">
-                  <li>Combat the forgetting curve effectively</li>
-                  <li>Build permanent knowledge foundations</li>
-                  <li>Reduce the need for cramming</li>
+                  <li><%= t('pages.benefits.key_benefits.remember_longer.combat') %></li>
+                  <li><%= t('pages.benefits.key_benefits.remember_longer.build') %></li>
+                  <li><%= t('pages.benefits.key_benefits.remember_longer.reduce') %></li>
                 </ul>
               </div>
             </div>
@@ -53,13 +53,13 @@
               <div class="card-body">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-4 text-info me-3">⏱️</div>
-                  <h3 class="h4 mb-0">Save Time</h3>
+                  <h3 class="h4 mb-0"><%= t('pages.benefits.key_benefits.save_time.title') %></h3>
                 </div>
-                <p>Study smart, not hard. Spend <strong>less time reviewing</strong> while achieving better results through intelligent card scheduling.</p>
+                <p><%= t('pages.benefits.key_benefits.save_time.intro') %></p>
                 <ul class="mb-0">
-                  <li>Only review cards when you need to</li>
-                  <li>No wasted time on material you know</li>
-                  <li>Study sessions are shorter but more effective</li>
+                  <li><%= t('pages.benefits.key_benefits.save_time.only_needed') %></li>
+                  <li><%= t('pages.benefits.key_benefits.save_time.no_waste') %></li>
+                  <li><%= t('pages.benefits.key_benefits.save_time.shorter') %></li>
                 </ul>
               </div>
             </div>
@@ -70,13 +70,13 @@
               <div class="card-body">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-4 text-warning me-3">📊</div>
-                  <h3 class="h4 mb-0">Track Your Progress</h3>
+                  <h3 class="h4 mb-0"><%= t('pages.benefits.key_benefits.track_progress.title') %></h3>
                 </div>
-                <p>Stay motivated with <strong>detailed analytics</strong> that show your learning journey, achievements, and areas for improvement.</p>
+                <p><%= t('pages.benefits.key_benefits.track_progress.intro') %></p>
                 <ul class="mb-0">
-                  <li>Visualize your vocabulary growth</li>
-                  <li>Monitor daily and long-term trends</li>
-                  <li>Celebrate milestones and achievements</li>
+                  <li><%= t('pages.benefits.key_benefits.track_progress.visualize') %></li>
+                  <li><%= t('pages.benefits.key_benefits.track_progress.monitor') %></li>
+                  <li><%= t('pages.benefits.key_benefits.track_progress.celebrate') %></li>
                 </ul>
               </div>
             </div>
@@ -87,13 +87,13 @@
               <div class="card-body">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-4 text-danger me-3">🎯</div>
-                  <h3 class="h4 mb-0">Stay Focused</h3>
+                  <h3 class="h4 mb-0"><%= t('pages.benefits.key_benefits.stay_focused.title') %></h3>
                 </div>
-                <p>Our intelligent system presents <strong>only the cards you need</strong> to review, keeping your study sessions focused and productive.</p>
+                <p><%= t('pages.benefits.key_benefits.stay_focused.intro') %></p>
                 <ul class="mb-0">
-                  <li>Automatic prioritization of difficult cards</li>
-                  <li>Clear daily goals and targets</li>
-                  <li>Distraction-free learning environment</li>
+                  <li><%= t('pages.benefits.key_benefits.stay_focused.prioritize') %></li>
+                  <li><%= t('pages.benefits.key_benefits.stay_focused.goals') %></li>
+                  <li><%= t('pages.benefits.key_benefits.stay_focused.distraction_free') %></li>
                 </ul>
               </div>
             </div>
@@ -104,13 +104,13 @@
               <div class="card-body">
                 <div class="d-flex align-items-center mb-3">
                   <div class="display-4 text-secondary me-3">🤖</div>
-                  <h3 class="h4 mb-0">AI-Enhanced Learning</h3>
+                  <h3 class="h4 mb-0"><%= t('pages.benefits.key_benefits.ai_enhanced.title') %></h3>
                 </div>
-                <p>Get instant help with <strong>AI-powered features</strong> that provide translations, pronunciations, and context without interrupting your flow.</p>
+                <p><%= t('pages.benefits.key_benefits.ai_enhanced.intro') %></p>
                 <ul class="mb-0">
-                  <li>Instant translations and definitions</li>
-                  <li>Contextual example sentences</li>
-                  <li>Accurate pronunciation guides</li>
+                  <li><%= t('pages.benefits.key_benefits.ai_enhanced.translations') %></li>
+                  <li><%= t('pages.benefits.key_benefits.ai_enhanced.examples') %></li>
+                  <li><%= t('pages.benefits.key_benefits.ai_enhanced.pronunciation') %></li>
                 </ul>
               </div>
             </div>
@@ -119,23 +119,23 @@
       </section>
 
       <section class="mb-5">
-        <h2 class="h3 mb-4">Benefits for Different Use Cases</h2>
+        <h2 class="h3 mb-4"><%= t('pages.benefits.use_cases.title') %></h2>
         
         <div class="accordion" id="useCaseAccordion">
           <div class="accordion-item">
             <h2 class="accordion-header">
               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#languageLearners">
-                📖 For Language Learners
+                📖 <%= t('pages.benefits.use_cases.language_learners.title') %>
               </button>
             </h2>
             <div id="languageLearners" class="accordion-collapse collapse show" data-bs-parent="#useCaseAccordion">
               <div class="accordion-body">
                 <ul>
-                  <li><strong>Expand vocabulary systematically</strong> - Build a solid foundation with efficient memorization</li>
-                  <li><strong>Learn pronunciation</strong> - Phonetic transcriptions help you speak correctly</li>
-                  <li><strong>Understand context</strong> - AI-generated example sentences show real-world usage</li>
-                  <li><strong>Track fluency progress</strong> - Watch your vocabulary grow day by day</li>
-                  <li><strong>Study multiple languages</strong> - Organize cards by language or topic</li>
+                  <li><strong><%= t('pages.benefits.use_cases.language_learners.expand') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.language_learners.pronunciation') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.language_learners.context') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.language_learners.track') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.language_learners.multiple') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -144,17 +144,17 @@
           <div class="accordion-item">
             <h2 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#students">
-                🎓 For Students
+                🎓 <%= t('pages.benefits.use_cases.students.title') %>
               </button>
             </h2>
             <div id="students" class="accordion-collapse collapse" data-bs-parent="#useCaseAccordion">
               <div class="accordion-body">
                 <ul>
-                  <li><strong>Ace your exams</strong> - Memorize terminology, formulas, and concepts effectively</li>
-                  <li><strong>Reduce study stress</strong> - Consistent, short sessions replace marathon cramming</li>
-                  <li><strong>Improve retention</strong> - Remember course material long after the test</li>
-                  <li><strong>Organize study materials</strong> - Import and structure flashcards by subject</li>
-                  <li><strong>Study efficiently</strong> - Spend less time studying, achieve better grades</li>
+                  <li><strong><%= t('pages.benefits.use_cases.students.ace') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.students.stress') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.students.retention') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.students.organize') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.students.efficient') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -163,17 +163,17 @@
           <div class="accordion-item">
             <h2 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#professionals">
-                💼 For Professionals
+                💼 <%= t('pages.benefits.use_cases.professionals.title') %>
               </button>
             </h2>
             <div id="professionals" class="accordion-collapse collapse" data-bs-parent="#useCaseAccordion">
               <div class="accordion-body">
                 <ul>
-                  <li><strong>Master industry jargon</strong> - Learn technical terminology quickly</li>
-                  <li><strong>Prepare for certifications</strong> - Memorize requirements efficiently</li>
-                  <li><strong>Learn business language</strong> - Expand professional vocabulary</li>
-                  <li><strong>Stay competitive</strong> - Continuously update your knowledge</li>
-                  <li><strong>Flexible learning</strong> - Study during commutes or breaks</li>
+                  <li><strong><%= t('pages.benefits.use_cases.professionals.jargon') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.professionals.certifications') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.professionals.business') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.professionals.competitive') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.professionals.flexible') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -182,17 +182,17 @@
           <div class="accordion-item">
             <h2 class="accordion-header">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#travelers">
-                ✈️ For Travelers
+                ✈️ <%= t('pages.benefits.use_cases.travelers.title') %>
               </button>
             </h2>
             <div id="travelers" class="accordion-collapse collapse" data-bs-parent="#useCaseAccordion">
               <div class="accordion-body">
                 <ul>
-                  <li><strong>Prepare for trips</strong> - Learn essential phrases before you go</li>
-                  <li><strong>Communicate confidently</strong> - Master practical vocabulary</li>
-                  <li><strong>Cultural understanding</strong> - Learn proper usage and context</li>
-                  <li><strong>Quick learning</strong> - Get travel-ready in weeks, not months</li>
-                  <li><strong>Maintain skills</strong> - Keep language fresh between trips</li>
+                  <li><strong><%= t('pages.benefits.use_cases.travelers.prepare') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.travelers.communicate') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.travelers.culture') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.travelers.quick') %></strong></li>
+                  <li><strong><%= t('pages.benefits.use_cases.travelers.maintain') %></strong></li>
                 </ul>
               </div>
             </div>
@@ -201,14 +201,14 @@
       </section>
 
       <section class="mb-5">
-        <h2 class="h3 mb-4">Proven Results</h2>
+        <h2 class="h3 mb-4"><%= t('pages.benefits.proven_results.title') %></h2>
         <div class="row">
           <div class="col-md-4 mb-4">
             <div class="card text-center bg-light h-100">
               <div class="card-body">
                 <div class="display-3 text-primary fw-bold">200%</div>
-                <p class="lead">Better Retention</p>
-                <p class="mb-0">Compared to traditional study methods</p>
+                <p class="lead"><%= t('pages.benefits.proven_results.retention') %></p>
+                <p class="mb-0"><%= t('pages.benefits.proven_results.retention_desc') %></p>
               </div>
             </div>
           </div>
@@ -217,8 +217,8 @@
             <div class="card text-center bg-light h-100">
               <div class="card-body">
                 <div class="display-3 text-success fw-bold">3x</div>
-                <p class="lead">Faster Learning</p>
-                <p class="mb-0">Accelerated vocabulary acquisition</p>
+                <p class="lead"><%= t('pages.benefits.proven_results.faster') %></p>
+                <p class="mb-0"><%= t('pages.benefits.proven_results.faster_desc') %></p>
               </div>
             </div>
           </div>
@@ -227,8 +227,8 @@
             <div class="card text-center bg-light h-100">
               <div class="card-body">
                 <div class="display-3 text-info fw-bold">50%</div>
-                <p class="lead">Time Savings</p>
-                <p class="mb-0">Less study time, better results</p>
+                <p class="lead"><%= t('pages.benefits.proven_results.savings') %></p>
+                <p class="mb-0"><%= t('pages.benefits.proven_results.savings_desc') %></p>
               </div>
             </div>
           </div>
@@ -237,37 +237,37 @@
 
       <section class="bg-gradient p-5 rounded text-dark mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
         <div class="text-center text-white">
-          <h2 class="h2 mb-4">Ready to Experience These Benefits?</h2>
-          <p class="lead mb-4">Join thousands of learners who are achieving their goals faster with MemorizeApp.</p>
-          <%= link_to "Start Your Free Account", new_user_registration_path, class: "btn btn-light btn-lg" %>
+          <h2 class="h2 mb-4"><%= t('pages.benefits.ready.title') %></h2>
+          <p class="lead mb-4"><%= t('pages.benefits.ready.subtitle') %></p>
+          <%= link_to t('pages.benefits.ready.cta'), new_user_registration_path, class: "btn btn-light btn-lg" %>
         </div>
       </section>
 
       <section class="mb-5">
-        <h2 class="h3 mb-4">Additional Advantages</h2>
+        <h2 class="h3 mb-4"><%= t('pages.benefits.additional.title') %></h2>
         <div class="row">
           <div class="col-md-6">
             <ul class="list-unstyled">
-              <li class="mb-3">✅ <strong>Free to use</strong> - No hidden costs or premium tiers</li>
-              <li class="mb-3">✅ <strong>No ads</strong> - Distraction-free learning experience</li>
-              <li class="mb-3">✅ <strong>Privacy focused</strong> - Your data belongs to you</li>
-              <li class="mb-3">✅ <strong>Responsive design</strong> - Study on any device</li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.free') %></strong></li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.no_ads') %></strong></li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.privacy') %></strong></li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.responsive') %></strong></li>
             </ul>
           </div>
           <div class="col-md-6">
             <ul class="list-unstyled">
-              <li class="mb-3">✅ <strong>Regular updates</strong> - Continuous improvements</li>
-              <li class="mb-3">✅ <strong>Easy import</strong> - Bring your existing flashcards</li>
-              <li class="mb-3">✅ <strong>Unlimited cards</strong> - Create as many as you need</li>
-              <li class="mb-3">✅ <strong>Intuitive interface</strong> - Start learning immediately</li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.updates') %></strong></li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.import') %></strong></li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.unlimited') %></strong></li>
+              <li class="mb-3">✅ <strong><%= t('pages.benefits.additional.intuitive') %></strong></li>
             </ul>
           </div>
         </div>
       </section>
 
       <div class="text-center mt-5">
-        <%= link_to "Create Free Account", new_user_registration_path, class: "btn btn-primary btn-lg me-2" %>
-        <%= link_to "Learn More About Features", features_path, class: "btn btn-outline-primary btn-lg" %>
+        <%= link_to t('pages.benefits.final_cta.create'), new_user_registration_path, class: "btn btn-primary btn-lg me-2" %>
+        <%= link_to t('pages.benefits.final_cta.learn_more'), features_path, class: "btn btn-outline-primary btn-lg" %>
       </div>
     </div>
   </div>
