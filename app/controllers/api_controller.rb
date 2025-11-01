@@ -34,6 +34,14 @@ class ApiController < ApplicationController
     return unless params[:word].present?
     @result = OpenAiService.translate(params[:word])
 
+    if response.status == 200
+      data = JSON.parse(response.body)
+      @result = data['choices'][0]['message']['content']
+    else
+      puts "Request failed with status code #{response.status}"
+      @result = [] # Set default value or handle the error case appropriately
+    end
+    
     render json: { result: @result }
   end
 end
