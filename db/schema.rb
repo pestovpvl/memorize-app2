@@ -10,23 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_27_205520) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
-  create_table "card_reviews", force: :cascade do |t|
+  create_table "card_views", force: :cascade do |t|
+    t.bigint "user_id", null: false
     t.bigint "card_id", null: false
-    t.boolean "success", null: false
+    t.datetime "viewed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["card_id"], name: "index_card_reviews_on_card_id"
+    t.boolean "success", default: false, null: false
+    t.index ["card_id"], name: "index_card_views_on_card_id"
+    t.index ["user_id"], name: "index_card_views_on_user_id"
   end
 
   create_table "cards", force: :cascade do |t|
     t.string "word"
     t.text "definition"
-    t.bigint "leitner_card_box_id"
-    t.bigint "user_id", null: false
+    t.integer "leitner_card_box_id"
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "last_reviewed_at"
@@ -36,30 +39,21 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
     t.index ["user_id"], name: "index_cards_on_user_id"
   end
 
-  create_table "learned_cards", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "card_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["card_id"], name: "index_learned_cards_on_card_id"
-    t.index ["user_id"], name: "index_learned_cards_on_user_id"
-  end
-
   create_table "leitner_card_boxes", force: :cascade do |t|
     t.integer "repeat_period"
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_leitner_card_boxes_on_user_id"
   end
 
   create_table "settings", force: :cascade do |t|
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "auto_play_word_sound"
-    t.integer "words_per_day_goal", default: 10
     t.string "time_zone"
+    t.integer "words_per_day_goal"
     t.index ["user_id"], name: "index_settings_on_user_id"
   end
 
@@ -75,7 +69,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_12_27_021544) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "card_reviews", "cards"
+  add_foreign_key "card_views", "cards"
+  add_foreign_key "card_views", "users"
   add_foreign_key "cards", "leitner_card_boxes"
   add_foreign_key "cards", "users"
   add_foreign_key "leitner_card_boxes", "users"

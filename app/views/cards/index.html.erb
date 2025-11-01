@@ -7,13 +7,19 @@
   </div>
   <%= form.submit "Импортировать", class: "btn btn-primary mt-2" %>
 <% end %>
-<br/>
-<%= link_to "Создать новую карточку", new_card_path, class: "btn btn-dark" %>
+
 <h3>Карточки</h3>
-<div id="cards" class="row">
-  <% @cards.each do |card| %>
-    <%= render card %>
-  <% end %>
+</br>
+<div data-controller="search_card">
+  <div class="form-group border border-black mb-5">
+    <input data-search_card-target="card" 
+            class="form-control p-3 shadow-lg"
+            placeholder="🔎 Поиск карточек. Начните вводить слово"
+            type="text"
+            data-action="input->search_card#search">
+  </div>
+  <span data-search_card-target="output">
+  </span>
 </div>
 
 <%= link_to "Новая карточка", new_card_path, class: "btn btn-dark mt-4" %>

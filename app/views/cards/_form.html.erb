@@ -1,4 +1,4 @@
-<div class="wrap-new-form" data-controller="google-translate">
+<div class="wrap-new-form" data-controller="translate">
   <%= form_with(model: card) do |form| %> 
     <% if card.errors.any? %>
       <div style="color: red">
@@ -19,13 +19,21 @@
       <%= form.text_field :word, 
         class: "form-control border mt-3 p-2", 
         placeholder: "Слово или текст, значение которого нужно запомнить.",
-        data: { "google-translate-target": "word" } %> 
+        data: { "translate-target": "word" } %> 
     </div>
+    <hr>
+    <h5> Перевести автоматически </h5>
 
     <button type="button" 
-            class="btn mt-4 border"
-            data-action="click->google-translate#translate">
-      Перевести автоматически <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
+            class="btn mb-4 border d-none"
+            data-action="click->translate#translate_via_google">
+       Google translate <%= WhitespaceCharacterService.character("SPACE") %> <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
+    </button>
+
+    <button type="button" 
+            class="btn mb-4 border"
+            data-action="click->translate#translate_via_gpt">
+      GPT <%= WhitespaceCharacterService.character("SPACE") %><img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
     </button>
 
     <div>
@@ -33,7 +41,7 @@
       <%= form.text_area :definition, 
           class: "form-control border mt-3 p-2", 
           placeholder: "Значение слова или текста будет скрыто при показе карточки.",
-          data: {"google-translate-target": "output"} %>
+          data: {"translate-target": "output"} %>
     </div>
 
     <div>
