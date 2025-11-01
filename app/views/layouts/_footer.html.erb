@@ -1,2 +1,36 @@
-<footer class="d-flex flex-wrap justify-content-between align-items-center p-3 border-top">
+<footer class="d-flex flex-wrap justify-content-between align-items-center py-3 mt-5 border-top">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h5>MemorizeApp</h5>
+        <p class="text-muted">Smart flashcard learning with spaced repetition</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Learn More</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item mb-2"><%= link_to "About", about_path, class: "nav-link p-0 text-muted" %></li>
+          <li class="nav-item mb-2"><%= link_to "Features", features_path, class: "nav-link p-0 text-muted" %></li>
+          <li class="nav-item mb-2"><%= link_to "How It Works", how_it_works_path, class: "nav-link p-0 text-muted" %></li>
+          <li class="nav-item mb-2"><%= link_to "Benefits", benefits_path, class: "nav-link p-0 text-muted" %></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Get Started</h5>
+        <ul class="nav flex-column">
+          <% if current_user %>
+            <li class="nav-item mb-2"><%= link_to "Learn Cards", learn_cards_path, class: "nav-link p-0 text-muted" %></li>
+            <li class="nav-item mb-2"><%= link_to "Statistics", statistics_path, class: "nav-link p-0 text-muted" %></li>
+          <% else %>
+            <li class="nav-item mb-2"><%= link_to "Sign Up", new_user_registration_path, class: "nav-link p-0 text-muted" %></li>
+            <li class="nav-item mb-2"><%= link_to "Sign In", new_user_session_path, class: "nav-link p-0 text-muted" %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12 text-center text-muted">
+        <p class="mb-0">&copy; <%= Time.current.year %> MemorizeApp. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
 </footer>

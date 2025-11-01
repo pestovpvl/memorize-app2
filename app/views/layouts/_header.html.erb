@@ -35,11 +35,23 @@
         </li>
       </ul>
         <% else %>
-          <ul class="navbar-nav d-flex w-100 align-items-center justify-content-end py-2 mb-lg-0">
-            <li class="nav-item m-1">
-              <%= link_to "Войти", new_user_session_path, class: "btn btn-primary" %>
+          <ul class="navbar-nav d-flex w-100 align-items-center py-2 mb-lg-0">
+            <li class="nav-item">
+              <%= link_to "About", about_path, class: "nav-link" %>
             </li>
-            <li class="nav-item m-1">
+            <li class="nav-item">
+              <%= link_to "Features", features_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "How It Works", how_it_works_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Benefits", benefits_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item ms-auto">
+              <%= link_to "Войти", new_user_session_path, class: "btn btn-outline-primary me-2" %>
+            </li>
+            <li class="nav-item">
               <%= link_to "Зарегистрироваться", new_user_registration_path, class: "btn btn-primary" %>
             </li>
           </ul>
