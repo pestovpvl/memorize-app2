@@ -2,7 +2,11 @@
 // Run that command whenever you add a new controller or create them with
 // ./bin/rails generate stimulus controllerName
 
-import { application } from "./application"
+import { application } from "controllers/application"
+
+// Eager load all controllers defined in the import map under controllers/**/*_controller
+import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
+eagerLoadControllersFrom("controllers", application)
 
 import GptController from "./gpt_controller"
 application.register("gpt", GptController)
@@ -13,11 +17,14 @@ application.register("gpt-phonetic-transcription", GptPhoneticTranscriptionContr
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
+import SearchCardController from "./search_card_controller"
+application.register("search_card", SearchCardController)
+
 import WordVoiceController from "./word_voice_controller"
 application.register("word_voice", WordVoiceController)
 
-import GoogleTranslateController from "./google-translate-controller"
-application.register("google-translate", GoogleTranslateController)
+import TranslateController from "./translate-controller"
+application.register("translate", TranslateController)
 
 import GptCardExplanationController from "./gpt_card_explanation_controller"
 application.register("gpt_card_explanation", GptCardExplanationController)

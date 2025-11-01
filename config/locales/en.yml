@@ -31,3 +31,268 @@
 
 en:
   hello: "Hello world"
+  
+  pages:
+    about:
+      title: "About MemorizeApp - Smart Flashcard Learning Platform"
+      meta_description: "MemorizeApp is an intelligent flashcard application that uses the scientifically-proven Leitner system for effective vocabulary learning and memorization through spaced repetition."
+      heading: "About MemorizeApp"
+      intro: "MemorizeApp is a powerful, science-based learning platform designed to help you master new vocabulary and concepts efficiently through the proven Leitner system of spaced repetition."
+      what_is:
+        title: "What is MemorizeApp?"
+        p1: "MemorizeApp is an intelligent flashcard application that revolutionizes the way you learn languages, study for exams, or memorize any information. By leveraging cognitive science and modern technology, we make learning more effective, efficient, and engaging."
+        p2: "Our platform combines the time-tested Leitner spaced repetition system with modern features like AI-powered translations, phonetic transcriptions, and detailed progress tracking to create the ultimate learning experience."
+      mission:
+        title: "Our Mission"
+        content: "We believe that effective learning should be accessible to everyone. Our mission is to provide a simple yet powerful tool that helps learners of all levels achieve their educational goals through scientifically-proven memorization techniques."
+      why_choose:
+        title: "Why Choose MemorizeApp?"
+        science:
+          title: "Science-Based Learning"
+          content: "Our platform uses the Leitner system, a proven method that optimizes memory retention through strategic review intervals."
+        ai:
+          title: "AI-Powered Features"
+          content: "Integrated GPT technology provides instant translations, example sentences, and phonetic transcriptions to enhance your learning."
+        analytics:
+          title: "Detailed Analytics"
+          content: "Track your progress with comprehensive statistics, view your learning trends, and stay motivated with daily goals."
+        easy:
+          title: "Easy to Use"
+          content: "Intuitive interface makes creating and studying flashcards effortless, letting you focus on what matters - learning."
+      who_benefits:
+        title: "Who Can Benefit?"
+        language_learners: "Language Learners: Master new vocabulary in any language efficiently"
+        students: "Students: Study for exams and retain information longer"
+        professionals: "Professionals: Learn industry terminology and technical concepts"
+        travelers: "Travelers: Prepare for trips with essential phrases and vocabulary"
+        educators: "Educators: Create study materials for students"
+      cta:
+        get_started: "Get Started Now"
+        view_features: "View Features"
+        
+    features:
+      title: "Features - MemorizeApp Smart Learning Platform"
+      meta_description: "Discover MemorizeApp's powerful features: Leitner spaced repetition, AI-powered translations, progress tracking, flashcard management, and more for effective learning."
+      heading: "Powerful Features for Effective Learning"
+      intro: "MemorizeApp combines cutting-edge technology with proven learning methods to help you achieve your educational goals faster and more effectively."
+      leitner:
+        title: "Leitner Spaced Repetition System"
+        description: "Our core feature uses the scientifically-proven Leitner system to optimize your learning. Cards are automatically organized into boxes based on your performance, ensuring you review material at the perfect intervals for maximum retention."
+        smart_scheduling: "Smart Review Scheduling: Cards you know well appear less frequently"
+        auto_progression: "Automatic Progression: Master cards move to longer review intervals"
+        intelligent_reset: "Intelligent Reset: Forgotten cards return to daily review"
+        multiple_boxes: "Multiple Box System: Gradual progression from 1 to 64-day intervals"
+      ai_assistant:
+        title: "AI-Powered Learning Assistant"
+        description: "Integrated GPT technology enhances your learning experience with instant, intelligent assistance:"
+        translations: "Instant Translations: Get accurate translations for any word or phrase"
+        examples: "Example Sentences: See words used in context with AI-generated examples"
+        phonetic: "Phonetic Transcriptions: Learn correct pronunciation with IPA transcriptions"
+        explanations: "Detailed Explanations: Understand nuances and usage patterns"
+        tts: "Text-to-Speech: Hear correct pronunciation of words and phrases"
+      flashcard_mgmt:
+        title: "Flexible Flashcard Management"
+        description: "Create, organize, and manage your learning materials with ease:"
+        quick_create: "Quick Card Creation: Add new cards in seconds"
+        bulk_import: "Bulk Import: Import cards from CSV files for rapid setup"
+        custom_defs: "Custom Definitions: Add personalized notes and explanations"
+        edit_anytime: "Edit Anytime: Update cards as your understanding grows"
+        organization: "Card Organization: View cards by learning status and box"
+      progress_tracking:
+        title: "Comprehensive Progress Tracking"
+        description: "Stay motivated and informed with detailed analytics:"
+        daily_stats: "Daily Statistics: Track cards reviewed, correct answers, and accuracy"
+        trends: "Learning Trends: Visualize your progress over 30 days"
+        total_vocab: "Total Vocabulary: See your complete word count and learned cards"
+        study_duration: "Study Duration: Monitor your learning journey timeline"
+        card_history: "Card History: Review all cards studied today"
+      personalization:
+        title: "Personalization Options"
+        description: "Customize your learning experience to match your preferences:"
+        timezone: "Time Zone Settings: Accurate daily statistics for your location"
+        profile: "Personal Profile: Manage your account and preferences"
+        archive: "Learned Cards Archive: Keep track of mastered vocabulary"
+        box_mgmt: "Box Management: View and organize your Leitner boxes"
+      ui:
+        title: "User-Friendly Interface"
+        description: "Enjoy a clean, intuitive design that makes learning a pleasure:"
+        responsive: "Responsive Design: Works perfectly on desktop, tablet, and mobile"
+        navigation: "Simple Navigation: Easy access to all features from any page"
+        feedback: "Clear Visual Feedback: Know your progress at a glance"
+        performance: "Fast Performance: Smooth, responsive user experience"
+      coming_soon:
+        title: "Coming Soon"
+        content: "We're constantly working to improve MemorizeApp. Here's what's on the horizon:"
+        mobile_apps: "Mobile apps for iOS and Android"
+        collaboration: "Collaborative learning and shared decks"
+        gamification: "Gamification and achievement system"
+        filtering: "Advanced filtering and search"
+        export: "Export and backup features"
+      cta:
+        start: "Start Learning Today"
+        how_it_works: "Learn How It Works"
+        
+    how_it_works:
+      title: "How It Works - Leitner System & Spaced Repetition | MemorizeApp"
+      meta_description: "Learn how MemorizeApp uses the Leitner spaced repetition system to help you memorize vocabulary effectively. Understand the science behind our smart learning algorithm."
+      heading: "How MemorizeApp Works"
+      intro: "MemorizeApp leverages the power of the Leitner system and spaced repetition to help you learn more efficiently and retain information longer."
+      science:
+        title: "The Science Behind Spaced Repetition"
+        p1: "Research in cognitive psychology has shown that the best way to move information from short-term to long-term memory is through spaced repetition - reviewing material at increasing intervals over time."
+        forgetting_curve:
+          title: "The Forgetting Curve"
+          content: "Without reinforcement, we forget approximately 75% of newly learned information within 48 hours. Spaced repetition combats this natural forgetting curve by strategically timing reviews just before you're likely to forget."
+      leitner_system:
+        title: "Understanding the Leitner System"
+        intro: "The Leitner system, developed by Sebastian Leitner in the 1970s, is a proven method for efficient flashcard learning. Here's how it works in MemorizeApp:"
+        step1:
+          title: "Cards Start in Box 1 (Daily Review)"
+          content: "All new flashcards begin in the first box, which you review every day. This frequent exposure helps establish initial memory."
+        step2:
+          title: "Correct Answers = Longer Intervals"
+          content: "When you answer correctly, the card moves to the next box with a longer review interval (2 days, 4 days, 8 days, etc.). This optimizes your study time by reducing reviews of material you know well."
+        step3:
+          title: "Incorrect Answers = Back to Daily Review"
+          content: "If you forget a card, it returns to Box 1 for daily practice. This ensures difficult material gets the attention it needs."
+        step4:
+          title: "Master Level = Learned Status"
+          content: "Cards that reach the final box and are answered correctly are marked as \"learned\" and move to your mastered vocabulary collection."
+      journey:
+        title: "Your Learning Journey in 5 Steps"
+        step1:
+          title: "Step 1: Create Your Cards"
+          content: "Add new flashcards manually or import them from a CSV file. Each card has a word/term and its definition/translation."
+          tip: "Pro tip: Use our AI assistant to generate translations, example sentences, and phonetic transcriptions instantly."
+        step2:
+          title: "Step 2: Start Learning"
+          content: "Review cards that are due today. The system automatically presents cards from all boxes that need review based on their schedule."
+          tip: "Smart algorithm: You only see what you need to review - no wasted time!"
+        step3:
+          title: "Step 3: Test Your Knowledge"
+          content: "For each card, try to recall the answer, then flip the card to check. Mark whether you remembered it correctly."
+          tip: "Honest self-assessment: Accurate feedback helps the system optimize your learning path."
+        step4:
+          title: "Step 4: Track Your Progress"
+          content: "Monitor your learning with detailed statistics. See daily reviews, accuracy rates, and your growing vocabulary."
+          tip: "Stay motivated: Visual progress tracking keeps you engaged and committed."
+        step5:
+          title: "Step 5: Master Your Material"
+          content: "As cards progress through the boxes, they become part of your long-term memory. Successfully completed cards join your \"learned\" collection - proof of your growing expertise!"
+      why_works:
+        title: "Why This Method Works"
+        efficiency:
+          title: "Optimized Efficiency"
+          content: "Focus your time on material you're about to forget, not what you already know."
+        brain_friendly:
+          title: "Brain-Friendly Learning"
+          content: "Works with your brain's natural memory consolidation processes."
+        retention:
+          title: "Long-Term Retention"
+          content: "Information moves to permanent memory through strategic repetition."
+      result:
+        title: "The Result?"
+        stat: "Studies show that spaced repetition can improve retention rates by up to 200% compared to traditional study methods."
+        conclusion: "With MemorizeApp's implementation of the Leitner system, you learn more in less time and remember it longer - guaranteed."
+      cta:
+        try: "Try It Now - It's Free"
+        features: "View All Features"
+        
+    benefits:
+      title: "Benefits of MemorizeApp - Effective Learning & Memory Retention"
+      meta_description: "Discover the benefits of using MemorizeApp for language learning and memorization: faster learning, better retention, time savings, progress tracking, and AI-powered assistance."
+      heading: "Benefits of Using MemorizeApp"
+      intro: "Experience the advantages of science-based learning with MemorizeApp. Here's how our platform transforms your study experience and accelerates your path to mastery."
+      key_benefits:
+        title: "Key Benefits for Learners"
+        learn_faster:
+          title: "Learn Faster"
+          intro: "The Leitner system helps you learn new vocabulary up to 3x faster than traditional study methods by optimizing review timing."
+          smart: "Smart scheduling eliminates unnecessary repetition"
+          focus: "Focus on challenging material automatically"
+          milestones: "Reach fluency milestones quicker"
+        remember_longer:
+          title: "Remember Longer"
+          intro: "Spaced repetition moves information into long-term memory, ensuring you retain what you learn for years, not days."
+          combat: "Combat the forgetting curve effectively"
+          build: "Build permanent knowledge foundations"
+          reduce: "Reduce the need for cramming"
+        save_time:
+          title: "Save Time"
+          intro: "Study smart, not hard. Spend less time reviewing while achieving better results through intelligent card scheduling."
+          only_needed: "Only review cards when you need to"
+          no_waste: "No wasted time on material you know"
+          shorter: "Study sessions are shorter but more effective"
+        track_progress:
+          title: "Track Your Progress"
+          intro: "Stay motivated with detailed analytics that show your learning journey, achievements, and areas for improvement."
+          visualize: "Visualize your vocabulary growth"
+          monitor: "Monitor daily and long-term trends"
+          celebrate: "Celebrate milestones and achievements"
+        stay_focused:
+          title: "Stay Focused"
+          intro: "Our intelligent system presents only the cards you need to review, keeping your study sessions focused and productive."
+          prioritize: "Automatic prioritization of difficult cards"
+          goals: "Clear daily goals and targets"
+          distraction_free: "Distraction-free learning environment"
+        ai_enhanced:
+          title: "AI-Enhanced Learning"
+          intro: "Get instant help with AI-powered features that provide translations, pronunciations, and context without interrupting your flow."
+          translations: "Instant translations and definitions"
+          examples: "Contextual example sentences"
+          pronunciation: "Accurate pronunciation guides"
+      use_cases:
+        title: "Benefits for Different Use Cases"
+        language_learners:
+          title: "For Language Learners"
+          expand: "Expand vocabulary systematically - Build a solid foundation with efficient memorization"
+          pronunciation: "Learn pronunciation - Phonetic transcriptions help you speak correctly"
+          context: "Understand context - AI-generated example sentences show real-world usage"
+          track: "Track fluency progress - Watch your vocabulary grow day by day"
+          multiple: "Study multiple languages - Organize cards by language or topic"
+        students:
+          title: "For Students"
+          ace: "Ace your exams - Memorize terminology, formulas, and concepts effectively"
+          stress: "Reduce study stress - Consistent, short sessions replace marathon cramming"
+          retention: "Improve retention - Remember course material long after the test"
+          organize: "Organize study materials - Import and structure flashcards by subject"
+          efficient: "Study efficiently - Spend less time studying, achieve better grades"
+        professionals:
+          title: "For Professionals"
+          jargon: "Master industry jargon - Learn technical terminology quickly"
+          certifications: "Prepare for certifications - Memorize requirements efficiently"
+          business: "Learn business language - Expand professional vocabulary"
+          competitive: "Stay competitive - Continuously update your knowledge"
+          flexible: "Flexible learning - Study during commutes or breaks"
+        travelers:
+          title: "For Travelers"
+          prepare: "Prepare for trips - Learn essential phrases before you go"
+          communicate: "Communicate confidently - Master practical vocabulary"
+          culture: "Cultural understanding - Learn proper usage and context"
+          quick: "Quick learning - Get travel-ready in weeks, not months"
+          maintain: "Maintain skills - Keep language fresh between trips"
+      proven_results:
+        title: "Proven Results"
+        retention: "Better Retention"
+        retention_desc: "Compared to traditional study methods"
+        faster: "Faster Learning"
+        faster_desc: "Accelerated vocabulary acquisition"
+        savings: "Time Savings"
+        savings_desc: "Less study time, better results"
+      ready:
+        title: "Ready to Experience These Benefits?"
+        subtitle: "Join thousands of learners who are achieving their goals faster with MemorizeApp."
+        cta: "Start Your Free Account"
+      additional:
+        title: "Additional Advantages"
+        free: "Free to use - No hidden costs or premium tiers"
+        no_ads: "No ads - Distraction-free learning experience"
+        privacy: "Privacy focused - Your data belongs to you"
+        responsive: "Responsive design - Study on any device"
+        updates: "Regular updates - Continuous improvements"
+        import: "Easy import - Bring your existing flashcards"
+        unlimited: "Unlimited cards - Create as many as you need"
+        intuitive: "Intuitive interface - Start learning immediately"
+      final_cta:
+        create: "Create Free Account"
+        learn_more: "Learn More About Features"
