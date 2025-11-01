@@ -1,0 +1,192 @@
+<% content_for :title, t('pages.how_it_works.title') %>
+<% content_for :meta_description, t('pages.how_it_works.meta_description') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <h1 class="display-4 mb-4"><%= t('pages.how_it_works.heading') %></h1>
+      
+      <div class="lead mb-5">
+        <p><%= t('pages.how_it_works.intro') %></p>
+      </div>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.science.title') %></h2>
+        <p><%= t('pages.how_it_works.science.p1') %></p>
+        
+        <div class="card bg-light my-4">
+          <div class="card-body">
+            <h3 class="h5">📚 <%= t('pages.how_it_works.science.forgetting_curve.title') %></h3>
+            <p class="mb-0"><%= t('pages.how_it_works.science.forgetting_curve.content') %></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.leitner_system.title') %></h2>
+        <p><%= t('pages.how_it_works.leitner_system.intro') %></p>
+        
+        <div class="my-4">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex align-items-start">
+                <div class="badge bg-primary me-3 mt-1" style="font-size: 1.5rem;">1</div>
+                <div>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step1.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step1.content') %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex align-items-start">
+                <div class="badge bg-success me-3 mt-1" style="font-size: 1.5rem;">2</div>
+                <div>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step2.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step2.content') %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex align-items-start">
+                <div class="badge bg-warning me-3 mt-1" style="font-size: 1.5rem;">3</div>
+                <div>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step3.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step3.content') %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex align-items-start">
+                <div class="badge bg-info me-3 mt-1" style="font-size: 1.5rem;">4</div>
+                <div>
+                  <h3 class="h5"><%= t('pages.how_it_works.leitner_system.step4.title') %></h3>
+                  <p class="mb-0"><%= t('pages.how_it_works.leitner_system.step4.content') %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.journey.title') %></h2>
+        
+        <div class="row mt-4">
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-primary">
+              <div class="card-header bg-primary text-white">
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step1.title') %></h3>
+              </div>
+              <div class="card-body">
+                <p><%= t('pages.how_it_works.journey.step1.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step1.tip') %></strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-success">
+              <div class="card-header bg-success text-white">
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step2.title') %></h3>
+              </div>
+              <div class="card-body">
+                <p><%= t('pages.how_it_works.journey.step2.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step2.tip') %></strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-warning">
+              <div class="card-header bg-warning text-dark">
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step3.title') %></h3>
+              </div>
+              <div class="card-body">
+                <p><%= t('pages.how_it_works.journey.step3.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step3.tip') %></strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-info">
+              <div class="card-header bg-info text-white">
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step4.title') %></h3>
+              </div>
+              <div class="card-body">
+                <p><%= t('pages.how_it_works.journey.step4.content') %></p>
+                <p class="mb-0"><strong><%= t('pages.how_it_works.journey.step4.tip') %></strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 mb-4">
+            <div class="card border-dark">
+              <div class="card-header bg-dark text-white">
+                <h3 class="h5 mb-0"><%= t('pages.how_it_works.journey.step5.title') %></h3>
+              </div>
+              <div class="card-body">
+                <p class="mb-0"><%= t('pages.how_it_works.journey.step5.content') %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.why_works.title') %></h2>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="card bg-light h-100">
+              <div class="card-body text-center">
+                <div class="display-4 mb-3">🎯</div>
+                <h3 class="h5"><%= t('pages.how_it_works.why_works.efficiency.title') %></h3>
+                <p class="mb-0"><%= t('pages.how_it_works.why_works.efficiency.content') %></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-4 mb-3">
+            <div class="card bg-light h-100">
+              <div class="card-body text-center">
+                <div class="display-4 mb-3">🧠</div>
+                <h3 class="h5"><%= t('pages.how_it_works.why_works.brain_friendly.title') %></h3>
+                <p class="mb-0"><%= t('pages.how_it_works.why_works.brain_friendly.content') %></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-4 mb-3">
+            <div class="card bg-light h-100">
+              <div class="card-body text-center">
+                <div class="display-4 mb-3">📈</div>
+                <h3 class="h5"><%= t('pages.how_it_works.why_works.retention.title') %></h3>
+                <p class="mb-0"><%= t('pages.how_it_works.why_works.retention.content') %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-primary text-white p-5 rounded mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.how_it_works.result.title') %></h2>
+        <p class="h5 mb-4"><%= t('pages.how_it_works.result.stat') %></p>
+        <p class="mb-0"><%= t('pages.how_it_works.result.conclusion') %></p>
+      </section>
+
+      <div class="text-center mt-5">
+        <%= link_to t('pages.how_it_works.cta.try'), new_user_registration_path, class: "btn btn-primary btn-lg" %>
+        <%= link_to t('pages.how_it_works.cta.features'), features_path, class: "btn btn-outline-primary btn-lg ms-2" %>
+      </div>
+    </div>
+  </div>
+</div>
