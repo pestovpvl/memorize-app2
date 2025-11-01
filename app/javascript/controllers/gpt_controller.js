@@ -6,29 +6,29 @@ export default class extends Controller {
   generate() {
     this.spinnerTarget.style.display = 'block';
     this.buttonTarget.setAttribute('disabled', true);
+
     const word = this.buttonTarget.dataset.word;
+
     fetch(`/api/gpt_sentence/${word}`)
       .then(response => {
         if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
       })
       .then(data => {
-        console.log(data); // Log the data here
         this.spinnerTarget.style.display = 'none';
         this.buttonTarget.removeAttribute('disabled');
-        var currentText = data.result.replace('1.', '');
-        this.outputTarget.innerText = currentText;
-        speakText(currentText, 0.9);
-        // this.outputTarget.onclick = function() {
-        //   var currentText = this.textContent || this.innerText;
-        //   speakText(currentText);
-        // };
+
+        if (data.result && data.result.trim().length > 0) {
+          this.outputTarget.innerText = data.result;
+          speakText(data.result, 0.9);
+        } else {
+          this.outputTarget.innerText = "No result";
+        }
       })
       .catch(error => {
-        console.error('There has been a problem with your fetch operation:', error);
+        console.error('Fetch error:', error);
         this.spinnerTarget.style.display = 'none';
         this.buttonTarget.removeAttribute('disabled');
       });
   }
-  
 }

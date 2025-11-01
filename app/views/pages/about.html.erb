@@ -1,0 +1,82 @@
+<% content_for :title, t('pages.about.title') %>
+<% content_for :meta_description, t('pages.about.meta_description') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <h1 class="display-4 mb-4"><%= t('pages.about.heading') %></h1>
+      
+      <div class="lead mb-4">
+        <p><%= t('pages.about.intro') %></p>
+      </div>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.about.what_is.title') %></h2>
+        <p><%= t('pages.about.what_is.p1') %></p>
+        <p><%= t('pages.about.what_is.p2') %></p>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.about.mission.title') %></h2>
+        <p><%= t('pages.about.mission.content') %></p>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.about.why_choose.title') %></h2>
+        <div class="row mt-4">
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h5 card-title">🧠 <%= t('pages.about.why_choose.science.title') %></h3>
+                <p class="card-text"><%= t('pages.about.why_choose.science.content') %></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h5 card-title">🤖 <%= t('pages.about.why_choose.ai.title') %></h3>
+                <p class="card-text"><%= t('pages.about.why_choose.ai.content') %></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h5 card-title">📊 <%= t('pages.about.why_choose.analytics.title') %></h3>
+                <p class="card-text"><%= t('pages.about.why_choose.analytics.content') %></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h5 card-title">⚡ <%= t('pages.about.why_choose.easy.title') %></h3>
+                <p class="card-text"><%= t('pages.about.why_choose.easy.content') %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="h3 mb-3"><%= t('pages.about.who_benefits.title') %></h2>
+        <ul class="list-unstyled">
+          <li class="mb-2">📚 <strong><%= t('pages.about.who_benefits.language_learners') %></strong></li>
+          <li class="mb-2">🎓 <strong><%= t('pages.about.who_benefits.students') %></strong></li>
+          <li class="mb-2">👨‍💼 <strong><%= t('pages.about.who_benefits.professionals') %></strong></li>
+          <li class="mb-2">🌍 <strong><%= t('pages.about.who_benefits.travelers') %></strong></li>
+          <li class="mb-2">🧑‍🏫 <strong><%= t('pages.about.who_benefits.educators') %></strong></li>
+        </ul>
+      </section>
+
+      <div class="text-center mt-5">
+        <%= link_to t('pages.about.cta.get_started'), new_user_registration_path, class: "btn btn-primary btn-lg" %>
+        <%= link_to t('pages.about.cta.view_features'), features_path, class: "btn btn-outline-primary btn-lg ms-2" %>
+      </div>
+    </div>
+  </div>
+</div>

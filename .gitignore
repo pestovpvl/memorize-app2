@@ -32,6 +32,12 @@
 /public/assets
 
 # Ignore master key for decrypting credentials and more.
-/config/master.key
+config/master.key
 
 .env
+.env.production
+
+config/credentials.yml.enc
+
+/config/credentials/production.key
+temp-docker/

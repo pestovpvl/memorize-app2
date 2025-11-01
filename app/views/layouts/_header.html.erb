@@ -7,20 +7,53 @@
       </svg>
     </button>
     <div class="navbar-collapse collapse" id="navbarTogglerDemo02" style="">
-        <% if current_user %>
-          <ul class="d-flex w-100 navbar-nav me-auto py-2 mb-lg-0">
-            <%= link_to "Учить", learn_cards_path, class: 'nav-link' %>
-            <%= link_to "Коробки", leitner_card_boxes_path, class: 'nav-link' %>
-            <%= link_to 'Настройки', edit_setting_path, class: 'nav-link' %>
-            <%= link_to "Карточки", cards_path, class: 'nav-link' %>
-            <%= link_to "Выучиные карточки", learned_cards_cards_path, class: 'nav-link' %>
-            <%= link_to "Статистика", statistics_path, class: 'nav-link' %>
-            <%= link_to "Выйти", destroy_user_session_path, method: :delete, class: "nav-link ms-auto" %>
-          </ul>
+    <% if current_user %>
+      <ul class="navbar-nav d-flex w-100 align-items-center py-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to "🏠 Учить", learn_cards_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item new-card">
+          <%= link_to "➕ Новая карточка", new_card_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "📦 Коробки", leitner_card_boxes_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "⚙️ Настройки", edit_setting_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "📚 Карточки", cards_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "✅ Выученные карточки", learned_cards_cards_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "📈 Статистика", statistics_path, class: 'nav-link' %>
+        </li>
+        <li class="nav-item ms-auto">
+          <%= link_to "🔓 Выйти", destroy_user_session_path, method: :delete, class: "nav-link text-danger" %>
+        </li>
+      </ul>
         <% else %>
-          <ul class="d-flex w-100 navbar-nav me-auto py-2 mb-lg-0 justify-content-end">
-            <%= link_to "Войти", new_user_session_path, class: "btn bg-gradient-primary m-1 ml-auto" %>
-            <%= link_to "Зарегистрироваться", new_user_registration_path, class: "btn bg-gradient-primary m-1" %>
+          <ul class="navbar-nav d-flex w-100 align-items-center py-2 mb-lg-0">
+            <li class="nav-item">
+              <%= link_to "About", about_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Features", features_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "How It Works", how_it_works_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Benefits", benefits_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item ms-auto">
+              <%= link_to "Войти", new_user_session_path, class: "btn btn-outline-primary me-2" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Зарегистрироваться", new_user_registration_path, class: "btn btn-primary" %>
+            </li>
           </ul>
         <% end %>
       </ul>

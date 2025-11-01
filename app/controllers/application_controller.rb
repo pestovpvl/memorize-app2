@@ -13,6 +13,13 @@ class ApplicationController < ActionController::Base
   end
 
   def set_locale
-    I18n.locale = params[:locale] || I18n.default_locale
+    I18n.locale = params[:locale] || extract_locale_from_accept_language_header || I18n.default_locale
+  end
+
+  def extract_locale_from_accept_language_header
+    return nil unless request.env['HTTP_ACCEPT_LANGUAGE']
+    
+    locale = request.env['HTTP_ACCEPT_LANGUAGE'].scan(/^[a-z]{2}/i).first
+    I18n.available_locales.map(&:to_s).include?(locale) ? locale : nil
   end
 end

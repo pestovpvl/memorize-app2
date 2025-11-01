@@ -5,11 +5,33 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :leitner_card_boxes, dependent: :destroy
   has_many :cards, dependent: :destroy
-  has_many :card_reviews, through: :cards
   has_one :setting, dependent: :destroy
+  has_many :card_views
+  has_many :viewed_cards, through: :card_views, source: :card
 
   after_create :create_leitner_card_boxes,
                :assign_setting
+
+  def cards_viewed_today
+    viewed_cards
+      .joins(:card_views)
+      .where(card_views: { viewed_at: Time.zone.today.all_day })
+      .distinct
+  end
+
+  def cards_viewed_this_week
+    viewed_cards
+      .joins(:card_views)
+      .where(card_views: { viewed_at: 1.week.ago.beginning_of_day..Time.zone.now.end_of_day })
+      .distinct
+  end
+
+  def cards_viewed_this_month
+    viewed_cards
+      .joins(:card_views)
+      .where(card_views: { viewed_at: 1.month.ago.beginning_of_day..Time.zone.now.end_of_day })
+      .distinct
+  end
 
   private
 
