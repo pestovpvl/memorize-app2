@@ -204,9 +204,9 @@ If you see translation keys (e.g., `translation missing: ru.pages.about.title`):
 ## Statistics
 
 ### Translation Coverage
-- **English**: 100% (320+ keys)
-- **Russian**: 100% (320+ keys)
-- **Total Content**: 640+ translated strings
+- **English**: 100% (264 keys, pages namespace)
+- **Russian**: 100% (265 keys, pages namespace)
+- **Total Content**: 529 translated strings (pages namespace)
 
 ### Pages Covered
 - About (65+ translations)
