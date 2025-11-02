@@ -296,3 +296,169 @@ en:
       final_cta:
         create: "Create Free Account"
         learn_more: "Learn More About Features"
+  
+  # Application-wide translations
+  menu:
+    learn: "Learn"
+    new_card: "New Card"
+    boxes: "Boxes"
+    settings: "Settings"
+    cards: "Cards"
+    learned_cards: "Learned Cards"
+    statistics: "Statistics"
+    sign_out: "Sign Out"
+    sign_in: "Sign In"
+    sign_up: "Sign Up"
+    about: "About"
+    features: "Features"
+    how_it_works: "How It Works"
+    benefits: "Benefits"
+    
+  buttons:
+    remember: "Remember"
+    dont_remember: "Don't Remember"
+    edit: "Edit"
+    delete: "Delete"
+    submit: "Submit"
+    import: "Import"
+    new_card: "New Card"
+    create_leitner_box: "Create Leitner Box"
+    generate_sentence: "Generate Sentence"
+    show_answer: "Show Answer"
+    show_animation: "Show Animation"
+    close_window: "Close Window"
+    back_to_cards: "Back to Card List"
+    back_to_leitner_boxes: "Back to leitner card boxes"
+    update: "Update"
+    register: "Register"
+    cancel_account: "Cancel my account"
+    back: "Back"
+    
+  forms:
+    labels:
+      word: "Text"
+      definition: "Answer"
+      email: "Email"
+      password: "Password"
+      password_confirmation: "Password Confirmation"
+      current_password: "Current Password"
+      remember_me: "Remember me"
+      auto_play_word_sound: "Auto play word sound"
+      words_per_day_goal: "Words per day goal"
+      time_zone: "Time zone"
+    placeholders:
+      word: "Word or text whose meaning you want to memorize."
+      definition: "The meaning of the word or text will be hidden when showing the card."
+      search_cards: "🔎 Search cards. Start typing a word"
+      email: "Enter your email"
+      password: "Enter your password"
+      email_full: "Enter your email address"
+      password_full: "Enter your password"
+      password_confirmation: "Confirm your password"
+      current_password: "Enter current password"
+      new_password: "Enter new password"
+      confirm_new_password: "Confirm new password"
+    hints:
+      leave_blank_password: "(leave blank if you don't want to change it)"
+      minimum_characters: "characters minimum"
+      current_password_needed: "(we need your current password to confirm your changes)"
+      
+  cards:
+    index:
+      title: "Cards"
+      import_title: "Import Cards"
+      import_description: "Import cards from a CSV file. The file must be an export file from Google Translate"
+      file_label: "File"
+    new:
+      title: "New Memorization Card"
+    learned:
+      title: "Learned Cards"
+      count: "Learned cards."
+    learn:
+      generate_sentence: "Generate Sentence"
+      loading: "Loading..."
+      video_with_word: "Video with this word"
+      video_with_phrase: "Video with this phrase"
+      ai_explanation: "AI-generated explanation of this word"
+      show_answer: "Show Answer"
+      show_animation: "Show Animation"
+      repeat_period: "The repeat period for this word is"
+      day: "day"
+      days: "days"
+      cards_reviewed_today: "cards reviewed today"
+      shown_times: "This word has been shown"
+      time: "time"
+      times: "times"
+      modal_title: "Information"
+      daily_goal: "Daily goal:"
+      card: "card"
+      correct: "Correct"
+      answer: "answer"
+      answers: "answers"
+      incorrect: "Incorrect"
+      no_cards: "You have no cards. Add them in the"
+      add_card_section: '"Add Card" section'
+      all_reviewed: "You have reviewed all cards. Great job 👍"
+      add_new_cards: "Add new cards in the"
+    form:
+      error_count: "error"
+      errors_count: "errors"
+      error_prevented_saving: "prevented saving this card:"
+      auto_translate: "Translate Automatically"
+      
+  leitner_boxes:
+    index:
+      title: "Leitner Boxes"
+    show:
+      learned_cards: "Learned Cards"
+    item:
+      repeat_period: "Repeat Period:"
+      cards_count: "Number of cards:"
+      edit: "Edit"
+      delete: "Delete"
+      confirm_delete: "Are you sure?"
+      
+  statistics:
+    total: "Total"
+    total_words: "Total words:"
+    learned_words: "Learned words:"
+    learning_duration: "Learning duration:"
+    statistics_for_days: "Statistics for the last"
+    days: "days"
+    chart_labels:
+      correct_answers: "Correct Answers"
+      incorrect_answers: "Incorrect Answers"
+      total_reviewed: "Total Cards Reviewed"
+    viewed_today: "Cards viewed today:"
+    edit_card: "Edit card"
+    
+  settings:
+    title: "Settings"
+    error_explanation: "error"
+    errors_explanation: "errors"
+    prohibited_saving: "prohibited this user from being saved:"
+    
+  devise:
+    sessions:
+      title: "Sign In"
+    registrations:
+      new_title: "Registration"
+      edit_title: "Edit"
+      cancel_account_title: "Cancel my account"
+      unhappy: "Unhappy?"
+      pending_confirmation: "Currently waiting confirmation for:"
+    shared:
+      links:
+        sign_in: "Sign In"
+        sign_up: "Sign Up"
+        forgot_password: "Forgot your password?"
+        no_confirmation: "Didn't receive confirmation instructions?"
+        no_unlock: "Didn't receive unlock instructions?"
+        sign_in_with: "Sign in with"
+        
+  footer:
+    tagline: "Smart flashcard learning with spaced repetition"
+    learn_more: "Learn More"
+    get_started: "Get Started"
+    learn_cards: "Learn Cards"
+    all_rights_reserved: "All rights reserved."

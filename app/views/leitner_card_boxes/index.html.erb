@@ -1,5 +1,5 @@
 
-<h4>Коробки Лейтнера</h4>
+<h4><%= t('leitner_boxes.index.title') %></h4>
 
 <div id="leitner_card_boxes" class="row">
   <% @leitner_card_boxes.order(:repeat_period).each do |leitner_card_box| %>
@@ -7,4 +7,4 @@
   <% end %>
 </div>
 
-<%= link_to "Создать коробку Лейтнера", new_leitner_card_box_path, class: "btn btn-dark mt-4" %>
+<%= link_to t('buttons.create_leitner_box'), new_leitner_card_box_path, class: "btn btn-dark mt-4" %>

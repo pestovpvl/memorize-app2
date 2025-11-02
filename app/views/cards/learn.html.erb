@@ -30,16 +30,16 @@
           data-word='<%= @card.word %>' 
           data-action="click->gpt#generate"
           data-turbo="false">
-            Сгенерировать предложение
+            <%= t('cards.learn.generate_sentence') %>
           </button>
         <div data-gpt-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
-          <span class="visually-hidden">Загрузка...</span>
+          <span class="visually-hidden"><%= t('cards.learn.loading') %></span>
         </div>
         <span data-gpt-target="output" class="d-block pb-2 cursor-pointer"></span>
       </div>
 
       <a class="btn btn-outline-dark" href="https://www.playphrase.me/#/search?q=<%= @card.word.gsub(' ', '+') %>" target="_blank">
-        Видео с <% if @card.word.split(" ").length > 1 %>этой фразой<% else %>этим словом <% end %> 
+        <%= @card.word.split(" ").length > 1 ? t('cards.learn.video_with_phrase') : t('cards.learn.video_with_word') %> 
 
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-up-right" viewBox="0 0 16 16">
           <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"></path>
@@ -54,10 +54,10 @@
           data-word='<%= @card.word %>' 
           data-action="click->gpt_card_explanation#generate"
           data-turbo="false">
-            Объяснение этого слова сгенерированное AI
+            <%= t('cards.learn.ai_explanation') %>
           </button>
         <div data-gpt_card_explanation-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
-          <span class="visually-hidden">Загрузка...</span>
+          <span class="visually-hidden"><%= t('cards.learn.loading') %></span>
         </div>
         <span data-gpt_card_explanation-target="output" class="d-block pb-2"></span>
       </div>
@@ -65,7 +65,7 @@
       <div id="wrap_summary">
         <details>
           <summary class="btn btn-primary btn-sm">
-            Показать ответ
+            <%= t('cards.learn.show_answer') %>
           </summary>
           <div class="d-block pb-3">
             <%= @card.definition %>
@@ -73,7 +73,7 @@
         </details>
         <details>
           <summary class="btn btn-primary btn-sm">
-            Показать анимацию
+            <%= t('cards.learn.show_animation') %>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-btn-fill" viewBox="0 0 16 16">
               <path d="M0 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm6.79-6.907A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814l-3.5-2.5z"/>
             </svg>
@@ -84,11 +84,11 @@
       </div>
 
       <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3">
-        <%= "Период повторения этого слова составляет #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, 'день', 'дня', 'дней')}." %></br>
+        <%= "#{t('cards.learn.repeat_period')} #{@current_memory_box_period} #{pluralize_russian(@current_memory_box_period, t('cards.learn.day'), t('cards.learn.day'), t('cards.learn.days'))}." %></br>
         <% if @today_statistics %>
-        <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal].to_i, 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
+        <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal].to_i, t('cards.learn.card'), t('cards.learn.card'), t('cards.learn.card')) %> <%= t('cards.learn.cards_reviewed_today') %></br>
         <% end %>
-        <%= "Это слово было показано #{@card.show_count} #{pluralize_russian(@card.show_count, 'раз', 'раза', 'раз')}" if  @card.show_count %>
+        <%= "#{t('cards.learn.shown_times')} #{@card.show_count} #{pluralize_russian(@card.show_count, t('cards.learn.time'), t('cards.learn.time'), t('cards.learn.times'))}" if  @card.show_count %>
       </div>
     </div>
   </div>
@@ -98,21 +98,21 @@
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">Информация</h1>
+          <h1 class="modal-title fs-5" id="exampleModalLabel"><%= t('cards.learn.modal_title') %></h1>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div class="text-bg-light my-3 p-3">
           <% if @today_statistics %>
-            Дневная цель: <%= @settings.words_per_day_goal %> <%= pluralize_russian(@settings.words_per_day_goal, 'карточку', 'карточки', 'карточек') %> </br>
-            <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal].to_i, 'карточку', 'карточки', 'карточек') %> просмотрено сегодня</br>
-            <%= pluralize_russian(@today_statistics[:right_answers], 'Правельный', 'Правильных', 'Правильных') %> <%= @today_statistics[:right_answers] %> <%= pluralize_russian(@today_statistics[:right_answers], 'ответ', 'ответа', 'ответов') %></br>
-            <%= pluralize_russian(@today_statistics[:wrong_answers], 'Неправельный', 'Неправильных', 'Неправильных') %> <%= @today_statistics[:wrong_answers] %> <%= pluralize_russian(@today_statistics[:wrong_answers], 'ответ', 'ответа', 'ответов') %></br>
+            <%= t('cards.learn.daily_goal') %> <%= @settings.words_per_day_goal %> <%= pluralize_russian(@settings.words_per_day_goal, t('cards.learn.card'), t('cards.learn.card'), t('cards.learn.card')) %> </br>
+            <%= @today_statistics[:total_reviews] %> <%= pluralize_russian(@today_statistics[:daily_goal].to_i, t('cards.learn.card'), t('cards.learn.card'), t('cards.learn.card')) %> <%= t('cards.learn.cards_reviewed_today') %></br>
+            <%= pluralize_russian(@today_statistics[:right_answers], t('cards.learn.correct'), t('cards.learn.correct'), t('cards.learn.correct')) %> <%= @today_statistics[:right_answers] %> <%= pluralize_russian(@today_statistics[:right_answers], t('cards.learn.answer'), t('cards.learn.answer'), t('cards.learn.answers')) %></br>
+            <%= pluralize_russian(@today_statistics[:wrong_answers], t('cards.learn.incorrect'), t('cards.learn.incorrect'), t('cards.learn.incorrect')) %> <%= @today_statistics[:wrong_answers] %> <%= pluralize_russian(@today_statistics[:wrong_answers], t('cards.learn.answer'), t('cards.learn.answer'), t('cards.learn.answers')) %></br>
           <% end %>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть окно </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= t('buttons.close_window') %></button>
         </div>
       </div>
     </div>
@@ -143,8 +143,8 @@
     }
   </script>
 <% elsif current_user.cards.count == 0 %>
-  <h1>У вас нет карточек. Добавьте их в <a href="<%= new_card_path %>">раздел "Добавить карточку"</a></h1>
+  <h1><%= t('cards.learn.no_cards') %> <a href="<%= new_card_path %>"><%= t('cards.learn.add_card_section') %></a></h1>
 <% elsif current_user.cards.count > 0 && @card.nil? %>
-  <h1>Вы просмотрели все карточки. Отличная работа 👍</h1>
-  <h2>Добавьте новые карточки в <a href="<%= new_card_path %>">раздел "Добавить карточку"</a></h2>
+  <h1><%= t('cards.learn.all_reviewed') %></h1>
+  <h2><%= t('cards.learn.add_new_cards') %> <a href="<%= new_card_path %>"><%= t('cards.learn.add_card_section') %></a></h2>
 <% end %>
