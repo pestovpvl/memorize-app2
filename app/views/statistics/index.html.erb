@@ -3,19 +3,19 @@
   <div class="container mt-4">
     <div class="row">
       <div class="col-12">
-        <h4>Суммарно</h4>
+        <h4><%= t('statistics.total') %></h4>
       </div>
     </div>
     <div class="row">
       <div class="card col-2 p-3 ms-3 border-1">
-        Всего слов:</br>
+        <%= t('statistics.total_words') %></br>
         <%= @count_total_words %>
       </div>
       <div class="card col-2 p-3 ms-3 border-1">
-        Выученных слов:</br>
+        <%= t('statistics.learned_words') %></br>
         <%= @count_learned_words %>
       </div>
-      <div class="card col-2 p-3 ms-3 border-1"> Продолжительность</br> обучения: <%= @learned_days %> <%= pluralize_russian(@learned_days, 'день', 'дня', 'дней') %>
+      <div class="card col-2 p-3 ms-3 border-1"> <%= t('statistics.learning_duration') %></br> <%= @learned_days %> <%= pluralize_russian(@learned_days, t('cards.learn.day'), t('cards.learn.day'), t('cards.learn.days')) %>
       </div>
     </div>
 
@@ -24,7 +24,7 @@
         <div class="card col-2 p-3 ms-3 border-1"><%= k.to_s.gsub('_', ' ').capitalize() %></br><%= v %></div>
       <% end %>
       <div class="col-12 px-2 py-4">
-        <h4>Статистика за последние <%= @days_for_statistics %> дней</h4>
+        <h4><%= t('statistics.statistics_for_days') %> <%= @days_for_statistics %> <%= t('statistics.days') %></h4>
         <canvas id="statsChart" width="400" height="200"></canvas>
 
         <script>
@@ -45,19 +45,19 @@
             data: {
               labels: labels,
               datasets: [{
-                label: 'Правильные ответы',
+                label: '<%= t('statistics.chart_labels.correct_answers') %>',
                 data: rightAnswers,
                 backgroundColor: 'rgba(75, 192, 192, 0.2)',
                 borderColor: 'rgba(75, 192, 192, 1)',
                 borderWidth: 1
               }, {
-                label: 'Неправильные ответы',
+                label: '<%= t('statistics.chart_labels.incorrect_answers') %>',
                 data: wrongAnswers,
                 backgroundColor: 'rgba(255, 99, 132, 0.2)',
                 borderColor: 'rgba(255, 99, 132, 1)',
                 borderWidth: 1
               }, {
-                label: 'Всего карточек просмотренно',
+                label: '<%= t('statistics.chart_labels.total_reviewed') %>',
                 data: totalReviews,
                 backgroundColor: 'rgba(54, 162, 235, 0.2)',
                 borderColor: 'rgba(54, 162, 235, 1)',
@@ -79,7 +79,7 @@
     
     <div class="row">
       <div class="col-12 px-2 py-4">
-        <h4>Просмотренные карточки сегодня: <%= @viewed_cards_today.size %></h4>
+        <h4><%= t('statistics.viewed_today') %> <%= @viewed_cards_today.size %></h4>
       </div>
       <% @viewed_cards_today.each do |card| %>
         <div class="col-md-4 mb-4">
@@ -88,7 +88,7 @@
               <h5 class="card-title"><%= card.word %></h5>
               <p class="card-text text-muted"><%= card.definition %></p>
 
-              <%= link_to "Edit card", edit_card_path(card), class: "btn btn-primary btn-sm mb-0" %>
+              <%= link_to t('statistics.edit_card'), edit_card_path(card), class: "btn btn-primary btn-sm mb-0" %>
             </div>
           </div>
         </div>
