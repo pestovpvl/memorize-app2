@@ -468,6 +468,10 @@ en:
         no_unlock: "Didn't receive unlock instructions?"
         sign_in_with: "Sign in with"
         
+  memory_systems:
+    learn: "Learn"
+    show_boxes: "Show card boxes"
+    
   footer:
     tagline: "Smart flashcard learning with spaced repetition"
     learn_more: "Learn More"
