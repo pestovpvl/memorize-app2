@@ -6,11 +6,11 @@
       </svg>
     </div>
     <%= form_with(url: remember_card_path(@card), local: true) do %>
-      <%= submit_tag "Помню", class: 'btn btn-success mb-0' %>
+      <%= submit_tag t('buttons.remember'), class: 'btn btn-success mb-0' %>
     <% end %>
     
     <%= form_with(url: forget_card_path(@card), local: true) do %>
-      <%= submit_tag "Не помню", class: 'btn btn-danger mb-0' %>
+      <%= submit_tag t('buttons.dont_remember'), class: 'btn btn-danger mb-0' %>
     <% end %>
     
     <div class="mt-1">
