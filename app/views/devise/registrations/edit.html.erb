@@ -1,43 +1,43 @@
-<h2>Редактировать <%= resource_name.to_s.humanize %></h2>
+<h2><%= t('devise.registrations.edit_title') %> <%= resource_name.to_s.humanize %></h2>
 
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
 
   <div class="field input-group input-group-outline">
-    <%= f.label :email, class: 'form-label' %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control', placeholder: 'Введите ваш электронный адрес' %>
+    <%= f.label :email, t('forms.labels.email'), class: 'form-label' %><br />
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control', placeholder: t('forms.placeholders.email_full') %>
   </div>
 
   <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>В ожидании подтверждения для: <%= resource.unconfirmed_email %></div>
+    <div><%= t('devise.registrations.pending_confirmation') %> <%= resource.unconfirmed_email %></div>
   <% end %>
 
   <div class="field">
-    <%= f.label :password %> <i>(оставьте пустым, если не хотите его менять)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password", placeholder: 'Введите новый пароль' %>
+    <%= f.label :password, t('forms.labels.password') %> <i><%= t('forms.hints.leave_blank_password') %></i><br />
+    <%= f.password_field :password, autocomplete: "new-password", placeholder: t('forms.placeholders.new_password') %>
     <% if @minimum_password_length %>
       <br />
-      <em><%= @minimum_password_length %> символов минимум</em>
+      <em><%= @minimum_password_length %> <%= t('forms.hints.minimum_characters') %></em>
     <% end %>
   </div>
 
   <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: 'Подтвердите новый пароль' %>
+    <%= f.label :password_confirmation, t('forms.labels.password_confirmation') %><br />
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: t('forms.placeholders.confirm_new_password') %>
   </div>
 
   <div class="field">
-    <%= f.label :current_password %> <i>(нам нужен ваш текущий пароль для подтверждения ваших изменений)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password", placeholder: 'Введите текущий пароль' %>
+    <%= f.label :current_password, t('forms.labels.current_password') %> <i><%= t('forms.hints.current_password_needed') %></i><br />
+    <%= f.password_field :current_password, autocomplete: "current-password", placeholder: t('forms.placeholders.current_password') %>
   </div>
 
   <div class="actions">
-    <%= f.submit "Обновить" %>
+    <%= f.submit t('buttons.update') %>
   </div>
 <% end %>
 
-<h3>Отменить мой аккаунт</h3>
+<h3><%= t('devise.registrations.cancel_account_title') %></h3>
 
-<div>Не устраивает? <%= button_to "Отменить мой аккаунт", registration_path(resource_name), data: { confirm: "Вы уверены?", turbo_confirm: "Вы уверены?" }, method: :delete %></div>
+<div><%= t('devise.registrations.unhappy') %> <%= button_to t('buttons.cancel_account'), registration_path(resource_name), data: { confirm: t('leitner_boxes.item.confirm_delete'), turbo_confirm: t('leitner_boxes.item.confirm_delete') }, method: :delete %></div>
 
-<%= link_to "Назад", :back %>
+<%= link_to t('buttons.back'), :back %>
