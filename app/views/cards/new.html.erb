@@ -1,9 +1,9 @@
-<h3>Новая карточка для запоминания</h3>
+<h3><%= t('cards.new.title') %></h3>
 
 <%= render "form", card: @card %>
 
 <br>
 
 <div>
-  <%= link_to "Вернуться к списку карточек", cards_path %>
+  <%= link_to t('buttons.back_to_cards'), cards_path %>
 </div>

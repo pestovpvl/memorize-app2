@@ -283,4 +283,186 @@ ru:
               required: "Требуется пользователь"
             leitner_card_box:
               required: "Требуется коробка Лейтнера"
+              
+  # Application-wide translations
+  menu:
+    learn: "Учить"
+    new_card: "Новая карточка"
+    boxes: "Коробки"
+    settings: "Настройки"
+    cards: "Карточки"
+    learned_cards: "Выученные карточки"
+    statistics: "Статистика"
+    sign_out: "Выйти"
+    sign_in: "Войти"
+    sign_up: "Зарегистрироваться"
+    about: "О приложении"
+    features: "Функции"
+    how_it_works: "Как это работает"
+    benefits: "Преимущества"
+    
+  buttons:
+    remember: "Помню"
+    dont_remember: "Не помню"
+    edit: "Редактировать"
+    delete: "Удалить"
+    submit: "Отправить"
+    import: "Импортировать"
+    new_card: "Новая карточка"
+    create_leitner_box: "Создать коробку Лейтнера"
+    generate_sentence: "Сгенерировать предложение"
+    show_answer: "Показать ответ"
+    show_animation: "Показать анимацию"
+    close_window: "Закрыть окно"
+    back_to_cards: "Вернуться к списку карточек"
+    back_to_leitner_boxes: "Назад к коробкам Лейтнера"
+    update: "Обновить"
+    register: "Зарегистрироваться"
+    cancel_account: "Отменить мой аккаунт"
+    back: "Назад"
+    
+  forms:
+    labels:
+      word: "Текст"
+      definition: "Ответ"
+      email: "Электронная почта"
+      password: "Пароль"
+      password_confirmation: "Подтверждение пароля"
+      current_password: "Текущий пароль"
+      remember_me: "Запомнить меня"
+      auto_play_word_sound: "Автовоспроизведение звука слова"
+      words_per_day_goal: "Цель слов в день"
+      time_zone: "Часовой пояс"
+    placeholders:
+      word: "Слово или текст, значение которого нужно запомнить."
+      definition: "Значение слова или текста будет скрыто при показе карточки."
+      search_cards: "🔎 Поиск карточек. Начните вводить слово"
+      email: "Введите ваш email"
+      password: "Введите ваш пароль"
+      email_full: "Введите вашу электронную почту"
+      password_full: "Введите ваш пароль"
+      password_confirmation: "Подтвердите ваш пароль"
+      current_password: "Введите текущий пароль"
+      new_password: "Введите новый пароль"
+      confirm_new_password: "Подтвердите новый пароль"
+    hints:
+      leave_blank_password: "(оставьте пустым, если не хотите его менять)"
+      minimum_characters: "символов минимум"
+      current_password_needed: "(нам нужен ваш текущий пароль для подтверждения ваших изменений)"
+      
+  cards:
+    index:
+      title: "Карточки"
+      import_title: "Импорт карточек"
+      import_description: "Импортируйте карточки из файла CSV. Файл должен быть файлом экспорта из Google Translate"
+      file_label: "Файл"
+    new:
+      title: "Новая карточка для запоминания"
+    edit:
+      title: "Редактирование карточки"
+      show_card: "Показать эту карточку"
+      back_to_cards: "Назад к карточкам"
+    learned:
+      title: "Выучиные карточки"
+      count: "Выученных карточек."
+    card_item:
+      repeat_period_label: "Период повторения:"
+      day: "день"
+      days: "дней"
+    learn:
+      generate_sentence: "Сгенерировать предложение"
+      loading: "Загрузка..."
+      video_with_word: "Видео с этим словом"
+      video_with_phrase: "Видео с этой фразой"
+      ai_explanation: "Объяснение этого слова сгенерированное AI"
+      show_answer: "Показать ответ"
+      show_animation: "Показать анимацию"
+      repeat_period: "Период повторения этого слова составляет"
+      day: "день"
+      days: "дней"
+      cards_reviewed_today: "просмотрено сегодня"
+      shown_times: "Это слово было показано"
+      time: "раз"
+      times: "раз"
+      modal_title: "Информация"
+      daily_goal: "Дневная цель:"
+      card: "карточку"
+      correct: "Правельный"
+      answer: "ответ"
+      answers: "ответов"
+      incorrect: "Неправельный"
+      no_cards: "У вас нет карточек. Добавьте их в"
+      add_card_section: "раздел \"Добавить карточку\""
+      all_reviewed: "Вы просмотрели все карточки. Отличная работа 👍"
+      add_new_cards: "Добавьте новые карточки в"
+    form:
+      error_count: "ошибка"
+      errors_count: "ошибок"
+      error_prevented_saving: "запретила сохранение этой карточки:"
+      auto_translate: "Перевести автоматически"
+      
+  leitner_boxes:
+    index:
+      title: "Коробки Лейтнера"
+    show:
+      learned_cards: "Выучиные карточки"
+    edit:
+      title: "Редактирование коробки Лейтнера"
+      show_box: "Показать коробку Лейтнера"
+      back_to_boxes: "Вернуться к списку коробкам Лейтнера"
+    item:
+      repeat_period: "Период повторения:"
+      cards_count: "Количество карточек:"
+      edit: "Редактировать"
+      delete: "Удалить"
+      confirm_delete: "Вы уверены?"
+      
+  statistics:
+    total: "Суммарно"
+    total_words: "Всего слов:"
+    learned_words: "Выученных слов:"
+    learning_duration: "Продолжительность обучения:"
+    statistics_for_days: "Статистика за последние"
+    days: "дней"
+    chart_labels:
+      correct_answers: "Правильные ответы"
+      incorrect_answers: "Неправильные ответы"
+      total_reviewed: "Всего карточек просмотренно"
+    viewed_today: "Просмотренные карточки сегодня:"
+    edit_card: "Редактировать карточку"
+    
+  settings:
+    title: "Настройки"
+    error_explanation: "ошибка"
+    errors_explanation: "ошибок"
+    prohibited_saving: "запретили сохранение этого пользователя:"
+    
+  devise:
+    sessions:
+      title: "Вход"
+    registrations:
+      new_title: "Регистрация"
+      edit_title: "Редактировать"
+      cancel_account_title: "Отменить мой аккаунт"
+      unhappy: "Не устраивает?"
+      pending_confirmation: "В ожидании подтверждения для:"
+    shared:
+      links:
+        sign_in: "Вход"
+        sign_up: "Регистрация"
+        forgot_password: "Забыли пароль?"
+        no_confirmation: "Не получили инструкции по подтверждению?"
+        no_unlock: "Не получили инструкции по разблокировке?"
+        sign_in_with: "Войти с помощью"
+        
+  memory_systems:
+    learn: "Учить"
+    show_boxes: "Показать коробки с карточками"
+    
+  footer:
+    tagline: "Умное изучение с помощью карточек и интервального повторения"
+    learn_more: "Узнать больше"
+    get_started: "Начать"
+    learn_cards: "Учить карточки"
+    all_rights_reserved: "Все права защищены."
 
