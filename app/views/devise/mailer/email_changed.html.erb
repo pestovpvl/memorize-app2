@@ -1,9 +1,7 @@
-<p>Здравствуйте <%= @email %>!</p>
+<p><%= t('devise.mailer.email_changed.greeting', email: @email) %></p>
 
 <% if @resource.try(:unconfirmed_email?) %>
-  <!-- Insert the unconfirmed email text here -->
-  <p>Мы связываемся с вами, чтобы сообщить, что ваш адрес электронной почты изменяется на <%= @resource.unconfirmed_email %>.</p>
+  <p><%= t('devise.mailer.email_changed.message_unconfirmed', unconfirmed_email: @resource.unconfirmed_email) %></p>
 <% else %>
-  <!-- Insert the confirmed email text here -->
-  <p>Мы связываемся с вами, чтобы сообщить, что ваш адрес электронной почты был изменен на <%= @resource.email %>.</p>
+  <p><%= t('devise.mailer.email_changed.message', email: @resource.email) %></p>
 <% end %>
