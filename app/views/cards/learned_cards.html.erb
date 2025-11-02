@@ -1,4 +1,4 @@
-<h3>Выучиные карточки. <%= @cards.size %></h3>
+<h3><%= t('cards.learned.title') %> <%= @cards.size %></h3>
 <div class="d-flex flex-wrap justify-content-between">
   <% @cards.each do |card| %>
     <div class="card mt-3 me-3 col-3">

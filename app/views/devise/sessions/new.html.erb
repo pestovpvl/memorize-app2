@@ -1,25 +1,25 @@
-<h5>Вход</h5>
+<h5><%= t('devise.sessions.title') %></h5>
 
 <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
   <div class="field input-group input-group-outline">
-    <%= f.label :email, "Электронная почта", class: 'form-label' %> <br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control', placeholder: 'Введите ваш email' %>
+    <%= f.label :email, t('forms.labels.email'), class: 'form-label' %> <br />
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control', placeholder: t('forms.placeholders.email') %>
   </div>
   <br />
   <div class="field input-group input-group-outline">
-    <%= f.label :password, "Пароль", class: 'form-label' %> <br />
-    <%= f.password_field :password, autocomplete: "current-password", class: 'form-control', placeholder: 'Введите ваш пароль' %>
+    <%= f.label :password, t('forms.labels.password'), class: 'form-label' %> <br />
+    <%= f.password_field :password, autocomplete: "current-password", class: 'form-control', placeholder: t('forms.placeholders.password') %>
   </div>
   <br />
   <% if devise_mapping.rememberable? %>
     <div class="form-check ps-0">
       <%= f.check_box :remember_me, class: 'form-check-input' %>
-      <%= f.label :remember_me, "Запомнить меня", class: 'custom-control-label' %> 
+      <%= f.label :remember_me, t('forms.labels.remember_me'), class: 'custom-control-label' %> 
     </div>
   <% end %>
   <br />
   <div class="actions">
-    <%= f.submit "Вход", class: 'btn btn-outline-success' %>
+    <%= f.submit t('devise.sessions.title'), class: 'btn btn-outline-success' %>
   </div>
 <% end %>
 

@@ -1,10 +1,10 @@
-<h1>Settings</h1>
+<h1><%= t('settings.title') %></h1>
 
 <%= form_with(model: @setting, url: setting_path) do |form| %>
   
   <% if @setting.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@setting.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <h2><%= pluralize(@setting.errors.count, t('settings.error_explanation'), t('settings.errors_explanation')) %> <%= t('settings.prohibited_saving') %></h2>
       <ul>
       <% @setting.errors.full_messages.each do |message| %>
         <li><%= message %></li>
@@ -14,16 +14,16 @@
   <% end %>
   <div class="form-check form-switch">
     <%= form.check_box :auto_play_word_sound, class: 'form-check-input' %>
-    <%= form.label :auto_play_word_sound, class: 'form-check-label' %>
+    <%= form.label :auto_play_word_sound, t('forms.labels.auto_play_word_sound'), class: 'form-check-label' %>
   </div>
 
   <div class="input-group input-group-outline my-3">
-    <%= form.label :words_per_day_goal, class: 'form-label' %>
+    <%= form.label :words_per_day_goal, t('forms.labels.words_per_day_goal'), class: 'form-label' %>
     <%= form.number_field :words_per_day_goal, class: 'form-control' %>
   </div>
   
   <div class="input-group input-group-static my-3">
-    <%= form.label :time_zone, class: 'd-block w-100' %>
+    <%= form.label :time_zone, t('forms.labels.time_zone'), class: 'd-block w-100' %>
     <%= form.select :time_zone, options_for_select(@time_zones, @setting.time_zone), class: 'form-control d-block' %>
   </div>
 
