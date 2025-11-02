@@ -20,6 +20,7 @@ class ApplicationController < ActionController::Base
     end
     
     # Update user's locale preference if they're signed in and locale is explicitly set
+    # Using update_column to avoid triggering validations/callbacks and requiring password
     if user_signed_in? && params[:locale].present? && current_user.locale != params[:locale]
       current_user.update_column(:locale, params[:locale])
     end
