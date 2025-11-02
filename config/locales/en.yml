@@ -371,9 +371,17 @@ en:
       file_label: "File"
     new:
       title: "New Memorization Card"
+    edit:
+      title: "Editing Card"
+      show_card: "Show this card"
+      back_to_cards: "Back to cards"
     learned:
       title: "Learned Cards"
       count: "Learned cards."
+    card_item:
+      repeat_period_label: "Repeat Period:"
+      day: "day"
+      days: "days"
     learn:
       generate_sentence: "Generate Sentence"
       loading: "Loading..."
@@ -411,6 +419,10 @@ en:
       title: "Leitner Boxes"
     show:
       learned_cards: "Learned Cards"
+    edit:
+      title: "Editing leitner card box"
+      show_box: "Show Leitner Box"
+      back_to_boxes: "Back to Leitner Box list"
     item:
       repeat_period: "Repeat Period:"
       cards_count: "Number of cards:"

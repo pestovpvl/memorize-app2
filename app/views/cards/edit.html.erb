@@ -1,14 +1,14 @@
-<h4>Редактирование карточки</h4>
+<h4><%= t('cards.edit.title') %></h4>
 
 <%= render "form", card: @card %>
 
 <br>
 
 <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3 mb-3">
-  <%= "Период повторения этого слова составляет #{ @card.leitner_card_box.repeat_period} #{pluralize_russian(@card.leitner_card_box.repeat_period, 'день', 'дня', 'дней')}." %>
+  <%= "#{t('cards.learn.repeat_period')} #{ @card.leitner_card_box.repeat_period} #{pluralize_russian(@card.leitner_card_box.repeat_period, t('cards.learn.day'), t('cards.learn.day'), t('cards.learn.days'))}." %>
 </div>
 
 <div>
-  <%= link_to "Показать эту карточку", @card %> |
-  <%= link_to "Назад к карточкам", cards_path %>
+  <%= link_to t('cards.edit.show_card'), @card %> |
+  <%= link_to t('cards.edit.back_to_cards'), cards_path %>
 </div>

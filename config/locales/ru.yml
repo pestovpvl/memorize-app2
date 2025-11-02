@@ -358,9 +358,17 @@ ru:
       file_label: "Файл"
     new:
       title: "Новая карточка для запоминания"
+    edit:
+      title: "Редактирование карточки"
+      show_card: "Показать эту карточку"
+      back_to_cards: "Назад к карточкам"
     learned:
       title: "Выучиные карточки"
       count: "Выученных карточек."
+    card_item:
+      repeat_period_label: "Период повторения:"
+      day: "день"
+      days: "дней"
     learn:
       generate_sentence: "Сгенерировать предложение"
       loading: "Загрузка..."
@@ -398,6 +406,10 @@ ru:
       title: "Коробки Лейтнера"
     show:
       learned_cards: "Выучиные карточки"
+    edit:
+      title: "Редактирование коробки Лейтнера"
+      show_box: "Показать коробку Лейтнера"
+      back_to_boxes: "Вернуться к списку коробкам Лейтнера"
     item:
       repeat_period: "Период повторения:"
       cards_count: "Количество карточек:"

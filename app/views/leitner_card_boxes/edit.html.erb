@@ -1,10 +1,10 @@
-<h1>Editing leitner card box</h1>
+<h1><%= t('leitner_boxes.edit.title') %></h1>
 
 <%= render "form", leitner_card_box: @leitner_card_box %>
 
 <br>
 
 <div>
-  <%= link_to "Показать коробку Лейтнера", @leitner_card_box %> |
-  <%= link_to "Вернуться к списку коробкам Лейтнера", leitner_card_boxes_path %>
+  <%= link_to t('leitner_boxes.edit.show_box'), @leitner_card_box %> |
+  <%= link_to t('leitner_boxes.edit.back_to_boxes'), leitner_card_boxes_path %>
 </div>
