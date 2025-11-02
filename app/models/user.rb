@@ -9,6 +9,7 @@ class User < ApplicationRecord
   has_many :card_views
   has_many :viewed_cards, through: :card_views, source: :card
 
+  before_validation :set_default_locale, on: :create
   after_create :create_leitner_card_boxes,
                :assign_setting
 
@@ -34,6 +35,10 @@ class User < ApplicationRecord
   end
 
   private
+
+  def set_default_locale
+    self.locale ||= I18n.default_locale.to_s
+  end
 
   def create_leitner_card_boxes
     LeitnerCardBox::DEFAULT_REPEAT_PERIODS.each do |repeat_period|

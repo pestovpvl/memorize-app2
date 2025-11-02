@@ -13,7 +13,16 @@ class ApplicationController < ActionController::Base
   end
 
   def set_locale
-    I18n.locale = params[:locale] || extract_locale_from_accept_language_header || I18n.default_locale
+    if user_signed_in? && current_user.locale.present?
+      I18n.locale = current_user.locale
+    else
+      I18n.locale = params[:locale] || extract_locale_from_accept_language_header || I18n.default_locale
+    end
+    
+    # Update user's locale preference if they're signed in and locale is explicitly set
+    if user_signed_in? && params[:locale].present? && current_user.locale != params[:locale]
+      current_user.update_column(:locale, params[:locale])
+    end
   end
 
   def extract_locale_from_accept_language_header
