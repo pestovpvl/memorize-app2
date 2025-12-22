@@ -18,6 +18,11 @@ class CardsController < ApplicationController
 
   def show
     @card = Card.find(params[:id])
+    @settings = current_user.setting
+    @today_statistics = CardStatisticsService.new(current_user).todays_statistics(
+      @settings&.time_zone || Rails.application.config.time_zone,
+      daily_goal: @settings&.words_per_day_goal
+    )
   end
 
   def new; @card = Card.new; end
@@ -64,7 +69,10 @@ class CardsController < ApplicationController
 
     @current_memory_box_period = @card.leitner_card_box.repeat_period
     @settings = current_user.setting
-    @today_statistics = CardStatisticsService.new(current_user).todays_statistics(@settings.time_zone || Rails.application.config.time_zone)
+    @today_statistics = CardStatisticsService.new(current_user).todays_statistics(
+      @settings&.time_zone || Rails.application.config.time_zone,
+      daily_goal: @settings&.words_per_day_goal
+    )
     @card.increment_show_count
 
     CardView.create!(
