@@ -25,6 +25,18 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert @response.body.include?(@user2_card.id.to_s)
   end
 
+  test 'should return cards as json for current user' do
+    get cards_url(format: :json)
+
+    assert_response :success
+    body = JSON.parse(@response.body)
+    first_card = body.find { |c| c["id"] == @card.id }
+
+    assert_equal @card.word, first_card["word"]
+    assert_equal @card.definition, first_card["definition"]
+    assert_match %r{/cards/#{@card.id}}, first_card["url"]
+  end
+
   test 'should get new' do
     get new_card_url
     assert_response :success
