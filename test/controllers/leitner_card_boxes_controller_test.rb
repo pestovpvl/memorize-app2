@@ -87,7 +87,7 @@ class LeitnerCardBoxesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'should have unique repeat_period per user' do
-    duplicate_box = LeitnerCardBox.new(user: @user, repeat_period: @leitner_card_box.repeat_period)
+    duplicate_box = LeitnerCardBox.new(user: @user, repeat_period: @user.leitner_card_boxes.first.repeat_period)
 
     assert_not duplicate_box.valid?
     assert_includes duplicate_box.errors[:repeat_period], 'has already been taken'
