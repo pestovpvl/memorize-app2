@@ -5,7 +5,6 @@ module CardsHelper
 
     percent = (total_reviews.to_f / goal) * 100
     percent = 100 if percent > 100
-    percent = 0 if percent.negative?
     percent.round(2)
   end
 end
