@@ -14,4 +14,8 @@ class CardsHelperTest < ActionView::TestCase
     assert_equal 50, daily_progress_percent(5, 10)
     assert_equal 33.33, daily_progress_percent(1, 3)
   end
+
+  test 'daily_progress_percent returns 0 when no reviews' do
+    assert_equal 0, daily_progress_percent(0, 10)
+  end
 end
