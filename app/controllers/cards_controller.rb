@@ -8,6 +8,12 @@ class CardsController < ApplicationController
 
   def index
     @cards = current_user.cards.where.not(learned: true)
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: @cards.map { |card| card.as_json(only: %i[id word definition]).merge(url: card_url(card, format: :json)) }
+      end
+    end
   end
 
   def show
@@ -19,10 +25,10 @@ class CardsController < ApplicationController
 
   def create
     @card = current_user.cards.build(card_params)
-    @card.leitner_card_box = LeitnerCardBox.find_or_initialize_by(user: current_user, repeat_period: 1)
+    @card.leitner_card_box = current_user.leitner_card_boxes.find_or_create_by!(repeat_period: 1)
 
     if @card.save
-      redirect_to @card, notice: "#{@card.word}. Карточка была успешно создана"
+      redirect_to new_card_path, notice: "#{@card.word}. Карточка была успешно создана"
     else
       render :new, status: :unprocessable_entity
     end
