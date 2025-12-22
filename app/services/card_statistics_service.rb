@@ -5,7 +5,7 @@ class CardStatisticsService
 
   def todays_statistics(time_zone, daily_goal: 0)
     statistics_for_range(
-      Time.now.beginning_of_day,
+      Time.now.in_time_zone(time_zone).beginning_of_day,
       Time.now.in_time_zone(time_zone),
       daily_goal: daily_goal
     )
