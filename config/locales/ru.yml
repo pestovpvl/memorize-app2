@@ -320,6 +320,7 @@ ru:
     register: "Зарегистрироваться"
     cancel_account: "Отменить мой аккаунт"
     back: "Назад"
+    show: "Показать"
     
   forms:
     labels:
@@ -465,4 +466,3 @@ ru:
     get_started: "Начать"
     learn_cards: "Учить карточки"
     all_rights_reserved: "Все права защищены."
-
