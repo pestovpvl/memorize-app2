@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   root 'cards#learn'
+  get "/up", to: "health#show"
 
   resources :leitner_card_boxes
   resources :cards do
