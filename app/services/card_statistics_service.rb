@@ -3,11 +3,15 @@ class CardStatisticsService
     @user = user
   end
 
-  def todays_statistics(time_zone)
-    statistics_for_range(Time.now.beginning_of_day, Time.now.in_time_zone(time_zone))
+  def todays_statistics(time_zone, daily_goal: 0)
+    statistics_for_range(
+      Time.now.beginning_of_day,
+      Time.now.in_time_zone(time_zone),
+      daily_goal: daily_goal
+    )
   end
 
-  def statistics_for_range(start_date, end_date)
+  def statistics_for_range(start_date, end_date, daily_goal: 0)
     start_date = start_date.beginning_of_day
     end_date = end_date.end_of_day
     total_reviews_within_range = @user.card_views.where(created_at: start_date..end_date)
@@ -19,11 +23,11 @@ class CardStatisticsService
       right_answers: right_answers,
       wrong_answers: wrong_answers,
       total_reviews: total_reviews,
-      daily_goal: 0
+      daily_goal: daily_goal.to_i
     }
   end
 
-  def statistics_for_range_daily(start_date, end_date)
+  def statistics_for_range_daily(start_date, end_date, daily_goal: 0)
     card_views = @user.card_views.where(created_at: start_date.beginning_of_day..end_date.end_of_day)
   
     (start_date.to_date..end_date.to_date).map do |date|
@@ -39,7 +43,7 @@ class CardStatisticsService
         right_answers: right_answers,
         wrong_answers: wrong_answers,
         total_reviews: total_reviews,
-        daily_goal: 0
+        daily_goal: daily_goal.to_i
       }]
     end.to_h
   end  

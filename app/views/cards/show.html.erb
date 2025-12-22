@@ -2,11 +2,14 @@
   <div class="card w-100">
     <div class="card-body border-0 p-0">
       <div class='wrap__progress border-0 my-2'>
-        <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
         <% if @today_statistics %>
-          <div class="progress-bar" style="width: <%= @today_statistics[:total_reviews].to_f / @today_statistics[:daily_goal] * 100 %>%"></div>
+          <% progress_percent = daily_progress_percent(@today_statistics[:total_reviews], @today_statistics[:daily_goal]) %>
+          <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="<%= progress_percent %>" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: <%= progress_percent %>%"></div>
+          </div>
+        <% else %>
+          <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
         <% end %>
-        </div>
       </div>
     </div>
     <div class="card-body">
