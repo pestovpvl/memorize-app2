@@ -333,6 +333,7 @@ en:
     register: "Register"
     cancel_account: "Cancel my account"
     back: "Back"
+    show: "Show"
     
   forms:
     labels:
