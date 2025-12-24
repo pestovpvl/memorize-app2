@@ -75,11 +75,6 @@ class CardsController < ApplicationController
     )
     @card.increment_show_count
 
-    CardView.create!(
-      user: current_user,
-      card: @card,
-      viewed_at: Time.zone.now
-    )
   rescue => e
     Rails.logger.error "Ошибка при изучении карточек: #{e.message}"
     redirect_to cards_path, alert: "Ошибка: #{e.message}"
@@ -151,7 +146,7 @@ class CardsController < ApplicationController
   def process_review(success:)
     card = current_user.cards.find(params[:id])
     success ? card.remember : card.forget
-    card.card_views.create(success: success)
+    card.card_views.create(user: current_user, success: success, viewed_at: Time.zone.now)
     redirect_to learn_cards_path
   end
 end
