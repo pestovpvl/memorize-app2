@@ -8,6 +8,7 @@ class UserMailerTest < ActionMailer::TestCase
     @user_en.update!(locale: 'en')
     @user_ru.update!(locale: 'ru')
     @token = 'test_token'
+    Devise.add_mapping(:user, {}) unless Devise.mappings[:user]
   end
 
   test "reset password email respects user locale for English" do

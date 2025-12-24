@@ -56,6 +56,12 @@ class CardsController < ApplicationController
     current_date = Time.current
     return if current_user.cards.empty?
 
+    @settings = current_user.setting
+    @today_statistics = CardStatisticsService.new(current_user).todays_statistics(
+      @settings&.time_zone || Rails.application.config.time_zone,
+      daily_goal: @settings&.words_per_day_goal
+    )
+
     @cards = current_user.cards
       .where.not(learned: true)
       .joins(:leitner_card_box)
@@ -63,23 +69,26 @@ class CardsController < ApplicationController
         'cards.last_reviewed_at IS NULL OR (? - cards.last_reviewed_at) >= (leitner_card_boxes.repeat_period * interval \'1 day\')',
         current_date
       )
+
+    if @cards.empty?
+      @all_reviewed = true
+      @cards = current_user.cards.where.not(learned: true)
+    end
+
+    goal = @today_statistics[:daily_goal].to_i
+    total = @today_statistics[:total_reviews].to_i
+    today = Time.zone.today.to_s
+    if goal.positive? && total >= goal && session[:confetti_shown_on] != today
+      @show_confetti = true
+      session[:confetti_shown_on] = today
+    end
   
     @card = @cards.sample
     return unless @card
 
     @current_memory_box_period = @card.leitner_card_box.repeat_period
-    @settings = current_user.setting
-    @today_statistics = CardStatisticsService.new(current_user).todays_statistics(
-      @settings&.time_zone || Rails.application.config.time_zone,
-      daily_goal: @settings&.words_per_day_goal
-    )
     @card.increment_show_count
 
-    CardView.create!(
-      user: current_user,
-      card: @card,
-      viewed_at: Time.zone.now
-    )
   rescue => e
     Rails.logger.error "Ошибка при изучении карточек: #{e.message}"
     redirect_to cards_path, alert: "Ошибка: #{e.message}"
@@ -151,7 +160,7 @@ class CardsController < ApplicationController
   def process_review(success:)
     card = current_user.cards.find(params[:id])
     success ? card.remember : card.forget
-    card.card_views.create(success: success)
+    card.card_views.create(user: current_user, success: success, viewed_at: Time.zone.now)
     redirect_to learn_cards_path
   end
 end
