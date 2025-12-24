@@ -1,4 +1,5 @@
 <% if @card %>
+  <%= render "confetti" if @show_confetti %>
   <div class="card w-100">
     <div class="card-body border-0 p-0">
       <div class='wrap__progress border-0 my-2'>
@@ -150,6 +151,6 @@
 <% elsif current_user.cards.count == 0 %>
   <h1><%= t('cards.learn.no_cards') %> <a href="<%= new_card_path %>"><%= t('cards.learn.add_card_section') %></a></h1>
 <% elsif current_user.cards.count > 0 && @card.nil? %>
-  <h1><%= t('cards.learn.all_reviewed') %></h1>
+  <%= render "confetti" if @show_confetti %>
   <h2><%= t('cards.learn.add_new_cards') %> <a href="<%= new_card_path %>"><%= t('cards.learn.add_card_section') %></a></h2>
 <% end %>

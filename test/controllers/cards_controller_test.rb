@@ -83,6 +83,63 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'learn shows confetti when daily goal is reached' do
+    @user.setting.update!(words_per_day_goal: 1)
+    CardView.create!(user: @user, card: @card, success: true, viewed_at: Time.zone.now, created_at: Time.zone.now)
+
+    get learn_cards_url
+
+    assert_response :success
+    assert_includes @response.body, 'class="confetti"'
+  end
+
+  test 'learn shows confetti only once per day' do
+    @user.setting.update!(words_per_day_goal: 1)
+    CardView.create!(user: @user, card: @card, success: true, viewed_at: Time.zone.now, created_at: Time.zone.now)
+
+    get learn_cards_url
+    assert_response :success
+    assert_includes @response.body, 'class="confetti"'
+
+    get learn_cards_url
+    assert_response :success
+    assert_not_includes @response.body, 'class="confetti"'
+  end
+
+  test 'learn should not create card view' do
+    assert_no_difference('CardView.count') do
+      get learn_cards_url
+    end
+
+    assert_response :success
+  end
+
+  test 'remember should create card view' do
+    assert_difference('CardView.count', 1) do
+      post remember_card_url(@card)
+    end
+
+    assert_redirected_to learn_cards_path
+    view = CardView.order(created_at: :desc).first
+    assert_equal @user, view.user
+    assert_equal @card, view.card
+    assert_equal true, view.success
+    assert_not_nil view.viewed_at
+  end
+
+  test 'forget should create card view' do
+    assert_difference('CardView.count', 1) do
+      post forget_card_url(@card)
+    end
+
+    assert_redirected_to learn_cards_path
+    view = CardView.order(created_at: :desc).first
+    assert_equal @user, view.user
+    assert_equal @card, view.card
+    assert_equal false, view.success
+    assert_not_nil view.viewed_at
+  end
+
   test 'should return card that was reviewed exactly one day ago' do
     @card.update(last_reviewed_at: (1.day.ago - 10.seconds))
 
@@ -94,11 +151,19 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
 
   test 'should not return card that was just reviewed' do
     @card.update(last_reviewed_at: Time.current)
+    due_card = Card.create!(
+      word: 'due_word',
+      definition: 'due_definition',
+      user: @user,
+      leitner_card_box: @leitner_box,
+      last_reviewed_at: nil
+    )
 
     get learn_cards_url
     assert_response :success
 
     assert_not_includes @response.body, @card.id.to_s
+    assert_includes @response.body, due_card.id.to_s
   end
 
   test 'should return card that was never reviewed' do
