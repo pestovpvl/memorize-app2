@@ -83,6 +83,29 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'learn shows confetti when daily goal is reached' do
+    @user.setting.update!(words_per_day_goal: 1)
+    CardView.create!(user: @user, card: @card, success: true, viewed_at: Time.zone.now, created_at: Time.zone.now)
+
+    get learn_cards_url
+
+    assert_response :success
+    assert_includes @response.body, 'class="confetti"'
+  end
+
+  test 'learn shows confetti only once per day' do
+    @user.setting.update!(words_per_day_goal: 1)
+    CardView.create!(user: @user, card: @card, success: true, viewed_at: Time.zone.now, created_at: Time.zone.now)
+
+    get learn_cards_url
+    assert_response :success
+    assert_includes @response.body, 'class="confetti"'
+
+    get learn_cards_url
+    assert_response :success
+    assert_not_includes @response.body, 'class="confetti"'
+  end
+
   test 'learn should not create card view' do
     assert_no_difference('CardView.count') do
       get learn_cards_url
