@@ -128,11 +128,19 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
 
   test 'should not return card that was just reviewed' do
     @card.update(last_reviewed_at: Time.current)
+    due_card = Card.create!(
+      word: 'due_word',
+      definition: 'due_definition',
+      user: @user,
+      leitner_card_box: @leitner_box,
+      last_reviewed_at: nil
+    )
 
     get learn_cards_url
     assert_response :success
 
     assert_not_includes @response.body, @card.id.to_s
+    assert_includes @response.body, due_card.id.to_s
   end
 
   test 'should return card that was never reviewed' do
