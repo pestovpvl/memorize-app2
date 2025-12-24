@@ -78,7 +78,7 @@ class CardsController < ApplicationController
     goal = @today_statistics[:daily_goal].to_i
     total = @today_statistics[:total_reviews].to_i
     today = Time.zone.today.to_s
-    if @all_reviewed && goal.positive? && total >= goal && session[:confetti_shown_on] != today
+    if goal.positive? && total >= goal && session[:confetti_shown_on] != today
       @show_confetti = true
       session[:confetti_shown_on] = today
     end
