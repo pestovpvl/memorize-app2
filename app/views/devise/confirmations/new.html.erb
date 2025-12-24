@@ -3,13 +3,13 @@
 <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label "Электронная почта" %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Ваша электронная почта", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %>
+  <div class="mb-3">
+    <%= f.label "Электронная почта" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Ваша электронная почта", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), class: "form-control" %>
   </div>
 
   <div class="actions">
-    <%= f.submit "Повторно отправить инструкции по подтверждению" %>
+    <%= f.submit "Повторно отправить инструкции по подтверждению", class: "btn btn-primary" %>
   </div>
 <% end %>
 

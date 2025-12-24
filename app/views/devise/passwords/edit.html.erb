@@ -4,21 +4,21 @@
   <%= render "devise/shared/error_messages", resource: resource %>
   <%= f.hidden_field :reset_password_token %>
 
-  <div class="field">
-    <%= f.label :password, "Новый пароль" %><br />
+  <div class="mb-3">
+    <%= f.label :password, "Новый пароль" %>
     <% if @minimum_password_length %>
-      <em>(<%= @minimum_password_length %> символов минимум)</em><br />
+      <div class="form-text">(<%= @minimum_password_length %> символов минимум)</div>
     <% end %>
-    <%= f.password_field :password, autofocus: true, autocomplete: "new-password", placeholder: "Введите новый пароль" %>
+    <%= f.password_field :password, autofocus: true, autocomplete: "new-password", placeholder: "Введите новый пароль", class: "form-control" %>
   </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation, "Подтвердите новый пароль" %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Подтвердите новый пароль" %>
+  <div class="mb-3">
+    <%= f.label :password_confirmation, "Подтвердите новый пароль" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Подтвердите новый пароль", class: "form-control" %>
   </div>
 
   <div class="actions">
-    <%= f.submit "Изменить пароль" %>
+    <%= f.submit "Изменить пароль", class: "btn btn-primary" %>
   </div>
 <% end %>
 
