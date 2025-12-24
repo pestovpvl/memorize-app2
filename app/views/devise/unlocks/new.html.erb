@@ -3,13 +3,13 @@
 <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email, "Электронная почта" %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Введите вашу электронную почту" %>
+  <div class="mb-3">
+    <%= f.label :email, "Электронная почта" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Введите вашу электронную почту", class: "form-control" %>
   </div>
 
   <div class="actions">
-    <%= f.submit "Отправить инструкции по снятию блокировки" %>
+    <%= f.submit "Отправить инструкции по снятию блокировки", class: "btn btn-primary" %>
   </div>
 <% end %>
 
