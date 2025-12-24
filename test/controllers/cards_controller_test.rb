@@ -83,6 +83,40 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'learn should not create card view' do
+    assert_no_difference('CardView.count') do
+      get learn_cards_url
+    end
+
+    assert_response :success
+  end
+
+  test 'remember should create card view' do
+    assert_difference('CardView.count', 1) do
+      post remember_card_url(@card)
+    end
+
+    assert_redirected_to learn_cards_path
+    view = CardView.order(created_at: :desc).first
+    assert_equal @user, view.user
+    assert_equal @card, view.card
+    assert_equal true, view.success
+    assert_not_nil view.viewed_at
+  end
+
+  test 'forget should create card view' do
+    assert_difference('CardView.count', 1) do
+      post forget_card_url(@card)
+    end
+
+    assert_redirected_to learn_cards_path
+    view = CardView.order(created_at: :desc).first
+    assert_equal @user, view.user
+    assert_equal @card, view.card
+    assert_equal false, view.success
+    assert_not_nil view.viewed_at
+  end
+
   test 'should return card that was reviewed exactly one day ago' do
     @card.update(last_reviewed_at: (1.day.ago - 10.seconds))
 
