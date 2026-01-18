@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
-  root 'cards#learn'
+  authenticated :user do
+    root 'cards#learn', as: :authenticated_root
+  end
+
+  unauthenticated do
+    root 'pages#about', as: :unauthenticated_root
+  end
   get "/up", to: "health#show"
 
   resources :leitner_card_boxes

@@ -1,6 +1,7 @@
 # See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
 
 User-agent: *
+Allow: /
 Allow: /about
 Allow: /features
 Allow: /how-it-works
@@ -10,4 +11,3 @@ Disallow: /leitner_card_boxes
 Disallow: /settings
 Disallow: /statistics
 Disallow: /users
-
