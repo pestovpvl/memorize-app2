@@ -3,8 +3,8 @@
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field input-group input-group-outline">
-    <%= f.label :email, t('forms.labels.email'), class: 'form-label' %><br />
+  <div class="mb-3 input-group input-group-outline">
+    <%= f.label :email, t('forms.labels.email'), class: 'form-label' %>
     <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control', placeholder: t('forms.placeholders.email_full') %>
   </div>
 
@@ -12,27 +12,26 @@
     <div><%= t('devise.registrations.pending_confirmation') %> <%= resource.unconfirmed_email %></div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :password, t('forms.labels.password') %> <i><%= t('forms.hints.leave_blank_password') %></i><br />
-    <%= f.password_field :password, autocomplete: "new-password", placeholder: t('forms.placeholders.new_password') %>
+  <div class="mb-3">
+    <%= f.label :password, t('forms.labels.password') %> <i><%= t('forms.hints.leave_blank_password') %></i>
+    <%= f.password_field :password, autocomplete: "new-password", placeholder: t('forms.placeholders.new_password'), class: "form-control" %>
     <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> <%= t('forms.hints.minimum_characters') %></em>
+      <div class="form-text"><%= @minimum_password_length %> <%= t('forms.hints.minimum_characters') %></div>
     <% end %>
   </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation, t('forms.labels.password_confirmation') %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: t('forms.placeholders.confirm_new_password') %>
+  <div class="mb-3">
+    <%= f.label :password_confirmation, t('forms.labels.password_confirmation') %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: t('forms.placeholders.confirm_new_password'), class: "form-control" %>
   </div>
 
-  <div class="field">
-    <%= f.label :current_password, t('forms.labels.current_password') %> <i><%= t('forms.hints.current_password_needed') %></i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password", placeholder: t('forms.placeholders.current_password') %>
+  <div class="mb-3">
+    <%= f.label :current_password, t('forms.labels.current_password') %> <i><%= t('forms.hints.current_password_needed') %></i>
+    <%= f.password_field :current_password, autocomplete: "current-password", placeholder: t('forms.placeholders.current_password'), class: "form-control" %>
   </div>
 
   <div class="actions">
-    <%= f.submit t('buttons.update') %>
+    <%= f.submit t('buttons.update'), class: "btn btn-primary" %>
   </div>
 <% end %>
 
