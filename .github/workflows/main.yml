@@ -32,8 +32,8 @@ jobs:
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '2.7' # or the version you want
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+        ruby-version: .ruby-version
+        bundler-cache: true
 
     - name: Install dependencies
       run: yarn install --frozen-lockfile

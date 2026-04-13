@@ -9,6 +9,10 @@ https://docs.google.com/document/d/1JbtIBHTA4BiqVifgnBdnM0kW3azyEPiaBAFG9AvVZ9s/
 
 ## Docker Commands
 
+Requirements:
+
+- Docker with Docker Compose v2.20 or newer
+
 Copy the example environment file when you want local overrides:
 
 ```bash
