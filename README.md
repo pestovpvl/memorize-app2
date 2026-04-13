@@ -18,8 +18,10 @@ make dev
 Start the production environment:
 
 ```bash
-make prod
+DATABASE_NAME=memorize_production make prod
 ```
+
+Production requires `DATABASE_NAME` to be set explicitly.
 
 Run the test suite:
 
