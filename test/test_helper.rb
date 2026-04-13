@@ -9,5 +9,9 @@ class ActiveSupport::TestCase
   # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
   fixtures :all
 
+  setup do
+    I18n.locale = I18n.default_locale
+  end
+
   include Devise::Test::IntegrationHelpers
 end
