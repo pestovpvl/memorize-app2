@@ -13,10 +13,11 @@ prod-db-prepare:
 	RAILS_ENV=production DATABASE_USERNAME=$${DATABASE_USERNAME:?DATABASE_USERNAME must be set for prod} DATABASE_PASSWORD=$${DATABASE_PASSWORD:?DATABASE_PASSWORD must be set for prod} DATABASE_NAME=$${DATABASE_NAME:?DATABASE_NAME must be set for prod} SECRET_KEY_BASE=$${SECRET_KEY_BASE:?SECRET_KEY_BASE must be set for prod} $(COMPOSE) run --rm web bin/rails db:prepare
 
 test:
+	RAILS_ENV=test $(DEV_ENV) $(COMPOSE) up -d --wait db
 	RAILS_ENV=test $(DEV_ENV) $(COMPOSE) run --rm web bash -c "bin/rails db:prepare && bin/rails test"
 
 down:
-	$(COMPOSE) down
+	$(DEV_ENV) $(COMPOSE) down
 
 logs:
-	$(COMPOSE) logs -f web
+	$(DEV_ENV) $(COMPOSE) logs -f web
