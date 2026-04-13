@@ -9,13 +9,13 @@ https://docs.google.com/document/d/1JbtIBHTA4BiqVifgnBdnM0kW3azyEPiaBAFG9AvVZ9s/
 
 ## Docker Commands
 
-Copy the example environment file for local overrides:
+Copy the example environment file when you want local overrides:
 
 ```bash
 cp .env.example .env
 ```
 
-Local Docker defaults use `DATABASE_USERNAME=postgres` and `DATABASE_PASSWORD=password`, so `.env` is optional for development and test runs.
+The `make dev` and `make test` commands provide local defaults for `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `SECRET_KEY_BASE`, so `.env` is optional for development and test runs.
 
 Start the development environment:
 
@@ -23,13 +23,19 @@ Start the development environment:
 make dev
 ```
 
+Prepare the production database:
+
+```bash
+DATABASE_USERNAME=postgres DATABASE_PASSWORD=... DATABASE_NAME=memorize_production SECRET_KEY_BASE=... make prod-db-prepare
+```
+
 Start the production environment:
 
 ```bash
-DATABASE_NAME=memorize_production SECRET_KEY_BASE=... make prod
+DATABASE_USERNAME=postgres DATABASE_PASSWORD=... DATABASE_NAME=memorize_production SECRET_KEY_BASE=... make prod
 ```
 
-Production requires `DATABASE_NAME` and `SECRET_KEY_BASE` to be set explicitly.
+Production requires `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `DATABASE_NAME`, and `SECRET_KEY_BASE` to be set explicitly.
 
 Run the test suite:
 
