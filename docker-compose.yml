@@ -1,4 +1,3 @@
-version: '3.9'
 services:
   db:
     image: postgres:latest
@@ -7,12 +6,17 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   web:
     build:
       context: .
       dockerfile: Docker
-    command: bash -c "bin/rails db:migrate RAILS_ENV=${RAILS_ENV} && bin/rails s -b 0.0.0.0 -p 3004"
+    command: bash -c "bin/rails db:prepare && bin/rails server -b 0.0.0.0 -p 3004"
     restart: unless-stopped
     volumes:
       - .:/app
@@ -21,9 +25,12 @@ services:
     env_file:
       - .env
     environment:
+      - RAILS_ENV=${RAILS_ENV:-development}
+      - DATABASE_NAME=${DATABASE_NAME:-your_app_production}
       - SECRET_KEY_BASE=${SECRET_KEY_BASE}
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:3004/up >/dev/null || exit 1"]
       interval: 30s
