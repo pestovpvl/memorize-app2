@@ -30,16 +30,24 @@ make dev
 Prepare the production database:
 
 ```bash
-DATABASE_USERNAME=postgres DATABASE_PASSWORD=... DATABASE_NAME=memorize_production SECRET_KEY_BASE=... make prod-db-prepare
+DATABASE_USERNAME=postgres DATABASE_PASSWORD=... DATABASE_NAME=memorize_production SECRET_KEY_BASE=... SMTP_USERNAME=... SMTP_PASSWORD=... make prod-db-prepare
 ```
 
 Start the production environment:
 
 ```bash
-DATABASE_USERNAME=postgres DATABASE_PASSWORD=... DATABASE_NAME=memorize_production SECRET_KEY_BASE=... make prod
+DATABASE_USERNAME=postgres DATABASE_PASSWORD=... DATABASE_NAME=memorize_production SECRET_KEY_BASE=... SMTP_USERNAME=... SMTP_PASSWORD=... make prod
 ```
 
-Production requires `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `DATABASE_NAME`, and `SECRET_KEY_BASE` to be set explicitly.
+Production requires `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `DATABASE_NAME`, `SECRET_KEY_BASE`, `SMTP_USERNAME`, and `SMTP_PASSWORD` to be set explicitly.
+
+Postgres stores initialized credentials and data in the named Docker volume. When switching between dev/test and production settings, use a separate `COMPOSE_PROJECT_NAME` or reset the local volume first.
+
+If Postgres fails to start after changing major versions or switching contexts, recreate the local Docker volume:
+
+```bash
+make reset-volumes
+```
 
 Run the test suite:
 
