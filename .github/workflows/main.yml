@@ -12,7 +12,7 @@ jobs:
 
     services:
       db:
-        image: postgres:11
+        image: postgres:16
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: password
@@ -32,11 +32,8 @@ jobs:
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '2.7' # or the version you want
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-
-    - name: Install dependencies
-      run: yarn install --frozen-lockfile
+        ruby-version: .ruby-version
+        bundler-cache: true
 
     - name: Set up database
       env:
