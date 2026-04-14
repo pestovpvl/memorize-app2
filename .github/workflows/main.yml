@@ -35,9 +35,6 @@ jobs:
         ruby-version: .ruby-version
         bundler-cache: true
 
-    - name: Install dependencies
-      run: yarn install --frozen-lockfile
-
     - name: Set up database
       env:
         RAILS_ENV: test
