@@ -11,10 +11,11 @@
   <div class="alert alert-<%= css_class %> alert-dismissible fade show">
     
     <% if message.is_a?(Hash) %>
-      <span><%= message["text"] %></span>
+      <% message = message.with_indifferent_access %>
+      <span><%= message[:text] %></span>
 
-      <% if message["link"] %>
-        <%= link_to message["link_text"], message["link"], class: "btn my-auto btn-sm btn-outline-dark bg-white" %>
+      <% if message[:link] && message[:link_text] %>
+        <%= link_to message[:link_text], message[:link], class: "btn my-auto btn-sm btn-outline-dark bg-white" %>
       <% end %>
     <% else %>
       <span><%= message %></span>
