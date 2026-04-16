@@ -22,8 +22,8 @@
       <button type="button"
           data-controller="word_voice"
           data-action="click->word_voice#speak"
-          data-word-voice-auto-play-value="<%= current_user.setting.auto_play_word_sound %>"
-          data-word-voice-word-value="<%= card.word %>"
+          data-word_voice-auto-play-value="<%= current_user.setting.auto_play_word_sound %>"
+          data-word_voice-word-value="<%= card.word %>"
           class="btn p-0 border-0 bg-transparent cursor-pointer"
           style="height: 32px; width: 32px;"
           aria-label="<%= t('buttons.play_pronunciation') %>">
