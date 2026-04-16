@@ -1,5 +1,5 @@
 <div class="fixed-bottom bg-white border-top">
   <div class="d-flex justify-content-between p-3">
-    <%= yield %>
+    <%= yield if block_given? %>
   </div>
 </div>

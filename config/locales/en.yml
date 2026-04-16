@@ -334,6 +334,8 @@ en:
     cancel_account: "Cancel my account"
     back: "Back"
     show: "Show"
+    show_card_information: "Show card information"
+    play_pronunciation: "Play pronunciation"
     
   forms:
     labels:
