@@ -12,3 +12,6 @@
   <%= link_to t('cards.edit.show_card'), @card %> |
   <%= link_to t('cards.edit.back_to_cards'), cards_path %>
 </div>
+<%= render "fixed-bottom" do %>
+  <%= render "cards/card_navs" %>
+<% end %>
