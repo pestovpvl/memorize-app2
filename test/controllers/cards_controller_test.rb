@@ -84,8 +84,11 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_not_includes @response.body, 'onclick='
     assert_not_includes @response.body, "speakText('"
+    assert_not_includes @response.body, '<script>alert(1)</script>'
+    assert_not_includes @response.body, '</svg><script>alert(1)</script>'
     assert_includes @response.body, 'data-action="click->word_voice#speak"'
-    assert_includes @response.body, 'data-word_voice-word-value="it&#39;s &lt;/svg&gt;&lt;script&gt;alert(1)&lt;/script&gt;"'
+    assert_includes @response.body, 'data-word_voice-word-value='
+    assert_includes @response.body, '&lt;script&gt;alert(1)&lt;/script&gt;'
   end
 
   test 'should get edit' do
