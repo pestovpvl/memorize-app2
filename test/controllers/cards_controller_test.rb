@@ -49,7 +49,19 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
                              word: (@card.word + 'aa') } }
     end
 
+    new_card = Card.order(created_at: :desc).first
+    notice = flash[:notice].with_indifferent_access
+
     assert_redirected_to new_card_path
+    assert_equal 'Карточка успешно создана', notice[:text]
+    assert_equal card_path(new_card), notice[:link]
+    assert_equal 'Посмотреть', notice[:link_text]
+
+    follow_redirect!
+    assert_response :success
+    assert_includes @response.body, 'Карточка успешно создана'
+    assert_includes @response.body, "href=\"#{card_path(new_card)}\""
+    assert_includes @response.body, 'Посмотреть'
   end
 
   test 'should show card' do
@@ -206,8 +218,18 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     @card.reload
 
     puts @card.errors.full_messages unless @card.valid?
+    notice = flash[:notice].with_indifferent_access
 
     assert_redirected_to card_url(@card)
+    assert_equal 'Карточка успешно обновлена', notice[:text]
+    assert_equal card_path(@card), notice[:link]
+    assert_equal 'Посмотреть', notice[:link_text]
+
+    follow_redirect!
+    assert_response :success
+    assert_includes @response.body, 'Карточка успешно обновлена'
+    assert_includes @response.body, "href=\"#{card_path(@card)}\""
+    assert_includes @response.body, 'Посмотреть'
   end
 
   test 'should not update invalid card' do
