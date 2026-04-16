@@ -43,13 +43,15 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'should create card' do
+    word = @card.word + 'aa'
+
     assert_difference('Card.count') do
       post cards_url,
            params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id,
-                             word: (@card.word + 'aa') } }
+                             word: word } }
     end
 
-    new_card = Card.order(created_at: :desc).first
+    new_card = @user.cards.find_by!(word: word)
     notice = flash[:notice].with_indifferent_access
 
     assert_redirected_to new_card_path
@@ -217,8 +219,8 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     # Check if a new card is created
     assert_equal initial_card_count + 1, Card.count
 
-    # Fetch the last card created
-    new_card = Card.order(created_at: :desc).first
+    # Fetch the card created by this request
+    new_card = @user.cards.find_by!(word: 'new_word')
 
     # Validate if it's assigned to the box with the minimum repeat_period
     assert_equal min_leitner_box.id, new_card.leitner_card_box_id
