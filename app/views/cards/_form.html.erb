@@ -19,7 +19,8 @@
       <%= form.text_field :word, 
         class: "form-control border mt-3 p-2", 
         placeholder: t('forms.placeholders.word'),
-        data: { "translate-target": "word" } %> 
+        data: { "translate-target": "word" },
+        autofocus: true %> 
     </div>
     <hr>
     <h5> <%= t('cards.form.auto_translate') %> </h5>
