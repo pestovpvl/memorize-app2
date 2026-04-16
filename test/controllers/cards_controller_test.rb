@@ -69,6 +69,23 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'show renders word voice controls without inline javascript' do
+    card = Card.create!(
+      word: "it's </svg><script>alert(1)</script>",
+      definition: 'definition',
+      user: @user,
+      leitner_card_box: @leitner_box
+    )
+
+    get card_url(card)
+
+    assert_response :success
+    assert_not_includes @response.body, 'onclick='
+    assert_not_includes @response.body, "speakText('"
+    assert_includes @response.body, 'data-action="click->word_voice#speak"'
+    assert_includes @response.body, 'data-word-voice-word-value="it&#39;s &lt;/svg&gt;&lt;script&gt;alert(1)&lt;/script&gt;"'
+  end
+
   test 'should get edit' do
     get edit_card_url(@card)
     assert_response :success
