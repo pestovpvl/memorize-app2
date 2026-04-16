@@ -123,7 +123,9 @@
       </div>
     </div>
   </div>
-  <%= render "fixed-bottom" %>
+  <%= render "fixed-bottom" do %>
+    <%= render "cards/card_actions", card: @card %>
+  <% end %>
   <script>
     onkeyup = (event) => {
       switch(event.key) {
