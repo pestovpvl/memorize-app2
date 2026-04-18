@@ -321,6 +321,8 @@ ru:
     cancel_account: "Отменить мой аккаунт"
     back: "Назад"
     show: "Показать"
+    show_card_information: "Показать информацию о карточке"
+    play_pronunciation: "Воспроизвести произношение"
     
   forms:
     labels:

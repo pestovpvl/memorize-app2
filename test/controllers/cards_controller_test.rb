@@ -43,18 +43,52 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'should create card' do
+    word = @card.word + 'aa'
+
     assert_difference('Card.count') do
       post cards_url,
            params: { card: { definition: @card.definition, leitner_card_box_id: @card.leitner_card_box_id,
-                             word: (@card.word + 'aa') } }
+                             word: word } }
     end
 
+    new_card = @user.cards.find_by!(word: word)
+    notice = flash[:notice].with_indifferent_access
+
     assert_redirected_to new_card_path
+    assert_equal 'Карточка успешно создана', notice[:text]
+    assert_equal card_path(new_card), notice[:link]
+    assert_equal 'Посмотреть', notice[:link_text]
+
+    follow_redirect!
+    assert_response :success
+    assert_includes @response.body, 'Карточка успешно создана'
+    assert_includes @response.body, "href=\"#{card_path(new_card)}\""
+    assert_includes @response.body, 'Посмотреть'
   end
 
   test 'should show card' do
     get card_url(@user.cards.first)
     assert_response :success
+  end
+
+  test 'show renders word voice controls without inline javascript' do
+    card = Card.create!(
+      word: "it's </svg><script>alert(1)</script>",
+      definition: 'definition',
+      user: @user,
+      leitner_card_box: @leitner_box
+    )
+
+    get card_url(card)
+
+    assert_response :success
+    assert_not_includes @response.body, 'onclick='
+    assert_not_includes @response.body, "speakText('"
+    assert_not_includes @response.body, '<script>alert(1)</script>'
+    assert_not_includes @response.body, '</svg><script>alert(1)</script>'
+    assert_includes @response.body, 'data-action="click->word_voice#speak"'
+    assert_includes @response.body, 'data-word_voice-word-value='
+    assert_includes @response.body, '&lt;script&gt;alert(1)&lt;/script&gt;'
   end
 
   test 'should get edit' do
@@ -188,8 +222,8 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
     # Check if a new card is created
     assert_equal initial_card_count + 1, Card.count
 
-    # Fetch the last card created
-    new_card = Card.order(created_at: :desc).first
+    # Fetch the card created by this request
+    new_card = @user.cards.find_by!(word: 'new_word')
 
     # Validate if it's assigned to the box with the minimum repeat_period
     assert_equal min_leitner_box.id, new_card.leitner_card_box_id
@@ -205,9 +239,19 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
                             word: @card.word } }
     @card.reload
 
-    puts @card.errors.full_messages unless @card.valid?
+    assert @card.valid?, "Expected card to be valid after update, but got errors: #{@card.errors.full_messages.to_sentence}"
+    notice = flash[:notice].with_indifferent_access
 
     assert_redirected_to card_url(@card)
+    assert_equal 'Карточка успешно обновлена', notice[:text]
+    assert_equal card_path(@card), notice[:link]
+    assert_equal 'Посмотреть', notice[:link_text]
+
+    follow_redirect!
+    assert_response :success
+    assert_includes @response.body, 'Карточка успешно обновлена'
+    assert_includes @response.body, "href=\"#{card_path(@card)}\""
+    assert_includes @response.body, 'Посмотреть'
   end
 
   test 'should not update invalid card' do

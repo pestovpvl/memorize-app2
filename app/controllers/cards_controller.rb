@@ -33,7 +33,11 @@ class CardsController < ApplicationController
     @card.leitner_card_box = current_user.leitner_card_boxes.find_or_create_by!(repeat_period: 1)
 
     if @card.save
-      redirect_to new_card_path, notice: "#{@card.word}. Карточка была успешно создана"
+      redirect_to new_card_path, notice: {
+        text: "Карточка успешно создана",
+        link: card_path(@card),
+        link_text: "Посмотреть"
+      }
     else
       render :new, status: :unprocessable_entity
     end
@@ -41,7 +45,11 @@ class CardsController < ApplicationController
 
   def update
     if @card.update(card_params)
-      redirect_to card_url(@card), notice: 'Карточка была успешно обновлена'
+      redirect_to card_url(@card), notice: {
+        text: "Карточка успешно обновлена",
+        link: card_path(@card),
+        link_text: "Посмотреть"
+      }
     else
       render :edit, status: :unprocessable_entity
     end
