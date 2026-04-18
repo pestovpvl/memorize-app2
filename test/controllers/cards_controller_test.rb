@@ -239,7 +239,7 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
                             word: @card.word } }
     @card.reload
 
-    puts @card.errors.full_messages unless @card.valid?
+    assert @card.valid?, "Expected card to be valid after update, but got errors: #{@card.errors.full_messages.to_sentence}"
     notice = flash[:notice].with_indifferent_access
 
     assert_redirected_to card_url(@card)
