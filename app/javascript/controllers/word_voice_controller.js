@@ -1,7 +1,18 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static values = {
+    autoPlay: Boolean,
+    word: String
+  }
+
   connect() {
-    speakText(this.context.scope.element.dataset.card_word);
+    if (this.autoPlayValue) {
+      this.speak()
+    }
+  }
+
+  speak() {
+    speakText(this.wordValue)
   }
 }
