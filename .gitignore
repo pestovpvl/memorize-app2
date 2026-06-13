@@ -47,3 +47,9 @@ temp-docker/
 android/**/.gradle/
 android/**/.idea/
 android/**/local.properties
+*.jks
+*.keystore
+*.aab
+*.apk
+android/keystore/
+android/**/app/release/
