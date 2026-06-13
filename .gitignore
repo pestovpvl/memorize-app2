@@ -53,3 +53,40 @@ android/**/local.properties
 *.apk
 android/keystore/
 android/**/app/release/
+
+# Android signing / release artifacts
+*.jks
+*.keystore
+*.aab
+*.apk
+android/keystore/
+android/**/app/release/
+android/**/app/debug/
+
+# Apple / iOS signing
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.dSYM
+
+# Xcode user/local files
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+ios/build/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Fastlane sensitive/generated files
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+fastlane/README.md
