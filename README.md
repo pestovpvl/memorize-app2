@@ -75,15 +75,16 @@ Rails now exposes Android path configuration at:
 
 `/native/path_configuration/android_v1.json`
 
-Example starter files for a Hotwire Native Android shell are included in:
+The repo includes two Android starting points:
 
-`android/hotwire-native-template/`
+- `android/memorize-android/` is a complete Gradle project that can be opened directly in Android Studio.
+- `android/hotwire-native-template/` contains app-module starter files for copying into a newly created Android project.
 
 Quick start:
 
-1. Create a new Android project in Android Studio (Empty Views Activity, Kotlin DSL, minSdk 28+).
-2. Copy files from `android/hotwire-native-template/app/` into your Android app module.
-3. Use `http://10.0.2.2:3004` as base URL in emulator mode.
-4. Start Rails (`make dev`) and run the Android app.
+1. Start Rails with `make dev`.
+2. Open `android/memorize-android/` in Android Studio, or create a new Android project and copy files from `android/hotwire-native-template/app/` into its app module.
+3. Use `http://10.0.2.2:3004` as base URL in emulator debug builds.
+4. Run the Android app.
 
 For a physical device, replace `10.0.2.2` with your machine IP or use HTTPS with a reachable domain.

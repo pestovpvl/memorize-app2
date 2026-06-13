@@ -5,7 +5,7 @@ class NativeControllerTest < ActionDispatch::IntegrationTest
     get "/native/path_configuration/android_v1.json"
 
     assert_response :success
-    assert_equal "application/json; charset=utf-8", response.content_type
+    assert_equal "application/json", response.media_type
 
     payload = JSON.parse(response.body)
     assert_equal({}, payload["settings"])
