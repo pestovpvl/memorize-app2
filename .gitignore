@@ -42,3 +42,8 @@ config/credentials.yml.enc
 
 /config/credentials/production.key
 temp-docker/
+
+# Android local state and generated files.
+android/**/.gradle/
+android/**/.idea/
+android/**/local.properties
