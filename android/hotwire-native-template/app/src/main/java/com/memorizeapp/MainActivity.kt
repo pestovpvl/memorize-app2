@@ -3,7 +3,8 @@ package com.memorizeapp
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
-import dev.hotwire.core.config.PathConfiguration
+import dev.hotwire.core.config.Hotwire
+import dev.hotwire.core.turbo.config.PathConfiguration
 import dev.hotwire.navigation.activities.HotwireActivity
 import dev.hotwire.navigation.navigator.NavigatorConfiguration
 import dev.hotwire.navigation.util.applyDefaultImeWindowInsets
