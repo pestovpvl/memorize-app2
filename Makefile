@@ -11,7 +11,7 @@ dev:
 
 console:
 	RAILS_ENV=development $(DEV_ENV) $(DEV_COMPOSE) up -d --wait db
-	RAILS_ENV=development $(DEV_ENV) $(DEV_COMPOSE) run --rm web bin/rails console
+	RAILS_ENV=development $(DEV_ENV) $(DEV_COMPOSE) run --rm --build web bin/rails console
 
 prod:
 	$(PROD_ENV) $(COMPOSE) up --build
