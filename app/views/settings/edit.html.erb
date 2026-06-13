@@ -1,36 +1,35 @@
-<h1><%= t('settings.title') %></h1>
+<div class="content-section settings-section">
+  <h1 class="settings-title"><%= t('settings.title') %></h1>
 
-<%= form_with(model: @setting, url: setting_path) do |form| %>
-  
-  <% if @setting.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@setting.errors.count, t('settings.error_explanation'), t('settings.errors_explanation')) %> <%= t('settings.prohibited_saving') %></h2>
-      <ul>
-      <% @setting.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-      </ul>
+  <%= form_with(model: @setting, url: setting_path, class: "settings-form") do |form| %>
+    <% if @setting.errors.any? %>
+      <div id="error_explanation" class="alert alert-danger settings-errors">
+        <h2><%= pluralize(@setting.errors.count, t('settings.error_explanation'), t('settings.errors_explanation')) %> <%= t('settings.prohibited_saving') %></h2>
+        <ul class="mb-0">
+        <% @setting.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-check form-switch settings-toggle mb-4">
+      <%= form.check_box :auto_play_word_sound, class: 'form-check-input' %>
+      <%= form.label :auto_play_word_sound, t('forms.labels.auto_play_word_sound'), class: 'form-check-label' %>
     </div>
+
+    <div class="input-group input-group-outline mb-4">
+      <%= form.label :words_per_day_goal, t('forms.labels.words_per_day_goal'), class: 'form-label' %>
+      <%= form.number_field :words_per_day_goal, class: 'form-control' %>
+    </div>
+    <div class="input-group input-group-static mb-4">
+      <%= form.label :time_zone, t('forms.labels.time_zone'), class: 'form-label' %>
+      <%= form.select :time_zone, options_for_select(@time_zones, @setting.time_zone), class: 'form-select d-block' %>
+    </div>
+
+    <div class="actions mt-4 d-flex">
+      <%= form.submit class: "btn btn-primary settings-submit-btn" %>
+    </div>
+
   <% end %>
-  <div class="form-check form-switch">
-    <%= form.check_box :auto_play_word_sound, class: 'form-check-input' %>
-    <%= form.label :auto_play_word_sound, t('forms.labels.auto_play_word_sound'), class: 'form-check-label' %>
-  </div>
-
-  <div class="input-group input-group-outline my-3">
-    <%= form.label :words_per_day_goal, t('forms.labels.words_per_day_goal'), class: 'form-label' %>
-    <%= form.number_field :words_per_day_goal, class: 'form-control' %>
-  </div>
-  
-  <div class="input-group input-group-static my-3">
-    <%= form.label :time_zone, t('forms.labels.time_zone'), class: 'd-block w-100' %>
-    <%= form.select :time_zone, options_for_select(@time_zones, @setting.time_zone), class: 'form-select d-block' %>
-  </div>
-
-  <!-- Add other fields here -->
-
-  <div class="actions">
-    <%= form.submit class: "btn bg-gradient-secondary" %>
-  </div>
-
-<% end %>
+</div>

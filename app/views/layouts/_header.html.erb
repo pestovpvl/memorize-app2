@@ -1,59 +1,59 @@
-<nav class="navbar navbar-expand-md bg-body-tertiary">
-  <div class="container-fluid">
+<nav class="navbar navbar-expand-lg site-navbar">
+  <div class="container-fluid px-3 px-lg-4">
     <% home_path = current_user ? authenticated_root_path : unauthenticated_root_path %>
-    <%= link_to "MemorizeApp", home_path, class: 'navbar-brand text-dark' %>
+    <%= link_to "MemorizeApp", home_path, class: 'navbar-brand site-brand' %>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
         <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
       </svg>
     </button>
-    <div class="navbar-collapse collapse" id="navbarTogglerDemo02" style="">
+    <div class="navbar-collapse collapse" id="navbarTogglerDemo02">
     <% if current_user %>
-      <ul class="navbar-nav d-flex w-100 align-items-center py-2 mb-lg-0">
+      <ul class="navbar-nav d-flex w-100 align-items-lg-center py-2 mb-lg-0 gap-lg-1">
         <li class="nav-item">
-          <%= link_to "🏠 #{t('menu.learn')}", learn_cards_path, class: 'nav-link' %>
+          <%= link_to t('menu.learn'), learn_cards_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item new-card">
-          <%= link_to "➕ #{t('menu.new_card')}", new_card_path, class: 'nav-link' %>
+          <%= link_to t('menu.new_card'), new_card_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item">
-          <%= link_to "📦 #{t('menu.boxes')}", leitner_card_boxes_path, class: 'nav-link' %>
+          <%= link_to t('menu.boxes'), leitner_card_boxes_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item">
-          <%= link_to "⚙️ #{t('menu.settings')}", edit_setting_path, class: 'nav-link' %>
+          <%= link_to t('menu.settings'), edit_setting_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item">
-          <%= link_to "📚 #{t('menu.cards')}", cards_path, class: 'nav-link' %>
+          <%= link_to t('menu.cards'), cards_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item">
-          <%= link_to "✅ #{t('menu.learned_cards')}", learned_cards_cards_path, class: 'nav-link' %>
+          <%= link_to t('menu.learned_cards'), learned_cards_cards_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item">
-          <%= link_to "📈 #{t('menu.statistics')}", statistics_path, class: 'nav-link' %>
+          <%= link_to t('menu.statistics'), statistics_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item ms-auto">
-          <%= link_to "🔓 #{t('menu.sign_out')}", destroy_user_session_path, method: :delete, class: "nav-link text-danger" %>
+          <%= link_to t('menu.sign_out'), destroy_user_session_path, method: :delete, class: "btn btn-outline-danger ms-lg-2 nav-signout-btn" %>
         </li>
       </ul>
         <% else %>
-          <ul class="navbar-nav d-flex w-100 align-items-center py-2 mb-lg-0">
+          <ul class="navbar-nav d-flex w-100 align-items-lg-center py-2 mb-lg-0 gap-lg-1">
             <li class="nav-item">
-              <%= link_to t('menu.about'), about_path, class: "nav-link" %>
+              <%= link_to t('menu.about'), about_path, class: "nav-link site-nav-link" %>
             </li>
             <li class="nav-item">
-              <%= link_to t('menu.features'), features_path, class: "nav-link" %>
+              <%= link_to t('menu.features'), features_path, class: "nav-link site-nav-link" %>
             </li>
             <li class="nav-item">
-              <%= link_to t('menu.how_it_works'), how_it_works_path, class: "nav-link" %>
+              <%= link_to t('menu.how_it_works'), how_it_works_path, class: "nav-link site-nav-link" %>
             </li>
             <li class="nav-item">
-              <%= link_to t('menu.benefits'), benefits_path, class: "nav-link" %>
+              <%= link_to t('menu.benefits'), benefits_path, class: "nav-link site-nav-link" %>
             </li>
-            <li class="nav-item ms-auto">
-              <%= link_to t('menu.sign_in'), new_user_session_path, class: "btn btn-outline-primary me-2" %>
+            <li class="nav-item ms-auto nav-auth-item">
+              <%= link_to t('menu.sign_in'), new_user_session_path, class: "btn btn-outline-primary me-2 nav-cta mt-4" %>
             </li>
-            <li class="nav-item">
-              <%= link_to t('menu.sign_up'), new_user_registration_path, class: "btn btn-primary" %>
+            <li class="nav-item nav-auth-item">
+              <%= link_to t('menu.sign_up'), new_user_registration_path, class: "btn btn-primary nav-cta" %>
             </li>
           </ul>
         <% end %>
