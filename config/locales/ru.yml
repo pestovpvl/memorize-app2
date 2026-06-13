@@ -390,6 +390,8 @@ ru:
       modal_title: "Информация"
       daily_goal: "Дневная цель:"
       card: "карточку"
+      card_few: "карточки"
+      cards: "карточек"
       correct: "Правельный"
       answer: "ответ"
       answers: "ответов"
@@ -400,6 +402,7 @@ ru:
       add_new_cards: "Добавьте новые карточки в"
     form:
       error_count: "ошибка"
+      error_count_few: "ошибки"
       errors_count: "ошибок"
       error_prevented_saving: "запретила сохранение этой карточки:"
       auto_translate: "Перевести автоматически"

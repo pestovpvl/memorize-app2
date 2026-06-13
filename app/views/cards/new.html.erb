@@ -1,12 +1,9 @@
-<h3><%= t('cards.new.title') %></h3>
+<div class="content-section">
+  <h3 class="mb-3"><%= t('cards.new.title') %></h3>
 
-<%= render "form", card: @card %>
+  <%= render "form", card: @card %>
 
-<br>
-
-<div>
-  <%= link_to t('buttons.back_to_cards'), cards_path %>
+  <div class="aux-links mt-3">
+    <%= link_to t('buttons.back_to_cards'), cards_path, class: "btn btn-outline-secondary btn-sm" %>
+  </div>
 </div>
-<%= render "fixed-bottom" do %>
-  <%= render "cards/card_navs" %>
-<% end %>

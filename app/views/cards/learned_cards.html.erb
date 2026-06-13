@@ -1,13 +1,27 @@
-<h3><%= t('cards.learned.title') %> <%= @cards.size %></h3>
-<div class="d-flex flex-wrap justify-content-between">
-  <% @cards.each do |card| %>
-    <div class="card mt-3 me-3 col-3">
-      <div class="card-header">
-        <%= card.word %>
-      </div>
-      <div class="card-body">
-        <%= card.definition %>
-      </div>
+<div class="content-section learned-cards-section">
+  <div class="learned-cards-header">
+    <h3 class="mb-0"><%= t('cards.learned.title') %></h3>
+    <span class="learned-cards-count"><%= @cards.size %></span>
+  </div>
+
+  <% if @cards.any? %>
+    <div class="row g-3 mt-1">
+      <% @cards.each do |card| %>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card learned-card h-100">
+            <div class="card-header">
+              <%= card.word %>
+            </div>
+            <div class="card-body">
+              <%= card.definition %>
+            </div>
+          </article>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="learned-cards-empty">
+      <%= t('cards.learned.count') %>
     </div>
   <% end %>
 </div>
