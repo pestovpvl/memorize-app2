@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     root 'pages#about', as: :unauthenticated_root
   end
   get "/up", to: "health#show"
+  get "/native/path_configuration/android_v1.json", to: "native#android_path_configuration"
 
   resources :leitner_card_boxes
   resources :cards do
