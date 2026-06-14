@@ -116,23 +116,4 @@ export default class extends Controller {
     )
     this.render(filtered)
   }
-
-  delete(event) {
-    const cardId = event.target.dataset.id
-
-    fetch(`/cards/${cardId}`, {
-      method: 'DELETE',
-      headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
-      }
-    })
-    .then(response => {
-      if (response.ok) {
-        const cardElement = this.element.querySelector(`[data-card-id="${cardId}"]`)
-        cardElement.remove()
-      } else {
-        alert('Failed to delete card')
-      }
-    })
-  }
 }

@@ -381,6 +381,7 @@ en:
     learned:
       title: "Learned Cards"
       count: "Learned cards."
+      empty: "No learned cards yet."
     card_item:
       repeat_period_label: "Repeat Period:"
       day: "day"

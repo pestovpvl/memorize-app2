@@ -111,12 +111,6 @@
             });
           };
 
-          if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initStatsChart, { once: true });
-          } else {
-            initStatsChart();
-          }
-
           if (window.statsChartTurboLoadHandler) {
             document.removeEventListener('turbo:load', window.statsChartTurboLoadHandler);
           }
