@@ -27,12 +27,6 @@
     <h5 class="mb-3"><%= t('cards.form.auto_translate') %></h5>
 
     <button type="button" 
-            class="btn mb-4 border d-none"
-            data-action="click->translate#translate_via_google">
-       Google translate <%= WhitespaceCharacterService.character("SPACE") %> <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
-    </button>
-
-    <button type="button" 
             class="btn btn-outline-secondary mb-3"
             data-action="click->translate#translate_via_gpt">
       GPT <%= WhitespaceCharacterService.character("SPACE") %><img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
