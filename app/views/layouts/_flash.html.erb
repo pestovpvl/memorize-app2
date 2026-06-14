@@ -8,8 +8,9 @@
     else message_type
     end
     role = %w[warning danger].include?(css_class) ? "alert" : "status"
+    aria_live = role == "alert" ? "assertive" : "polite"
   %>
-  <div class="alert alert-<%= css_class %> site-flash__alert fade show" role="<%= role %>">
+  <div class="alert alert-<%= css_class %> site-flash__alert fade show" role="<%= role %>" aria-live="<%= aria_live %>" aria-atomic="true">
     
     <% if message.is_a?(Hash) %>
       <% message = message.with_indifferent_access %>

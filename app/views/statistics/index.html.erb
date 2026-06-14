@@ -30,7 +30,7 @@
     </div>
 
     <div class="row g-3 mb-4">
-      <% @statistics_for_range.call(@days_for_statistics.days.ago.beginning_of_day, Time.now.end_of_day).each do |k, v| %>
+      <% @statistics_for_range.call(@days_for_statistics.days.ago.beginning_of_day, Time.zone.now.end_of_day).each do |k, v| %>
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 p-3">
             <div class="small text-muted"><%= k.to_s.gsub('_', ' ').capitalize() %></div>
