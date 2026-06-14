@@ -368,6 +368,7 @@ ru:
     learned:
       title: "Выучиные карточки"
       count: "Выученных карточек."
+      empty: "Пока нет выученных карточек."
     card_item:
       repeat_period_label: "Период повторения:"
       day: "день"
