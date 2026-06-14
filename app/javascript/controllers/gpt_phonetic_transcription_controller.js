@@ -6,7 +6,9 @@ export default class extends Controller {
   connect() {
     const word = this.wordTarget.value.trim();
     if (word && word.split(/\s+/).length === 1) {
-      fetch(`/api/gpt_phonetic_transcription/${word}`)
+      const encodedWord = encodeURIComponent(word);
+
+      fetch(`/api/gpt_phonetic_transcription/${encodedWord}`)
         .then(response => {
           if (!response.ok) throw new Error('Network response was not ok');
           return response.json();

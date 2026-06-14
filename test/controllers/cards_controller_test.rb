@@ -17,21 +17,23 @@ class CardsControllerTest < ActionDispatch::IntegrationTest
   test 'should get index' do
     sign_out @user
     sign_in @user2
-    @user2_card = Card.create!(word: 'word', definition: 'definition', user: @user2, leitner_card_box: @leitner_box2)
 
     get cards_url
     assert_response :success
 
-    assert @response.body.include?(@user2_card.id.to_s)
+    assert_includes @response.body, 'data-controller="search_card"'
   end
 
   test 'should return cards as json for current user' do
+    other_user_card = Card.create!(word: 'word', definition: 'definition', user: @user2, leitner_card_box: @leitner_box2)
+
     get cards_url(format: :json)
 
     assert_response :success
     body = JSON.parse(@response.body)
     first_card = body.find { |c| c["id"] == @card.id }
 
+    assert_nil body.find { |c| c["id"] == other_user_card.id }
     assert_equal @card.word, first_card["word"]
     assert_equal @card.definition, first_card["definition"]
     assert_match %r{/cards/#{@card.id}}, first_card["url"]

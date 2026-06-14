@@ -1,10 +1,17 @@
-<div class="card-body col-md-4 p-2 mt-3">
-  <div class="card p-3">
-    <a id="<%= dom_id(leitner_card_box) %>" href="<%= leitner_card_box_path(leitner_card_box) %>">
-        <p class="leitner-card-box__repeat_period"><%= t('leitner_boxes.item.repeat_period') %> <%= leitner_card_box.repeat_period %></p>
-        <p><%= t('leitner_boxes.item.cards_count') %> <%= leitner_card_box.cards.where.not(learned: true).count %></p>
-        <a href="<%= edit_leitner_card_box_path(leitner_card_box) %>"><%= t('leitner_boxes.item.edit') %></a>
-        <a href="<%= leitner_card_box_path(leitner_card_box) %>" data-turbo-method="delete" data-turbo-confirm="<%= t('leitner_boxes.item.confirm_delete') %>"><%= t('leitner_boxes.item.delete') %></a>
-    </a>
+<div class="col-md-6 col-xl-4">
+  <div id="<%= dom_id(leitner_card_box) %>" class="card p-3 h-100 leitner-box-card">
+    <h5 class="leitner-box-title mb-2">
+      <%= t('leitner_boxes.item.repeat_period') %>
+      <span class="leitner-box-value"><%= leitner_card_box.repeat_period %></span>
+    </h5>
+    <p class="leitner-box-meta mb-3">
+      <%= t('leitner_boxes.item.cards_count') %>
+      <span class="leitner-box-value"><%= leitner_card_box.cards.where.not(learned: true).count %></span>
+    </p>
+    <div class="d-flex gap-2 mt-auto flex-wrap leitner-box-actions">
+      <%= link_to t('buttons.show'), leitner_card_box_path(leitner_card_box), class: "btn btn-outline-primary btn-sm" %>
+      <%= link_to t('leitner_boxes.item.edit'), edit_leitner_card_box_path(leitner_card_box), class: "btn btn-outline-secondary btn-sm" %>
+      <%= link_to t('leitner_boxes.item.delete'), leitner_card_box_path(leitner_card_box), data: { turbo_method: :delete, turbo_confirm: t('leitner_boxes.item.confirm_delete') }, class: "btn btn-outline-danger btn-sm" %>
+    </div>
   </div>
 </div>
