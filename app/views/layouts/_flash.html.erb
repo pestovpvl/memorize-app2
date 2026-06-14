@@ -7,8 +7,9 @@
     when "error"  then "danger"
     else message_type
     end
+    role = %w[warning danger].include?(css_class) ? "alert" : "status"
   %>
-  <div class="alert alert-<%= css_class %> site-flash__alert fade show" role="status">
+  <div class="alert alert-<%= css_class %> site-flash__alert fade show" role="<%= role %>">
     
     <% if message.is_a?(Hash) %>
       <% message = message.with_indifferent_access %>

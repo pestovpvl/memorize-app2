@@ -53,22 +53,59 @@ export default class extends Controller {
   }
 
   render(cards) {
-    this.outputTarget.innerHTML = cards.map(card => `
-      <div class="card mb-2" data-card-id="${card.id}">
-        <div class="card-body d-flex justify-content-between align-items-center gap-3 flex-wrap">
-          <div>
-            <strong>${card.word}</strong>
-            <div class="text-muted">${card.definition}</div>
-          </div>
-          <div class="d-flex gap-2">
-            <a href="${card.url.replace('.json', '')}" class="btn btn-outline-secondary btn-sm">${this.showLabelValue}</a>
-            <a href="${card.url.replace('.json', '/edit')}" class="btn btn-outline-primary btn-sm">${this.editLabelValue}</a>
-            <a href="/cards/${card.id}" data-turbo-method="delete" data-turbo-confirm="${this.deleteConfirmValue}" class="btn btn-outline-danger btn-sm">${this.deleteLabelValue}</a>
-          </div>
-        </div>
-      </div>
-    `).join('')
+    this.outputTarget.replaceChildren(...cards.map(card => this.cardElement(card)))
     this.removeDuplicateCards()
+  }
+
+  cardElement(card) {
+    const cardWrapper = document.createElement("div")
+    cardWrapper.className = "card mb-2"
+    cardWrapper.dataset.cardId = card.id
+
+    const cardBody = document.createElement("div")
+    cardBody.className = "card-body d-flex justify-content-between align-items-center gap-3 flex-wrap"
+
+    const content = document.createElement("div")
+
+    const word = document.createElement("strong")
+    word.textContent = card.word
+
+    const definition = document.createElement("div")
+    definition.className = "text-muted"
+    definition.textContent = card.definition
+
+    content.append(word, definition)
+
+    const actions = document.createElement("div")
+    actions.className = "d-flex gap-2"
+
+    actions.append(
+      this.actionLink(card.url.replace(".json", ""), this.showLabelValue, "btn btn-outline-secondary btn-sm"),
+      this.actionLink(card.url.replace(".json", "/edit"), this.editLabelValue, "btn btn-outline-primary btn-sm"),
+      this.deleteLink(card.id)
+    )
+
+    cardBody.append(content, actions)
+    cardWrapper.append(cardBody)
+
+    return cardWrapper
+  }
+
+  actionLink(href, label, className) {
+    const link = document.createElement("a")
+    link.href = href
+    link.className = className
+    link.textContent = label
+
+    return link
+  }
+
+  deleteLink(cardId) {
+    const link = this.actionLink(`/cards/${cardId}`, this.deleteLabelValue, "btn btn-outline-danger btn-sm")
+    link.dataset.turboMethod = "delete"
+    link.dataset.turboConfirm = this.deleteConfirmValue
+
+    return link
   }
 
   search() {

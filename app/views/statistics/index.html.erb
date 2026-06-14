@@ -117,7 +117,12 @@
             initStatsChart();
           }
 
-          document.addEventListener('turbo:load', initStatsChart);
+          if (window.statsChartTurboLoadHandler) {
+            document.removeEventListener('turbo:load', window.statsChartTurboLoadHandler);
+          }
+
+          window.statsChartTurboLoadHandler = initStatsChart;
+          document.addEventListener('turbo:load', window.statsChartTurboLoadHandler);
         })();
       </script>
     </div>
