@@ -1,10 +1,11 @@
 <div class="wrap-new-form" data-controller="translate">
   <%= form_with(model: card) do |form| %> 
     <% if card.errors.any? %>
-      <div style="color: red">
-        <h2>
-          <%= card.errors.count == 1 ? "#{card.errors.count} #{t('cards.form.error_count')}" : card.errors.count > 4 ? "#{card.errors.count} #{t('cards.form.errors_count')}" : "#{card.errors.count} #{t('cards.form.error_count')}" %> <%= t('cards.form.error_prevented_saving') %>
-        </h2>
+      <div class="alert alert-danger card-form-errors">
+        <h5 class="card-form-errors__title">
+          <% error_word = pluralize_russian(card.errors.count, t('cards.form.error_count'), t('cards.form.error_count_few'), t('cards.form.errors_count')) %>
+          <%= "#{card.errors.count} #{error_word} #{t('cards.form.error_prevented_saving')}" %>
+        </h5>
 
         <ul>
           <% card.errors.each do |error| %>
@@ -14,39 +15,33 @@
       </div>
     <% end %>
 
-    <div>
-      <%= form.label :word, t('forms.labels.word'), style: "display: block", class: "form-label border" %>
-      <%= form.text_field :word, 
-        class: "form-control border mt-3 p-2", 
+    <div class="mb-3">
+      <%= form.label :word, t('forms.labels.word'), style: "display: block", class: "form-label" %>
+      <%= form.text_field :word,
+        class: "form-control",
         placeholder: t('forms.placeholders.word'),
         data: { "translate-target": "word" },
-        autofocus: card.new_record? %> 
+        autofocus: card.new_record? %>
     </div>
-    <hr>
-    <h5> <%= t('cards.form.auto_translate') %> </h5>
+    <hr class="my-4">
+    <h5 class="mb-3"><%= t('cards.form.auto_translate') %></h5>
 
     <button type="button" 
-            class="btn mb-4 border d-none"
-            data-action="click->translate#translate_via_google">
-       Google translate <%= WhitespaceCharacterService.character("SPACE") %> <img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
-    </button>
-
-    <button type="button" 
-            class="btn mb-4 border"
+            class="btn btn-outline-secondary mb-3"
             data-action="click->translate#translate_via_gpt">
       GPT <%= WhitespaceCharacterService.character("SPACE") %><img alt="Play" width="16" height="16" src="/assets/icons/translate.svg">
     </button>
 
-    <div>
+    <div class="mb-3">
       <%= form.label :definition, t('forms.labels.definition'), style: "display: block", class: "form-label" %>
-      <%= form.text_area :definition, 
-          class: "form-control border mt-3 p-2", 
+      <%= form.text_area :definition,
+          class: "form-control",
           placeholder: t('forms.placeholders.definition'),
           data: {"translate-target": "output"} %>
     </div>
 
-    <div>
-      <%= form.submit t('buttons.submit'), class: "btn btn-primary mt-3" %>
+    <div class="mt-3">
+      <%= form.submit t('buttons.submit'), class: "btn btn-primary" %>
     </div>
   <% end %>
 </div>

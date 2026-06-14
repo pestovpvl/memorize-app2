@@ -381,6 +381,7 @@ en:
     learned:
       title: "Learned Cards"
       count: "Learned cards."
+      empty: "No learned cards yet."
     card_item:
       repeat_period_label: "Repeat Period:"
       day: "day"
@@ -403,6 +404,8 @@ en:
       modal_title: "Information"
       daily_goal: "Daily goal:"
       card: "card"
+      card_few: "cards"
+      cards: "cards"
       correct: "Correct"
       answer: "answer"
       answers: "answers"
@@ -413,6 +416,7 @@ en:
       add_new_cards: "Add new cards in the"
     form:
       error_count: "error"
+      error_count_few: "errors"
       errors_count: "errors"
       error_prevented_saving: "prevented saving this card:"
       auto_translate: "Translate Automatically"

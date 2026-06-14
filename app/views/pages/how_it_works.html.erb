@@ -177,13 +177,13 @@
         </div>
       </section>
 
-      <section class="bg-primary  p-5 rounded mb-5">
+      <section class="how-result-card bg-primary p-5 rounded mb-5">
         <h2 class="h3 mb-3 text-white"><%= t('pages.how_it_works.result.title') %></h2>
-        <p class="h5 mb-4 text-white"><%= t('pages.how_it_works.result.stat') %></p>
-        <p class="mb-0 text-white"><%= t('pages.how_it_works.result.conclusion') %></p>
+        <p class="how-result-card__stat h5 mb-4 text-white"><%= t('pages.how_it_works.result.stat') %></p>
+        <p class="how-result-card__copy mb-0 text-white"><%= t('pages.how_it_works.result.conclusion') %></p>
       </section>
 
-      <div class="text-center mt-5">
+      <div class="how-cta text-center mt-5">
         <%= link_to t('pages.how_it_works.cta.try'), new_user_registration_path, class: "btn btn-primary btn-lg" %>
         <%= link_to t('pages.how_it_works.cta.features'), features_path, class: "btn btn-outline-primary btn-lg ms-2" %>
       </div>

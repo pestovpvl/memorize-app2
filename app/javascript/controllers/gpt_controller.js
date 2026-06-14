@@ -8,8 +8,9 @@ export default class extends Controller {
     this.buttonTarget.setAttribute('disabled', true);
 
     const word = this.buttonTarget.dataset.word;
+    const encodedWord = encodeURIComponent(word);
 
-    fetch(`/api/gpt_sentence/${word}`)
+    fetch(`/api/gpt_sentence/${encodedWord}`)
       .then(response => {
         if (!response.ok) throw new Error('Network response was not ok');
         return response.json();

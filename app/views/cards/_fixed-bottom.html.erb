@@ -1,5 +1,8 @@
-<div class="fixed-bottom bg-white border-top">
-  <div class="d-flex justify-content-between p-3">
-    <%= yield if block_given? %>
+<% bar_class = local_assigns[:variant] == :learn ? "learn-fixedbar" : "site-fixedbar" %>
+<div class="fixed-bottom <%= bar_class %>">
+  <div class="learn-fixedbar__container">
+    <div class="learn-fixedbar__inner d-flex align-items-center justify-content-center gap-2 p-2 p-md-3 flex-wrap">
+      <%= yield if block_given? %>
+    </div>
   </div>
 </div>

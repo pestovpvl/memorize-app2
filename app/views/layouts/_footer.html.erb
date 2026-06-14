@@ -1,34 +1,34 @@
-<footer class="d-flex flex-wrap justify-content-between align-items-center py-3 mt-5 border-top">
+<footer class="site-footer py-4 mt-5">
   <div class="container">
-    <div class="row">
+    <div class="row g-4">
       <div class="col-md-4 mb-3">
-        <h5>MemorizeApp</h5>
-        <p class="text-muted"><%= t('footer.tagline') %></p>
+        <h5 class="mb-2">MemorizeApp</h5>
+        <p class="footer-text mb-0"><%= t('footer.tagline') %></p>
       </div>
       <div class="col-md-4 mb-3">
-        <h5><%= t('footer.learn_more') %></h5>
+        <h5 class="mb-2"><%= t('footer.learn_more') %></h5>
         <ul class="nav flex-column">
-          <li class="nav-item mb-2"><%= link_to t('menu.about'), about_path, class: "nav-link p-0 text-muted" %></li>
-          <li class="nav-item mb-2"><%= link_to t('menu.features'), features_path, class: "nav-link p-0 text-muted" %></li>
-          <li class="nav-item mb-2"><%= link_to t('menu.how_it_works'), how_it_works_path, class: "nav-link p-0 text-muted" %></li>
-          <li class="nav-item mb-2"><%= link_to t('menu.benefits'), benefits_path, class: "nav-link p-0 text-muted" %></li>
+          <li class="nav-item mb-2"><%= link_to t('menu.about'), about_path, class: "nav-link p-0 footer-link" %></li>
+          <li class="nav-item mb-2"><%= link_to t('menu.features'), features_path, class: "nav-link p-0 footer-link" %></li>
+          <li class="nav-item mb-2"><%= link_to t('menu.how_it_works'), how_it_works_path, class: "nav-link p-0 footer-link" %></li>
+          <li class="nav-item mb-2"><%= link_to t('menu.benefits'), benefits_path, class: "nav-link p-0 footer-link" %></li>
         </ul>
       </div>
       <div class="col-md-4 mb-3">
-        <h5><%= t('footer.get_started') %></h5>
+        <h5 class="mb-2"><%= t('footer.get_started') %></h5>
         <ul class="nav flex-column">
           <% if current_user %>
-            <li class="nav-item mb-2"><%= link_to t('footer.learn_cards'), learn_cards_path, class: "nav-link p-0 text-muted" %></li>
-            <li class="nav-item mb-2"><%= link_to t('menu.statistics'), statistics_path, class: "nav-link p-0 text-muted" %></li>
+            <li class="nav-item mb-2"><%= link_to t('footer.learn_cards'), learn_cards_path, class: "nav-link p-0 footer-link" %></li>
+            <li class="nav-item mb-2"><%= link_to t('menu.statistics'), statistics_path, class: "nav-link p-0 footer-link" %></li>
           <% else %>
-            <li class="nav-item mb-2"><%= link_to t('menu.sign_up'), new_user_registration_path, class: "nav-link p-0 text-muted" %></li>
-            <li class="nav-item mb-2"><%= link_to t('menu.sign_in'), new_user_session_path, class: "nav-link p-0 text-muted" %></li>
+            <li class="nav-item mb-2"><%= link_to t('menu.sign_up'), new_user_registration_path, class: "nav-link p-0 footer-link" %></li>
+            <li class="nav-item mb-2"><%= link_to t('menu.sign_in'), new_user_session_path, class: "nav-link p-0 footer-link" %></li>
           <% end %>
         </ul>
       </div>
     </div>
-    <div class="row mt-3">
-      <div class="col-12 text-center text-muted">
+    <div class="row mt-2 pt-3 footer-bottom">
+      <div class="col-12 text-center">
         <p class="mb-0">&copy; <%= Time.current.year %> MemorizeApp. <%= t('footer.all_rights_reserved') %></p>
       </div>
     </div>

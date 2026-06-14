@@ -1,10 +1,11 @@
+<div class="content-section leitner-boxes-page">
+  <h4 class="mb-3"><%= t('leitner_boxes.index.title') %></h4>
 
-<h4><%= t('leitner_boxes.index.title') %></h4>
+  <div id="leitner_card_boxes" class="row g-3">
+    <% @leitner_card_boxes.order(:repeat_period).each do |leitner_card_box| %>
+      <%= render leitner_card_box %>
+    <% end %>
+  </div>
 
-<div id="leitner_card_boxes" class="row">
-  <% @leitner_card_boxes.order(:repeat_period).each do |leitner_card_box| %>
-    <%= render leitner_card_box %>
-  <% end %>
+  <%= link_to t('buttons.create_leitner_box'), new_leitner_card_box_path, class: "btn btn-primary mt-3" %>
 </div>
-
-<%= link_to t('buttons.create_leitner_box'), new_leitner_card_box_path, class: "btn btn-dark mt-4" %>
