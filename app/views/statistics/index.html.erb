@@ -48,7 +48,8 @@
 
       <script>
         (() => {
-          const statsData = <%= @daily_statistics.call(@days_for_statistics.days.ago.beginning_of_day, Time.zone.now).to_json.html_safe %>;
+          const statsData = <%= raw json_escape(@daily_statistics.call(@days_for_statistics.days.ago.beginning_of_day, Time.zone.now).to_json) %>;
+          const statsDataKey = JSON.stringify(statsData);
 
           const initStatsChart = (retry = 0) => {
             const canvas = document.getElementById('statsChart');
@@ -58,6 +59,14 @@
               if (retry < 10) {
                 setTimeout(() => initStatsChart(retry + 1), 100);
               }
+              return;
+            }
+
+            if (
+              window.statsChartInstance &&
+              window.statsChartCanvas === canvas &&
+              window.statsChartDataKey === statsDataKey
+            ) {
               return;
             }
 
@@ -109,6 +118,8 @@
                 }
               }
             });
+            window.statsChartCanvas = canvas;
+            window.statsChartDataKey = statsDataKey;
           };
 
           if (window.statsChartTurboLoadHandler) {
@@ -117,6 +128,7 @@
 
           window.statsChartTurboLoadHandler = initStatsChart;
           document.addEventListener('turbo:load', window.statsChartTurboLoadHandler);
+          initStatsChart();
         })();
       </script>
     </div>
