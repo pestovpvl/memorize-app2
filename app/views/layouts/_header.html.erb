@@ -32,7 +32,7 @@
           <%= link_to t('menu.statistics'), statistics_path, class: 'nav-link site-nav-link' %>
         </li>
         <li class="nav-item ms-auto">
-          <%= link_to t('menu.sign_out'), destroy_user_session_path, method: :delete, class: "btn btn-outline-danger ms-lg-2 nav-signout-btn" %>
+          <%= link_to t('menu.sign_out'), destroy_user_session_path, data: { turbo_method: :delete }, class: "btn btn-outline-danger ms-lg-2 nav-signout-btn" %>
         </li>
       </ul>
         <% else %>
