@@ -1,4 +1,4 @@
-package com.example.memorize
+package com.memorizeapp
 
 import org.junit.Test
 

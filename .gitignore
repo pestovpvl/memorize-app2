@@ -43,23 +43,15 @@ config/credentials.yml.enc
 /config/credentials/production.key
 temp-docker/
 
-# Android local state and generated files.
+# Android local state, signing, and release artifacts.
 android/**/.gradle/
 android/**/.idea/
 android/**/local.properties
+android/keystore/
 *.jks
 *.keystore
 *.aab
 *.apk
-android/keystore/
-android/**/app/release/
-
-# Android signing / release artifacts
-*.jks
-*.keystore
-*.aab
-*.apk
-android/keystore/
 android/**/app/release/
 android/**/app/debug/
 
