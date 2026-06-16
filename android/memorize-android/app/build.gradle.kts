@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.memorize"
+    namespace = "com.memorizeapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.memorize"
+        applicationId = "com.memorizeapp"
         minSdk = 29
         targetSdk = 36
         versionCode = 1
