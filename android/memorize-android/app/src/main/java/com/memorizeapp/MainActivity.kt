@@ -20,7 +20,7 @@ class MainActivity : HotwireActivity() {
             context = this,
             location = PathConfiguration.Location(
                 assetFilePath = "json/configuration.json",
-                remoteFileUrl = "http://10.0.2.2:3004/native/path_configuration/android_v1.json"
+                remoteFileUrl = "${BuildConfig.BASE_URL}/native/path_configuration/android_v1.json"
             )
         )
     }
@@ -28,7 +28,7 @@ class MainActivity : HotwireActivity() {
     override fun navigatorConfigurations() = listOf(
         NavigatorConfiguration(
             name = "main",
-            startLocation = "http://10.0.2.2:3004",
+            startLocation = BuildConfig.BASE_URL,
             navigatorHostId = R.id.main_nav_host
         )
     )
