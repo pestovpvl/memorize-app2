@@ -3,7 +3,8 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static values = {
     autoPlay: Boolean,
-    word: String
+    word: String,
+    audioUrl: String
   }
 
   connect() {
@@ -13,6 +14,13 @@ export default class extends Controller {
   }
 
   speak() {
-    speakText(this.wordValue)
+    if (this.hasAudioUrlValue && this.audioUrlValue.length > 0) {
+      const audio = new Audio(this.audioUrlValue)
+      audio.play().catch((error) => console.error("Playback error:", error))
+      return
+    }
+
+    const utterance = new SpeechSynthesisUtterance(this.wordValue)
+    window.speechSynthesis.speak(utterance)
   }
 }

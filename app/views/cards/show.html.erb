@@ -19,9 +19,7 @@
     <div class="card-body">
       <div class="d-flex align-items-baseline justify-content-between pb-3">
         <h6 class="card-subtitle text-body-secondary"><%= @card.word %> 
-          <span data-controller="gpt-phonetic-transcription" data-gpt-phonetic-transcription-target="output">
-            <input type="hidden" data-gpt-phonetic-transcription-target="word" value='<%= @card.word %>'>
-          </span>
+          <span><%= @card.phonetic_transcription %></span>
         </h6>
         <%= link_to edit_card_path(@card) do %>
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
@@ -30,19 +28,15 @@
           </svg>
         <% end %>
       </div>
-      <div data-controller="gpt">
+      <div data-controller="gpt" data-gpt-sentence-value="<%= @card.example_sentence.to_s %>">
         <button 
           class="btn btn-outline-dark" 
           data-gpt-target="button" 
-          data-word='<%= @card.word %>' 
           data-action="click->gpt#generate"
           data-turbo="false">
             <%= t('cards.learn.generate_sentence') %>
           </button>
-        <div data-gpt-target="spinner" class="spinner-border text-light py-2" role="status" style="display: none;">
-          <span class="visually-hidden"><%= t('cards.learn.loading') %></span>
-        </div>
-        <span data-gpt-target="output" class="d-block pb-2 cursor-pointer"></span>
+        <span data-gpt-target="output" class="d-block pb-2 cursor-pointer"><%= @card.example_sentence %></span>
       </div>
 
       <a class="btn btn-outline-dark" href="https://www.playphrase.me/#/search?q=<%= @card.word.gsub(' ', '+') %>" target="_blank">

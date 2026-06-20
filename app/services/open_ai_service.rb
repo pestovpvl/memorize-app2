@@ -28,6 +28,10 @@ class OpenAiService
     new(text).speech_text
   end
 
+  def self.speech_binary(text)
+    new(text).speech_binary
+  end
+
   # ==== INSTANCE METHODS (Rails way public) ====
   def translate
     prompt = "Переведи на русский язык это слово \"#{@word}\". Ответ должен содержать только перевод."
@@ -50,6 +54,13 @@ class OpenAiService
   end
 
   def speech_text
+    audio_binary = speech_binary
+    return "Too many requests. Please wait a bit and try again." if audio_binary.blank?
+
+    Base64.strict_encode64(audio_binary)
+  end
+
+  def speech_binary
     response = @client.audio.speech(
       parameters: {
         model: "tts-1",
@@ -60,9 +71,9 @@ class OpenAiService
       }
     )
 
-    Base64.strict_encode64(response)
+    response
   rescue Faraday::TooManyRequestsError
-    "Too many requests. Please wait a bit and try again."
+    nil
   end
 
   # ==== HELPER ====
