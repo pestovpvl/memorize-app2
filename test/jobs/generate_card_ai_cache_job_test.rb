@@ -73,14 +73,15 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
     OpenAiService.stubs(:speech_binary).returns("fake-mp3-binary")
 
     ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
-    Rails.configuration.active_storage.stubs(:service).returns(:beget_s3)
-    Rails.application.config.active_storage.stubs(:service_configurations).returns({ "beget_s3_audio" => {} })
 
     blob = ActiveStorage::Blob.create_and_upload!(
       io: StringIO.new("fake"),
       filename: "temp.mp3",
       content_type: "audio/mpeg"
     )
+
+    Rails.configuration.active_storage.stubs(:service).returns(:beget_s3)
+    Rails.application.config.active_storage.stubs(:service_configurations).returns({ "beget_s3_audio" => {} })
     ActiveStorage::Blob.expects(:create_and_upload!).with(has_entry(:service_name, :beget_s3_audio)).returns(blob)
 
     GenerateCardAiCacheJob.perform_now(@card.id)
