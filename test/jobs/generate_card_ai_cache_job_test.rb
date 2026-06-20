@@ -58,14 +58,11 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
 
     ENV["AUDIO_ACTIVE_STORAGE_SERVICE"] = "test"
 
-    # Expect create_and_upload! to be called with the selected service_name
-    blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new("fake"), filename: "temp.mp3", content_type: "audio/mpeg")
-    ActiveStorage::Blob.expects(:create_and_upload!).with(has_entry(:service_name, :test)).returns(blob)
-
     GenerateCardAiCacheJob.perform_now(@card.id)
     @card.reload
 
     assert @card.word_audio.attached?
+    assert_equal "test", @card.word_audio.blob.service_name
   ensure
     ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
   end
