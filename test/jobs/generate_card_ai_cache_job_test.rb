@@ -50,4 +50,23 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
     assert_equal "/focus/", @card.phonetic_transcription
     assert_equal "Stay focused every day.", @card.example_sentence
   end
+
+  test "uses AUDIO_ACTIVE_STORAGE_SERVICE when set" do
+    OpenAiService.stubs(:phonetic_transcription).returns("/focus/")
+    OpenAiService.stubs(:generate_sentence).returns("Stay focused every day.")
+    OpenAiService.stubs(:speech_binary).returns("fake-mp3-binary")
+
+    ENV["AUDIO_ACTIVE_STORAGE_SERVICE"] = "test"
+
+    # Expect create_and_upload! to be called with the selected service_name
+    blob = ActiveStorage::Blob.create_after_upload!(io: StringIO.new("fake"), filename: "temp.mp3", content_type: "audio/mpeg")
+    ActiveStorage::Blob.expects(:create_and_upload!).with(has_entry(:service_name, :test)).returns(blob)
+
+    GenerateCardAiCacheJob.perform_now(@card.id)
+    @card.reload
+
+    assert @card.word_audio.attached?
+  ensure
+    ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
+  end
 end
