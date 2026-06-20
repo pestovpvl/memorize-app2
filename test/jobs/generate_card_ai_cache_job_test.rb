@@ -51,18 +51,18 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
     assert_equal "Stay focused every day.", @card.example_sentence
   end
 
-  test "uses AUDIO_ACTIVE_STORAGE_SERVICE when set" do
+  test "uses AUDIO_ACTIVE_STORAGE_SERVICE override when set" do
     OpenAiService.stubs(:phonetic_transcription).returns("/focus/")
     OpenAiService.stubs(:generate_sentence).returns("Stay focused every day.")
     OpenAiService.stubs(:speech_binary).returns("fake-mp3-binary")
 
-    ENV["AUDIO_ACTIVE_STORAGE_SERVICE"] = "test"
+    ENV["AUDIO_ACTIVE_STORAGE_SERVICE"] = "local"
 
     GenerateCardAiCacheJob.perform_now(@card.id)
     @card.reload
 
     assert @card.word_audio.attached?
-    assert_equal "test", @card.word_audio.blob.service_name
+    assert_equal "local", @card.word_audio.blob.service_name
   ensure
     ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
   end
