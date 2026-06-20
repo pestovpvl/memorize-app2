@@ -24,6 +24,7 @@
           data-action="click->word_voice#speak"
           data-word_voice-auto-play-value="<%= current_user.setting.auto_play_word_sound? %>"
           data-word_voice-word-value="<%= card.word %>"
+          data-word_voice-audio-url-value="<%= card.word_audio.attached? ? url_for(card.word_audio) : '' %>"
           class="btn btn-light learn-icon-btn cursor-pointer"
           aria-label="<%= t('buttons.play_pronunciation') %>">
         <svg xmlns="http://www.w3.org/2000/svg"
