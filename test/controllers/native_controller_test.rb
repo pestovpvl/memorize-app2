@@ -12,6 +12,6 @@ class NativeControllerTest < ActionDispatch::IntegrationTest
     assert payload["rules"].is_a?(Array)
     assert_operator payload["rules"].length, :>=, 2
     assert_equal [".*"], payload["rules"][0]["patterns"]
-    assert_equal "hotwire://fragment/web", payload["rules"][0]["properties"]["uri"]
+    assert_equal "hotwire://fragment/web/no_toolbar", payload["rules"][0]["properties"]["uri"]
   end
 end
