@@ -31,7 +31,12 @@ class GenerateCardAiCacheJob < ApplicationJob
       service_name = audio_service_env.to_sym
     else
       configs = Rails.application.config.active_storage.service_configurations
-      service_name = configs&.key?("beget_s3_audio") ? :beget_s3_audio : Rails.configuration.active_storage.service
+      # Auto-select :beget_s3_audio only when the app is configured to use S3 by default
+      if Rails.configuration.active_storage.service == :beget_s3 && configs&.key?(:beget_s3_audio)
+        service_name = :beget_s3_audio
+      else
+        service_name = Rails.configuration.active_storage.service
+      end
     end
 
     blob = ActiveStorage::Blob.create_and_upload!(
