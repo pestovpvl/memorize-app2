@@ -21,7 +21,7 @@ beget_s3:
 # Optional separate audio bucket. Set S3_AUDIO_BUCKET in env to use a dedicated bucket for audio.
 beget_s3_audio:
   <<: *beget_s3_defaults
-  bucket: <%= (ENV['S3_AUDIO_BUCKET'].presence || ENV['S3_BUCKET']) %>
+  bucket: <%= ENV["S3_AUDIO_BUCKET"].presence || ENV["S3_BUCKET"] %>
 
 # Use bin/rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
 # amazon:

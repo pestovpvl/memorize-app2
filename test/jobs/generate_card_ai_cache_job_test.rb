@@ -66,4 +66,23 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
   ensure
     ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
   end
+
+  test "auto-selects beget_s3_audio when default service is beget_s3 and audio config exists" do
+    OpenAiService.stubs(:phonetic_transcription).returns("/focus/")
+    OpenAiService.stubs(:generate_sentence).returns("Stay focused every day.")
+    OpenAiService.stubs(:speech_binary).returns("fake-mp3-binary")
+
+    ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
+    Rails.configuration.active_storage.stubs(:service).returns(:beget_s3)
+    Rails.application.config.active_storage.stubs(:service_configurations).returns({ "beget_s3_audio" => {} })
+
+    blob = ActiveStorage::Blob.create_after_upload!(
+      io: StringIO.new("fake"),
+      filename: "temp.mp3",
+      content_type: "audio/mpeg"
+    )
+    ActiveStorage::Blob.expects(:create_and_upload!).with(has_entry(:service_name, :beget_s3_audio)).returns(blob)
+
+    GenerateCardAiCacheJob.perform_now(@card.id)
+  end
 end
