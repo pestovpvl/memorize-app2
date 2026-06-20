@@ -19,6 +19,7 @@ prod:
 prod-db-prepare:
 	$(PROD_ENV) $(COMPOSE) run --rm web bin/rails db:prepare
 
+# PostgreSQL warns to rebuild affected objects first; REFRESH only records the new collation version.
 prod-db-refresh-collation:
 	$(PROD_ENV) $(COMPOSE) up -d --wait db
 	$(PROD_ENV) $(COMPOSE) exec -T db sh -lc 'psql -U "$$POSTGRES_USER" -d postgres -c "REINDEX DATABASE postgres;"'
