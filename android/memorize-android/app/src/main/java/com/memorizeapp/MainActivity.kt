@@ -18,16 +18,20 @@ class MainActivity : HotwireActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         val mainNavHost = findViewById<View>(R.id.main_nav_host)
+        val initialPaddingLeft = mainNavHost.paddingLeft
+        val initialPaddingTop = mainNavHost.paddingTop
+        val initialPaddingRight = mainNavHost.paddingRight
+        val initialPaddingBottom = mainNavHost.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(mainNavHost) { view, windowInsets ->
             val systemBarsAndCutout = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             val safeAreaInsets = windowInsets.getInsets(systemBarsAndCutout)
             val imeInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
             val bottomInset = maxOf(safeAreaInsets.bottom, imeInsets.bottom)
             view.updatePadding(
-                left = safeAreaInsets.left,
-                right = safeAreaInsets.right,
-                top = safeAreaInsets.top,
-                bottom = bottomInset
+                left = initialPaddingLeft + safeAreaInsets.left,
+                top = initialPaddingTop + safeAreaInsets.top,
+                right = initialPaddingRight + safeAreaInsets.right,
+                bottom = initialPaddingBottom + bottomInset
             )
             WindowInsetsCompat.Builder(windowInsets)
                 .setInsets(
