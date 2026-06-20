@@ -35,8 +35,8 @@ class BackfillCardAiCacheJobTest < ActiveJob::TestCase
     )
     clear_enqueued_jobs
 
-    refute BackfillCardAiCacheJob.new.send(:missing_ai_cache?, complete_card)
-    assert BackfillCardAiCacheJob.new.send(:missing_ai_cache?, missing_cache)
+    refute complete_card.ai_cache_missing?
+    assert missing_cache.ai_cache_missing?
 
     assert_enqueued_jobs 1, only: GenerateCardAiCacheJob do
       BackfillCardAiCacheJob.perform_now(user_id: @user.id)

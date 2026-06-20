@@ -49,6 +49,10 @@ class Card < ApplicationRecord
     )
   end
 
+  def ai_cache_missing?
+    phonetic_transcription.blank? || example_sentence.blank? || !word_audio.attached?
+  end
+
   private
 
   def reset_ai_cache_if_source_changed
@@ -69,9 +73,5 @@ class Card < ApplicationRecord
     previous_changes.key?("id") ||
       previous_changes.key?("word") ||
       (previous_changes.key?("definition") && ai_cache_missing?)
-  end
-
-  def ai_cache_missing?
-    phonetic_transcription.blank? || example_sentence.blank? || !word_audio.attached?
   end
 end
