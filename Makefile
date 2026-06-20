@@ -21,8 +21,8 @@ prod-db-prepare:
 
 prod-db-refresh-collation:
 	$(PROD_ENV) $(COMPOSE) up -d --wait db
-	$(PROD_ENV) $(COMPOSE) exec -T db psql -U "$$POSTGRES_USER" -d postgres -c 'REINDEX DATABASE postgres;'
-	$(PROD_ENV) $(COMPOSE) exec -T db psql -U "$$POSTGRES_USER" -d postgres -c 'ALTER DATABASE postgres REFRESH COLLATION VERSION;'
+	$(PROD_ENV) $(COMPOSE) exec -T db sh -lc 'psql -U "$$POSTGRES_USER" -d postgres -c "REINDEX DATABASE postgres;"'
+	$(PROD_ENV) $(COMPOSE) exec -T db sh -lc 'psql -U "$$POSTGRES_USER" -d postgres -c "ALTER DATABASE postgres REFRESH COLLATION VERSION;"'
 	$(PROD_ENV) $(COMPOSE) exec -T db sh -lc 'psql -U "$$POSTGRES_USER" -d "$$DATABASE_NAME" -c "REINDEX DATABASE \"$$DATABASE_NAME\";"'
 	$(PROD_ENV) $(COMPOSE) exec -T db sh -lc 'psql -U "$$POSTGRES_USER" -d "$$DATABASE_NAME" -c "ALTER DATABASE \"$$DATABASE_NAME\" REFRESH COLLATION VERSION;"'
 
