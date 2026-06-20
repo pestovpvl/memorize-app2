@@ -30,7 +30,7 @@ class GenerateCardAiCacheJob < ApplicationJob
     if audio_service_env.present?
       service_name = audio_service_env.to_sym
     else
-      configs = Rails.application.config.active_storage.service_configurations
+      configs = Rails.configuration.active_storage.service_configurations
       # Auto-select :beget_s3_audio only when the app is configured to use S3 by default
       if Rails.configuration.active_storage.service == :beget_s3 && configs&.key?("beget_s3_audio")
         service_name = :beget_s3_audio

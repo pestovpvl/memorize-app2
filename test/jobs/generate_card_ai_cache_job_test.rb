@@ -76,7 +76,7 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
     Rails.configuration.active_storage.stubs(:service).returns(:beget_s3)
     Rails.application.config.active_storage.stubs(:service_configurations).returns({ "beget_s3_audio" => {} })
 
-    blob = ActiveStorage::Blob.create_after_upload!(
+    blob = ActiveStorage::Blob.create_and_upload!(
       io: StringIO.new("fake"),
       filename: "temp.mp3",
       content_type: "audio/mpeg"
