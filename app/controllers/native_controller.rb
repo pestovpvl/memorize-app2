@@ -11,7 +11,7 @@ class NativeController < ApplicationController
           patterns: [".*"],
           properties: {
             context: "default",
-            uri: "hotwire://fragment/web",
+            uri: "hotwire://fragment/web/no_toolbar",
             pull_to_refresh_enabled: true
           }
         },
