@@ -35,6 +35,13 @@ Prepare the production database:
 make prod-db-prepare
 ```
 
+Refresh Postgres collation metadata after the container image or host libc changes:
+
+```bash
+make down
+make prod-db-refresh-collation
+```
+
 Start the production environment:
 
 ```bash
