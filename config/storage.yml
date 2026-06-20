@@ -6,24 +6,22 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
-beget_s3:
+beget_s3_defaults: &beget_s3_defaults
   service: S3
   access_key_id: <%= ENV["S3_ACCESS_KEY_ID"] %>
   secret_access_key: <%= ENV["S3_SECRET_ACCESS_KEY"] %>
   region: <%= ENV.fetch("S3_REGION", "ru1") %>
-  bucket: <%= ENV["S3_BUCKET"] %>
   endpoint: <%= ENV.fetch("S3_ENDPOINT", "https://s3.ru1.storage.beget.cloud") %>
   force_path_style: true
 
-beget_s3_audio:
-  service: S3
-  access_key_id: <%= ENV["S3_ACCESS_KEY_ID"] %>
-  secret_access_key: <%= ENV["S3_SECRET_ACCESS_KEY"] %>
-  region: <%= ENV.fetch("S3_REGION", "ru1") %>
+beget_s3:
+  <<: *beget_s3_defaults
   bucket: <%= ENV["S3_BUCKET"] %>
-  endpoint: <%= ENV.fetch("S3_ENDPOINT", "https://s3.ru1.storage.beget.cloud") %>
-  force_path_style: true
-  prefix: memorize-app2/audio
+
+# Optional separate audio bucket. Set S3_AUDIO_BUCKET in env to use a dedicated bucket for audio.
+beget_s3_audio:
+  <<: *beget_s3_defaults
+  bucket: <%= ENV.fetch("S3_AUDIO_BUCKET", ENV["S3_BUCKET"]) %>
 
 # Use bin/rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
 # amazon:

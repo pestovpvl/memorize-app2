@@ -25,11 +25,14 @@ class GenerateCardAiCacheJob < ApplicationJob
     audio_binary = OpenAiService.speech_binary(word)
     return unless audio_binary.present?
 
+    audio_service_env = ENV["AUDIO_ACTIVE_STORAGE_SERVICE"]
+    service_name = audio_service_env.present? ? audio_service_env.to_sym : Rails.configuration.active_storage.service
+
     blob = ActiveStorage::Blob.create_and_upload!(
       io: StringIO.new(audio_binary),
       filename: "card-#{card.id}-word-audio.mp3",
       content_type: "audio/mpeg",
-      service_name: :beget_s3_audio
+      service_name: service_name
     )
 
     card.word_audio.attach(blob)
