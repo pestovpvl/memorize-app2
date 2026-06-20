@@ -32,7 +32,11 @@ class MainActivity : HotwireActivity() {
             WindowInsetsCompat.Builder(windowInsets)
                 .setInsets(
                     systemBarsAndCutout,
-                    Insets.of(0, safeAreaInsets.top, 0, 0)
+                    Insets.NONE
+                )
+                .setInsets(
+                    WindowInsetsCompat.Type.ime(),
+                    Insets.NONE
                 )
                 .build()
         }
