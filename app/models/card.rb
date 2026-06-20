@@ -3,6 +3,10 @@ class Card < ApplicationRecord
   belongs_to :leitner_card_box
   has_many :card_views, dependent: :destroy
   has_many :users, through: :card_views
+  has_one_attached :word_audio
+
+  before_save :reset_ai_cache_if_source_changed
+  after_commit :enqueue_ai_cache_generation, on: %i[create update]
 
   def word=(value)
     value = value.strip unless value.nil?
@@ -43,5 +47,31 @@ class Card < ApplicationRecord
       leitner_card_box: LeitnerCardBox.first_box(user),
       last_reviewed_at: Time.current
     )
+  end
+
+  private
+
+  def reset_ai_cache_if_source_changed
+    return unless will_save_change_to_word?
+
+    self.phonetic_transcription = nil
+    self.example_sentence = nil
+    word_audio.purge if persisted? && word_audio.attached?
+  end
+
+  def enqueue_ai_cache_generation
+    return unless should_generate_ai_cache?
+
+    GenerateCardAiCacheJob.perform_later(id)
+  end
+
+  def should_generate_ai_cache?
+    previous_changes.key?("id") ||
+      previous_changes.key?("word") ||
+      (previous_changes.key?("definition") && ai_cache_missing?)
+  end
+
+  def ai_cache_missing?
+    phonetic_transcription.blank? || example_sentence.blank? || !word_audio.attached?
   end
 end
