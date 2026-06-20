@@ -26,7 +26,13 @@ class GenerateCardAiCacheJob < ApplicationJob
     return unless audio_binary.present?
 
     audio_service_env = ENV["AUDIO_ACTIVE_STORAGE_SERVICE"]
-    service_name = audio_service_env.present? ? audio_service_env.to_sym : Rails.configuration.active_storage.service
+
+    if audio_service_env.present?
+      service_name = audio_service_env.to_sym
+    else
+      configs = Rails.application.config.active_storage.service_configurations
+      service_name = configs&.key?("beget_s3_audio") ? :beget_s3_audio : Rails.configuration.active_storage.service
+    end
 
     blob = ActiveStorage::Blob.create_and_upload!(
       io: StringIO.new(audio_binary),
