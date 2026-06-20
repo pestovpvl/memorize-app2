@@ -10,12 +10,22 @@ import androidx.core.view.updatePadding
 import dev.hotwire.core.config.Hotwire
 import dev.hotwire.core.turbo.config.PathConfiguration
 import dev.hotwire.navigation.activities.HotwireActivity
+import dev.hotwire.navigation.config.defaultFragmentDestination
+import dev.hotwire.navigation.config.registerFragmentDestinations
+import dev.hotwire.navigation.fragments.HotwireWebBottomSheetFragment
+import dev.hotwire.navigation.fragments.HotwireWebFragment
 import dev.hotwire.navigation.navigator.NavigatorConfiguration
 
 class MainActivity : HotwireActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        Hotwire.defaultFragmentDestination = NoToolbarWebFragment::class
+        Hotwire.registerFragmentDestinations(
+            NoToolbarWebFragment::class,
+            HotwireWebFragment::class,
+            HotwireWebBottomSheetFragment::class
+        )
         setContentView(R.layout.activity_main)
         val mainNavHost = findViewById<View>(R.id.main_nav_host)
         val initialPaddingLeft = mainNavHost.paddingLeft
