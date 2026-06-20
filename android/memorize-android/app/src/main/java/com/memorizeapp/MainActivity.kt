@@ -19,18 +19,20 @@ class MainActivity : HotwireActivity() {
         setContentView(R.layout.activity_main)
         val mainNavHost = findViewById<View>(R.id.main_nav_host)
         ViewCompat.setOnApplyWindowInsetsListener(mainNavHost) { view, windowInsets ->
-            val systemBarsInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val systemBarsAndCutout = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            val safeAreaInsets = windowInsets.getInsets(systemBarsAndCutout)
             val imeInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
-            val bottomInset = maxOf(systemBarsInsets.bottom, imeInsets.bottom)
+            val bottomInset = maxOf(safeAreaInsets.bottom, imeInsets.bottom)
             view.updatePadding(
-                left = systemBarsInsets.left,
-                right = systemBarsInsets.right,
+                left = safeAreaInsets.left,
+                right = safeAreaInsets.right,
+                top = safeAreaInsets.top,
                 bottom = bottomInset
             )
             WindowInsetsCompat.Builder(windowInsets)
                 .setInsets(
-                    WindowInsetsCompat.Type.systemBars(),
-                    Insets.of(0, systemBarsInsets.top, 0, 0)
+                    systemBarsAndCutout,
+                    Insets.of(0, safeAreaInsets.top, 0, 0)
                 )
                 .build()
         }
