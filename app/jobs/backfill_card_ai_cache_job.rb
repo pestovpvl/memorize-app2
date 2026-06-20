@@ -9,7 +9,7 @@ class BackfillCardAiCacheJob < ApplicationJob
 
     scope.in_batches(of: batch_size) do |batch|
       batch.includes(word_audio_attachment: :blob).each do |card|
-        next unless missing_ai_cache?(card)
+        next unless card.ai_cache_missing?
 
         GenerateCardAiCacheJob.perform_later(card.id)
         enqueued += 1
@@ -19,13 +19,5 @@ class BackfillCardAiCacheJob < ApplicationJob
     end
 
     enqueued
-  end
-
-  private
-
-  def missing_ai_cache?(card)
-    card.phonetic_transcription.blank? ||
-      card.example_sentence.blank? ||
-      !card.word_audio.attached?
   end
 end
