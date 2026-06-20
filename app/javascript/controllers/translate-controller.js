@@ -13,7 +13,7 @@ export default class extends Controller {
         return response.json();
       })
       .then(data => {
-        this.outputTarget.textContent = data.result;
+        this.outputTarget.value = data.result;
       })
       .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
