@@ -57,14 +57,17 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
     OpenAiService.stubs(:speech_binary).returns("fake-mp3-binary")
 
     ENV["AUDIO_ACTIVE_STORAGE_SERVICE"] = "local"
+    ENV["S3_AUDIO_PREFIX"] = "audio"
 
     GenerateCardAiCacheJob.perform_now(@card.id)
     @card.reload
 
     assert @card.word_audio.attached?
     assert_equal "local", @card.word_audio.blob.service_name
+    assert_match %r{\Aaudio/}, @card.word_audio.blob.key
   ensure
     @card&.word_audio&.purge
+    ENV.delete("S3_AUDIO_PREFIX")
     ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
   end
 
