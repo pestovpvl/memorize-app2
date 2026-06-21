@@ -5,6 +5,7 @@ namespace :audio do
   task move_word_audio_to_prefix: :environment do
     prefix = ENV["S3_AUDIO_PREFIX"].to_s.strip.delete_prefix("/").delete_suffix("/")
     dry_run = ENV["APPLY"] != "true"
+    delete_missing = ENV["DELETE_MISSING"] == "true"
     target_service_name = ENV["TARGET_SERVICE_NAME"].presence
 
     if prefix.blank?
@@ -14,9 +15,15 @@ namespace :audio do
     configs = Rails.configuration.active_storage.service_configurations
     clients = {}
 
+    config_value = lambda do |config, key|
+      config[key.to_s] || config[key.to_sym]
+    end
+
     s3_config = lambda do |service_name|
-      config = configs.fetch(service_name.to_s)
-      unless config.fetch("service").to_s == "S3"
+      config = configs[service_name.to_s] || configs[service_name.to_sym]
+      raise KeyError, "ActiveStorage service #{service_name.inspect} is not configured" unless config
+
+      unless config_value.call(config, :service).to_s == "S3"
         raise ArgumentError, "ActiveStorage service #{service_name.inspect} is not S3"
       end
 
@@ -28,28 +35,42 @@ namespace :audio do
         config = s3_config.call(service_name)
 
         Aws::S3::Client.new(
-          access_key_id: config["access_key_id"],
-          secret_access_key: config["secret_access_key"],
-          region: config["region"],
-          endpoint: config["endpoint"],
-          force_path_style: config["force_path_style"]
+          access_key_id: config_value.call(config, :access_key_id),
+          secret_access_key: config_value.call(config, :secret_access_key),
+          region: config_value.call(config, :region),
+          endpoint: config_value.call(config, :endpoint),
+          force_path_style: config_value.call(config, :force_path_style)
         )
       end
+    end
+
+    remove_missing_blob = lambda do |blob, old_key|
+      if dry_run || !delete_missing
+        puts "MISSING blob=#{blob.id} key=#{old_key}. Set APPLY=true DELETE_MISSING=true to remove DB records."
+        next false
+      end
+
+      blob.attachments.destroy_all
+      blob.destroy!
+      puts "DELETED missing blob DB records blob=#{blob.id} key=#{old_key}"
+      true
     end
 
     blobs = ActiveStorage::Blob
       .joins(:attachments)
       .where(active_storage_attachments: { record_type: "Card", name: "word_audio" })
       .distinct
-      .order(:id)
 
     puts "Mode: #{dry_run ? "dry-run" : "apply"}"
     puts "Target prefix: #{prefix}/"
     puts "Target service: #{target_service_name.presence || "same as current blob service"}"
+    puts "Delete missing DB records: #{delete_missing ? "yes" : "no"}"
     puts "Candidate blobs: #{blobs.count}"
 
     moved = 0
     skipped = 0
+    missing = 0
+    deleted_missing = 0
     failed = 0
 
     blobs.find_each do |blob|
@@ -77,9 +98,9 @@ namespace :audio do
         end
 
         destination_client.copy_object(
-          bucket: destination_config.fetch("bucket"),
+          bucket: config_value.call(destination_config, :bucket),
           key: destination_key,
-          copy_source: "#{source_config.fetch("bucket")}/#{old_key}"
+          copy_source: "#{config_value.call(source_config, :bucket)}/#{old_key}"
         )
 
         blob.update_columns(
@@ -89,18 +110,21 @@ namespace :audio do
         )
 
         s3_client.call(source_service_name).delete_object(
-          bucket: source_config.fetch("bucket"),
+          bucket: config_value.call(source_config, :bucket),
           key: old_key
         )
 
         moved += 1
+      rescue Aws::S3::Errors::NoSuchKey, Aws::S3::Errors::NotFound
+        missing += 1
+        deleted_missing += 1 if remove_missing_blob.call(blob, old_key)
       rescue => error
         failed += 1
         warn "FAILED blob=#{blob.id} key=#{blob.key}: #{error.class}: #{error.message}"
       end
     end
 
-    puts "Done. moved=#{moved} skipped=#{skipped} failed=#{failed}"
+    puts "Done. moved=#{moved} skipped=#{skipped} missing=#{missing} deleted_missing=#{deleted_missing} failed=#{failed}"
     puts "Dry-run only. Re-run with APPLY=true to modify S3 and DB." if dry_run
   end
 end
