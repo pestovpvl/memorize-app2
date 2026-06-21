@@ -64,6 +64,7 @@ class GenerateCardAiCacheJobTest < ActiveJob::TestCase
     assert @card.word_audio.attached?
     assert_equal "local", @card.word_audio.blob.service_name
   ensure
+    @card&.word_audio&.purge
     ENV.delete("AUDIO_ACTIVE_STORAGE_SERVICE")
   end
 
