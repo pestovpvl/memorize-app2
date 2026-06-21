@@ -3,7 +3,7 @@ require "aws-sdk-s3"
 namespace :audio do
   desc "Move Card word_audio ActiveStorage objects to S3_AUDIO_PREFIX. Use APPLY=true to copy, update DB, and delete old objects."
   task move_word_audio_to_prefix: :environment do
-    prefix = ENV.fetch("S3_AUDIO_PREFIX", "/memorize-app2/audio").to_s.strip.delete_prefix("/").delete_suffix("/")
+    prefix = ENV["S3_AUDIO_PREFIX"].to_s.strip.delete_prefix("/").delete_suffix("/")
     dry_run = ENV["APPLY"] != "true"
     target_service_name = ENV["TARGET_SERVICE_NAME"].presence
 
