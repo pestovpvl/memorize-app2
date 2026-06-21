@@ -107,8 +107,7 @@ namespace :audio do
 
         blob.update_columns(
           key: destination_key,
-          service_name: destination_service_name,
-          updated_at: Time.current
+          service_name: destination_service_name
         )
 
         s3_client.call(source_service_name).delete_object(
