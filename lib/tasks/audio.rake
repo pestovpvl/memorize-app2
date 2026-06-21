@@ -12,7 +12,9 @@ namespace :audio do
       abort "S3_AUDIO_PREFIX is blank. Refusing to move audio objects without a target prefix."
     end
 
-    configs = Rails.configuration.active_storage.service_configurations
+    configs =
+      Rails.configuration.active_storage.service_configurations ||
+      ActiveStorage::Blob.services.instance_variable_get(:@configurations)
     clients = {}
 
     config_value = lambda do |config, key|
