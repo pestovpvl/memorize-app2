@@ -43,13 +43,21 @@ class GenerateCardAiCacheJob < ApplicationJob
       io: StringIO.new(audio_binary),
       filename: "card-#{card.id}-word-audio.mp3",
       content_type: "audio/mpeg",
-      service_name: service_name
+      service_name: service_name,
+      key: audio_storage_key
     )
 
     card.word_audio.attach(blob)
   end
 
   private
+
+  def audio_storage_key
+    prefix = ENV["S3_AUDIO_PREFIX"].to_s.strip.delete_prefix("/").delete_suffix("/")
+    key = ActiveStorage::Blob.generate_unique_secure_token
+
+    prefix.present? ? "#{prefix}/#{key}" : key
+  end
 
   def cacheable_text?(value)
     value.present? && !value.start_with?(RATE_LIMIT_ERROR)
