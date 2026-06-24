@@ -9,14 +9,22 @@ export default class extends Controller {
 
   connect() {
     if (this.autoPlayValue) {
-      this.speak()
+      this.playAudio({ reportError: false })
     }
   }
 
   speak() {
+    this.playAudio({ reportError: true })
+  }
+
+  playAudio({ reportError }) {
     if (this.hasAudioUrlValue && this.audioUrlValue.length > 0) {
       const audio = new Audio(this.audioUrlValue)
-      audio.play().catch((error) => console.error("Playback error:", error))
+      audio.play().catch((error) => {
+        if (reportError) {
+          console.error("Playback error:", error)
+        }
+      })
       return
     }
 
