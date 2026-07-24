@@ -32,4 +32,13 @@
     </div>
 
   <% end %>
+
+  <div class="mt-5">
+    <h2><%= t('settings.mobile_export.title', default: 'Перенос в Android') %></h2>
+    <p><%= t('settings.mobile_export.description', default: 'Скачайте JSON с карточками, коробками, настройками и историей повторений.') %></p>
+    <%= link_to t('settings.mobile_export.action', default: 'Скачать данные для Memorize Android'),
+                mobile_export_path,
+                class: "btn btn-outline-primary",
+                data: { turbo: false } %>
+  </div>
 </div>

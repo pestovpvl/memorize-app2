@@ -23,6 +23,7 @@ Rails.application.routes.draw do
   end
 
   resource :setting, only: %i[edit update]
+  resource :mobile_export, only: :show
 
   devise_for :users
   get 'memory_systems', to: 'memory_systems#index'
