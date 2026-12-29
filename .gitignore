@@ -82,3 +82,8 @@ fastlane/Preview.html
 fastlane/screenshots/
 fastlane/test_output/
 fastlane/README.md
+
+# Local SQLite databases
+/memorize_development*
+*.sqlite3
+*.sqlite3-*
