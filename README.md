@@ -1,11 +1,26 @@
 # MemorizeApp
 
-Rails application for learning with flashcards and Leitner spaced repetition.
+A Rails app for learning English vocabulary with flashcards and the Leitner spaced-repetition system. You add a word and its meaning, and the app uses OpenAI to generate an example sentence, a phonetic transcription and an explanation. Text-to-speech reads every word aloud.
 
-## Documentation
+More about the project: [pavelpestov.com/projects/memorize](https://pavelpestov.com/projects/memorize/)
 
-Project notes:
-https://docs.google.com/document/d/1JbtIBHTA4BiqVifgnBdnM0kW3azyEPiaBAFG9AvVZ9s/edit?usp=sharing
+<p>
+  <img src="docs/screenshots/cards.webp" width="240" alt="Cards">
+  <img src="docs/screenshots/learn.webp" width="240" alt="Learning">
+  <img src="docs/screenshots/answer.webp" width="240" alt="Answer">
+</p>
+
+## Features
+
+- Flashcards with Leitner boxes and review statistics
+- AI-generated example sentences, transcriptions and explanations (OpenAI `gpt-4o`), cached in background jobs
+- Pronunciation with OpenAI text-to-speech (`tts-1`)
+- English and Russian interface, including translated emails
+- Android app built with Hotwire Native (`android/memorize-android/`)
+
+## Stack
+
+Ruby 3.3 · Rails 8 · PostgreSQL · Hotwire · Devise · Active Storage · OpenAI API · Docker Compose · Hotwire Native (Android)
 
 ## Docker Commands
 
